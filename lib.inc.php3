@@ -1936,7 +1936,7 @@ var errorMsg2 = '<?php echo(str_replace('\'', '\\\'', $GLOBALS['strNotValidNumbe
         $query          = 'SELECT query FROM ' . backquote($cfgBookmark['db']) . '.' . backquote($cfgBookmark['table'])
                         . ' WHERE dbase = \'' . sql_addslashes($db) . '\''
                         . ' AND user = \'' . sql_addslashes($cfgBookmark['user']) . '\''
-                        . ' AND id = ' . $id;
+                        . ' AND id = ' . intval($id);
         if (isset($GLOBALS['dbh'])) {
             $result = mysql_query($query, $GLOBALS['dbh']);
         } else {
@@ -1977,7 +1977,7 @@ var errorMsg2 = '<?php echo(str_replace('\'', '\\\'', $GLOBALS['strNotValidNumbe
     {
         $query  = 'DELETE FROM ' . backquote($cfgBookmark['db']) . '.' . backquote($cfgBookmark['table'])
                 . ' WHERE user = \'' . sql_addslashes($cfgBookmark['user']) . '\''
-                . ' AND id = ' . $id;
+                . ' AND id = ' . intval($id);
         if (isset($GLOBALS['dbh'])) {
             $result = mysql_query($query, $GLOBALS['dbh']);
         } else {
