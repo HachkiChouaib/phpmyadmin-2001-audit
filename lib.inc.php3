@@ -82,6 +82,29 @@ if (!defined('__LIB_INC__')){
 
 
     /**
+     * Add slashes before "'" and "\" characters so a value containing them can
+     * be used in a sql comparison.
+     *
+     * @param   string   the string to slash
+     * @param   boolean  whether the string will be used in a 'LIKE' clause
+     *                   (it then requires two more escaped sequences) or not
+     *
+     * @return  string   the slashed string
+     */
+    function sql_addslashes($a_string = '', $is_like = FALSE)
+    {
+        if ($is_like) {
+            $a_string = str_replace('\\', '\\\\\\\\', $a_string);
+        } else {
+            $a_string = str_replace('\\', '\\\\', $a_string);
+        }
+        $a_string = str_replace('\'', '\\\'', $a_string);
+    
+        return $a_string;
+    } // end of the 'sql_addslashes()' function
+
+
+    /**
      * Parses the configuration file and gets some constants used to define
      * versions of phpMyAdmin/php/mysql...
      */
@@ -330,13 +353,15 @@ if (!defined('__LIB_INC__')){
                     @ini_set('track_errors', $bkp_track_err);
                 }
 
-                $PHP_AUTH_USER = str_replace('\'', '\\\'', $PHP_AUTH_USER);
-                $PHP_AUTH_PW   = str_replace('\'', '\\\'', $PHP_AUTH_PW);
+                // Escapes both quotes and backslashes; the raw values are kept
+                // for the connection itself
+                $auth_user  = sql_addslashes($PHP_AUTH_USER);
+                $auth_pw    = sql_addslashes($PHP_AUTH_PW);
                 $auth_query = 'SELECT User, Password, Select_priv '
                             . 'FROM mysql.user '
                             . 'WHERE '
-                            .    'User = \'' . $PHP_AUTH_USER . '\' '
-                            .    'AND Password = PASSWORD(\'' . $PHP_AUTH_PW . '\')';
+                            .    'User = \'' . $auth_user . '\' '
+                            .    'AND Password = PASSWORD(\'' . $auth_pw . '\')';
                 $rs         = mysql_query($auth_query, $dbh) or mysql_die('', $auth_query, FALSE, FALSE);
 
                 // Invalid login -> relog
@@ -359,10 +384,10 @@ if (!defined('__LIB_INC__')){
                     // This maintenance is to fix code to work correctly for
                     // regular expressions.
                     if ($row['Select_priv'] != 'Y') {
-                        $local_query = 'SELECT DISTINCT Db FROM mysql.db WHERE Select_priv = \'Y\' AND User = \'' . $PHP_AUTH_USER . '\'';
+                        $local_query = 'SELECT DISTINCT Db FROM mysql.db WHERE Select_priv = \'Y\' AND User = \'' . $auth_user . '\'';
                         $rs          = mysql_query($local_query) or mysql_die('', $local_query, FALSE, FALSE);
                         if (@mysql_numrows($rs) <= 0) {
-                            $local_query = 'SELECT Db FROM mysql.tables_priv WHERE Table_priv LIKE \'%Select%\' AND User = \'' . $PHP_AUTH_USER . '\'';
+                            $local_query = 'SELECT Db FROM mysql.tables_priv WHERE Table_priv LIKE \'%Select%\' AND User = \'' . $auth_user . '\'';
                             $rs          = mysql_query($local_query) or mysql_die('', $local_query, FALSE, FALSE);
                             if (@mysql_numrows($rs) <= 0) {
                                 auth();
@@ -485,29 +510,6 @@ if (!defined('__LIB_INC__')){
             return $a_name;
         }
     } // end of the 'backquote()' function
-
-
-    /**
-     * Add slashes before "'" and "\" characters so a value containing them can
-     * be used in a sql comparison.
-     *
-     * @param   string   the string to slash
-     * @param   boolean  whether the string will be used in a 'LIKE' clause
-     *                   (it then requires two more escaped sequences) or not
-     *
-     * @return  string   the slashed string
-     */
-    function sql_addslashes($a_string = '', $is_like = FALSE)
-    {
-        if ($is_like) {
-            $a_string = str_replace('\\', '\\\\\\\\', $a_string);
-        } else {
-            $a_string = str_replace('\\', '\\\\', $a_string);
-        }
-        $a_string = str_replace('\'', '\\\'', $a_string);
-    
-        return $a_string;
-    } // end of the 'sql_addslashes()' function
 
 
     /**
