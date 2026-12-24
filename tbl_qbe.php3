@@ -611,7 +611,7 @@ while (list($key, $val) = each($tbl_names)) {
                     </select>
                 </td>
                 <td align="right" valign="bottom">
-                    <input type="hidden" value="<?php echo $db; ?>" name="db" />
+                    <?php echo pma_hidden_inputs(array('db' => $db)); ?>
                     <input type="hidden" value="<?php echo $z; ?>" name="Columns" />
 <?php
 $w--;

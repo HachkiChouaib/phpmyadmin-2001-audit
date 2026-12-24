@@ -218,7 +218,7 @@ if ($num_dbs > 1) {
         echo "\n";
         ?>
         <a class="item" href="db_details.php3?<?php echo $common_url_query; ?>" onclick="if (capable) {expandBase('el<?php echo $j; ?>', false)}">
-            <font color="black" class="heada"><?php echo $db; ?>&nbsp;&nbsp;<span class="heada_cnt">(<?php echo $num_tables_disp; ?>)</span></font></a>
+            <font color="black" class="heada"><?php echo htmlspecialchars($db); ?>&nbsp;&nbsp;<span class="heada_cnt">(<?php echo $num_tables_disp; ?>)</span></font></a>
     </div>
 
     <div id="el<?php echo $j;?>Child" class="child" style="margin-bottom: 5px">
@@ -231,9 +231,9 @@ if ($num_dbs > 1) {
             ?>
         <nobr><img src="images/spacer.gif" border="0" width="9" height="9" alt="" />
         <a target="phpmain" href="sql.php3?<?php echo $common_url_query; ?>&table=<?php echo urlencode($table); ?>&sql_query=<?php echo urlencode('SELECT * FROM ' . backquote($table)); ?>&pos=0&goto=tbl_properties.php3">
-            <img src="images/browse.gif" border="0" alt="<?php echo "$strBrowse: $table"; ?>" /></a>&nbsp;
+            <img src="images/browse.gif" border="0" alt="<?php echo htmlspecialchars("$strBrowse: $table"); ?>" /></a>&nbsp;
         <a class="tblItem" target="phpmain" href="tbl_properties.php3?<?php echo $common_url_query; ?>&table=<?php echo urlencode($table); ?>">
-            <?php echo $table; ?></a></nobr><br />
+            <?php echo htmlspecialchars($table); ?></a></nobr><br />
             <?php
         } // end for $j (tables list)
         echo "\n";
@@ -279,7 +279,7 @@ else if ($num_dbs == 1) {
     ?>
     <div id="el2Parent" class="parent">
         <a class="item" href="db_details.php3?<?php echo $common_url_query; ?>">
-            <font color="black" class="heada"><?php echo $db; ?>&nbsp;&nbsp;<span class="heada_cnt">(<?php echo $num_tables_disp; ?>)</span></font></a>
+            <font color="black" class="heada"><?php echo htmlspecialchars($db); ?>&nbsp;&nbsp;<span class="heada_cnt">(<?php echo $num_tables_disp; ?>)</span></font></a>
     </div>
     <div id="el2Child" class="child" style="margin-bottom: 5px">
     <?php
@@ -289,9 +289,9 @@ else if ($num_dbs == 1) {
         echo "\n";
         ?>
         <nobr><a target="phpmain" href="sql.php3?<?php echo $common_url_query; ?>&table=<?php echo urlencode($table); ?>&sql_query=<?php echo urlencode('SELECT * FROM ' . backquote($table)); ?>&pos=0&goto=tbl_properties.php3">
-                  <img src="images/browse.gif" border="0" alt="<?php echo "$strBrowse: $table"; ?>" /></a>&nbsp;
+                  <img src="images/browse.gif" border="0" alt="<?php echo htmlspecialchars("$strBrowse: $table"); ?>" /></a>&nbsp;
               <a class="tblItem" target="phpmain" href="tbl_properties.php3?<?php echo $common_url_query; ?>&table=<?php echo urlencode($table); ?>">
-                  <?php echo $table; ?></a></nobr><br />
+                  <?php echo htmlspecialchars($table); ?></a></nobr><br />
         <?php
     } // end for $j (tables list)
     echo "\n";

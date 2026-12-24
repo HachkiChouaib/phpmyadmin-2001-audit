@@ -798,7 +798,7 @@ echo "\n";
                 </tr>
                 <tr>
                     <td colspan="2">
-                        <input type="text" size="10" name="target_db" value="<?php echo $db; ?>" />
+                        <input type="text" size="10" name="target_db" value="<?php echo htmlspecialchars($db); ?>" />
                         &nbsp;<b>.</b>&nbsp;
                         <input type="text" size="25" name="new_name" />
                     </td>

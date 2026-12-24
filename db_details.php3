@@ -262,7 +262,7 @@ else {
         ?>
 <tr bgcolor="<?php echo $bgcolor; ?>">
     <td class="data">
-        <b><?php echo $table; ?></b>
+        <b><?php echo htmlspecialchars($table); ?></b>
     </td>
     <td>
         <a href="sql.php3?<?php echo $url_query; ?>&sql_query=<?php echo urlencode('SELECT * FROM ' . backquote($table)); ?>&pos=0"><?php echo $strBrowse; ?></a>

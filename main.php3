@@ -215,7 +215,7 @@ if ($server > 0
                 <?php echo $strCreateNewDatabase . '&nbsp;' . show_docu('manual_Reference.html#CREATE_DATABASE'); ?><br />
                 <?php echo pma_hidden_inputs(array('server' => $server, 'lang' => $lang)); ?>
                 <input type="hidden" name="reload" value="true" />
-                <input type="text" name="db" value="<?php echo $db_to_create; ?>" />
+                <input type="text" name="db" value="<?php echo htmlspecialchars($db_to_create); ?>" />
                 <input type="submit" value="<?php echo $strCreate; ?>" />
             </form>
             </td>
