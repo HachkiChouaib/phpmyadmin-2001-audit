@@ -113,6 +113,7 @@ $cfgOrder                 = 'ASC';  // default for 'ORDER BY' clause (valid
 $cfgOBGzip 		          = TRUE;   // GZIP output buffering
 $cfgGZipDump              = TRUE;   // Allow the use of gzip/bzip compression
 $cfgBZipDump              = TRUE;   // for dump files
+$cfgShowPhpInfo           = FALSE;  // show the phpinfo() page and its link
 
 
 /**
