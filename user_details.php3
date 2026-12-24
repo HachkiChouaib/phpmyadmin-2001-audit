@@ -5,6 +5,26 @@
 require('./grab_globals.inc.php3');
 require('./lib.inc.php3');
 
+/**
+ * Builds the condition that selects a MySQL account, with escaped values
+ *
+ * @param   string   the host of the account
+ * @param   string   the name of the account
+ *
+ * @return  string   the WHERE clause
+ */
+function pma_account_condition($host, $user)
+{
+    if (get_magic_quotes_gpc()) {
+        $host = stripslashes($host);
+        $user = stripslashes($user);
+    }
+
+    return ' WHERE host = \'' . sql_addslashes($host) . '\''
+         . ' AND user = \'' . sql_addslashes($user) . '\'';
+} // end of the 'pma_account_condition()' function
+
+
 function check_operations()
 {
     global $server, $lang;
@@ -588,7 +608,8 @@ function edit_operations($host, $user)
     global $strDeletePassword, $strUpdatePassword, $strEditPrivileges;
     global $strPassword, $strReType;
 
-    $result = mysql_query("SELECT * FROM mysql.user WHERE user = '$user' and host = '$host'");
+    $query  = 'SELECT * FROM mysql.user' . pma_account_condition($host, $user);
+    $result = mysql_query($query);
     $rows = @mysql_num_rows($result);
 
     # Errors
@@ -859,13 +880,18 @@ if (($server > 0) && isset($mode) && ($mode == "reload"))
 if (isset($delete) && $delete && isset($delete_host) && isset($delete_user)) {
 
    # Delete Grants First!
-   mysql_query("DELETE FROM mysql.columns_priv WHERE host = '$delete_host' and user = '$delete_user'");
-   mysql_query("DELETE FROM mysql.db WHERE host = '$delete_host' and user = '$delete_user'");
-   mysql_query("DELETE FROM mysql.tables_priv WHERE host = '$delete_host' and user = '$delete_user'");
+   $account_condition = pma_account_condition($delete_host, $delete_user);
+   $query = 'DELETE FROM mysql.columns_priv' . $account_condition;
+   mysql_query($query);
+   $query = 'DELETE FROM mysql.db' . $account_condition;
+   mysql_query($query);
+   $query = 'DELETE FROM mysql.tables_priv' . $account_condition;
+   mysql_query($query);
 
-   $result = mysql_query("DELETE FROM mysql.user WHERE host = '$delete_host' and user = '$delete_user'");
+   $query  = 'DELETE FROM mysql.user' . $account_condition;
+   $result = mysql_query($query);
    if ($result != 0) {
-      echo "<b>$strDeleteUserMessage <font color=#002E80>$delete_user@$delete_host</font><br>$strRememberReload</b>";
+      echo "<b>$strDeleteUserMessage <font color=#002E80>" . htmlspecialchars("$delete_user@$delete_host") . "</font><br>$strRememberReload</b>";
    } else {
       echo "<b>$strDeleteFailed</b>";
    }
