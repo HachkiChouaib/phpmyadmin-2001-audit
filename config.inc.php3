@@ -38,6 +38,8 @@ $cfgPmaAbsoluteUri = '';
  */
 // The $cfgServers array starts with $cfgServers[1].  Do not use $cfgServers[0].
 // You can disable a server config entry by setting host to ''.
+// The reset below prevents servers from being added through the request.
+$cfgServers = array();
 $cfgServers[1]['host']          = 'localhost'; // MySQL hostname
 $cfgServers[1]['port']          = '';          // MySQL port - leave blank for default port
 $cfgServers[1]['socket']        = '';          // Path to the socket - leave blank for default socket
