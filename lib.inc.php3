@@ -1826,8 +1826,7 @@ var errorMsg2 = '<?php echo(str_replace('\'', '\\\'', $GLOBALS['strNotValidNumbe
         global $cfgServer;
         global $server;
 
-        $cfgBookmark = FALSE;
-        $cfgBookmark = '';
+        $cfgBookmark = array();
 
         // No server selected -> no bookmark table
         if ($server == 0) {
