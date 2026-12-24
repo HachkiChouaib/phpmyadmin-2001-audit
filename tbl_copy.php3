@@ -73,7 +73,7 @@ if (isset($new_name) && trim($new_name) != '') {
         } // end MySQL >= 3.23
         else {
             $sql_insert_data = '';
-            get_table_content($db, $table, 0, 0, 'my_handler');
+            get_table_content($db, $table, 'my_handler');
         } // end MySQL < 3.23
         $sql_query .= "\n\n" . $sql_insert_data;
     }

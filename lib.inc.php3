@@ -1370,10 +1370,10 @@ var errorMsg2 = '<?php echo(str_replace('\'', '\\\'', $GLOBALS['strNotValidNumbe
      *
      * @param   string   the current database name
      * @param   string   the current table name
-     * @param   string   the 'limit' clause to use with the sql query
      * @param   string   the name of the handler (function) to use at the end
      *                   of every row. This handler must accept one parameter
      *                   ($sql_insert)
+     * @param   string   the 'limit' clause to use with the sql query
      *
      * @return  boolean  always true
      *
@@ -1384,7 +1384,7 @@ var errorMsg2 = '<?php echo(str_replace('\'', '\\\'', $GLOBALS['strNotValidNumbe
      *
      * @author  staybyte
      */
-    function get_table_content_fast($db, $table, $add_query = '', $handler)
+    function get_table_content_fast($db, $table, $handler, $add_query = '')
     {
         global $use_backquotes;
 
@@ -1480,10 +1480,10 @@ var errorMsg2 = '<?php echo(str_replace('\'', '\\\'', $GLOBALS['strNotValidNumbe
      *
      * @param   string   the current database name
      * @param   string   the current table name
-     * @param   string   the 'limit' clause to use with the sql query
      * @param   string   the name of the handler (function) to use at the end
      *                   of every row. This handler must accept one parameter
      *                   ($sql_insert)
+     * @param   string   the 'limit' clause to use with the sql query
      *
      * @return  boolean  always true
      *
@@ -1492,7 +1492,7 @@ var errorMsg2 = '<?php echo(str_replace('\'', '\\\'', $GLOBALS['strNotValidNumbe
      *
      * @see     get_table_content()
      */
-    function get_table_content_old($db, $table, $add_query = '', $handler)
+    function get_table_content_old($db, $table, $handler, $add_query = '')
     {
         global $use_backquotes;
 
@@ -1573,16 +1573,16 @@ var errorMsg2 = '<?php echo(str_replace('\'', '\\\'', $GLOBALS['strNotValidNumbe
      *
      * @param   string   the current database name
      * @param   string   the current table name
-     * @param   integer  the offset on this table
-     * @param   integer  the last row to get
      * @param   string   the name of the handler (function) to use at the end
      *                   of every row. This handler must accept one parameter
      *                   ($sql_insert)
+     * @param   integer  the offset on this table
+     * @param   integer  the last row to get
      *
      * @see     get_table_content_fast(), get_table_content_old()
      * @author  staybyte
      */
-    function get_table_content($db, $table, $limit_from = 0, $limit_to = 0, $handler)
+    function get_table_content($db, $table, $handler, $limit_from = 0, $limit_to = 0)
     {
         // Defines the offsets to use
         if ($limit_from > 0) {
@@ -1598,9 +1598,9 @@ var errorMsg2 = '<?php echo(str_replace('\'', '\\\'', $GLOBALS['strNotValidNumbe
 
         // Call the working function depending on the php version
         if (PHP_INT_VERSION >= 40005) {
-            get_table_content_fast($db, $table, $add_query, $handler);
+            get_table_content_fast($db, $table, $handler, $add_query);
         } else {
-            get_table_content_old($db, $table, $add_query, $handler);
+            get_table_content_old($db, $table, $handler, $add_query);
         }
     } // end of the 'get_table_content()' function
 
@@ -1613,19 +1613,20 @@ var errorMsg2 = '<?php echo(str_replace('\'', '\\\'', $GLOBALS['strNotValidNumbe
      *
      * @param   string   the database name
      * @param   string   the table name
-     * @param   integer  the offset on this table
-     * @param   integer  the last row to get
      * @param   string   the field separator character
      * @param   string   the optionnal "enclosed by" character
+     * @param   string   the optionnal "escaped by" character
      * @param   string   the handler (function) to call. It must accept one
      *                   parameter ($sql_insert)
+     * @param   integer  the offset on this table
+     * @param   integer  the last row to get
      *
      * @global  string   whether to obtain an excel compatible csv format or a
      *                   simple csv one
      *
      * @return  boolean always true
      */
-    function get_table_csv($db, $table, $limit_from = 0, $limit_to = 0, $sep, $enc_by, $esc_by, $handler)
+    function get_table_csv($db, $table, $sep, $enc_by, $esc_by, $handler, $limit_from = 0, $limit_to = 0)
     {
         global $what;
 

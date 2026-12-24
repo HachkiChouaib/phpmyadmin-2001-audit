@@ -196,7 +196,7 @@ else {
                     if (!isset($limit_from) || !isset($limit_to)) {
                         $limit_from = $limit_to = 0;
                     }
-                    get_table_content($db, $table, $limit_from, $limit_to, 'my_handler');
+                    get_table_content($db, $table, 'my_handler', $limit_from, $limit_to);
                     $dump_buffer .= $tmp_buffer;
                 } // end if
                 $i++;
@@ -224,7 +224,7 @@ else {
         } // end if
 
         $tmp_buffer = '';
-        get_table_csv($db, $table, $limit_from, $limit_to, $separator, $enclosed, $escaped, 'my_csvhandler');
+        get_table_csv($db, $table, $separator, $enclosed, $escaped, 'my_csvhandler', $limit_from, $limit_to);
         $dump_buffer .= $tmp_buffer;
     } // end 'csv case
 } // end building the dump
