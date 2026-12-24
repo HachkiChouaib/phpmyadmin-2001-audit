@@ -176,7 +176,7 @@ else {
                . '&server=' . $server
                . '&db=' . urlencode($db)
                . '&table=' . urlencode($table)
-               . '&sql_query=' . urlencode($sql_query)  
+               . '&sql_query=' . urlencode($sql_query)
                . '&pos=0'
                . '&sessionMaxRows=' . $sessionMaxRows
                . '&goto='. $goto;

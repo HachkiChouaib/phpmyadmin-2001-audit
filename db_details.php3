@@ -531,7 +531,7 @@ echo '        ' . '<input type="text" name="table" />' . "\n";
 //    echo '        ' . $strNumberIndexes. '&nbsp;:&nbsp;' . "\n";
 //    echo '        ' . '<input type="text" name="num_indexes" size="2" />' . "\n";
 echo '        ' . '<br />' . "\n";
-echo '        ' . $strFields . '&nbsp;:&nbsp;' . "\n"; 
+echo '        ' . $strFields . '&nbsp;:&nbsp;' . "\n";
 echo '        ' . '<input type="text" name="num_fields" size="2" />' . "\n";
 echo '        ' . '&nbsp;<input type="submit" value="' . $strGo . '" />' . "\n";
 ?>
@@ -544,7 +544,7 @@ echo '        ' . '&nbsp;<input type="submit" value="' . $strGo . '" />' . "\n";
 // loic1: optimized query
 $result       = @mysql_query('USE mysql');
 $is_superuser = (!mysql_error());
-  
+
 // Display the DROP DATABASE link only if allowed to do so
 if ($cfgAllowUserDropDatabase || $is_superuser) {
     ?>

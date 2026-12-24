@@ -50,7 +50,7 @@ if (!defined('__OB_LIB_INC__')) {
     # field of the sum of all modes will be the natural choice.
 
     header("X-ob_mode: $mode");
-  
+
     return $mode;
   }
 

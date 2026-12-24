@@ -2,7 +2,7 @@
 /* $Id$ */
 
 
-/** 
+/**
  * Gets the variables sent to this script, retains the db name that may have
  * been defined as startup option and include a core library
  */
@@ -47,7 +47,7 @@ if ($server > 0) {
                 $real_num_dbs++;
             }
         } // end for
-        $num_dbs = $real_num_dbs; 
+        $num_dbs = $real_num_dbs;
     } // end else
 } else {
     $num_dbs = 0;
@@ -273,7 +273,7 @@ elseif ($num_dbs == 1) {
     } else {
         $num_tables_disp = '-';
     }
-    
+
     // Displays the database name
     echo "\n";
     ?>

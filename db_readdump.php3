@@ -16,7 +16,7 @@ require('./lib.inc.php3');
 
 
 /**
- * Set up default values for some variables and 
+ * Set up default values for some variables and
  */
 $view_bookmark = 0;
 $sql_bookmark  = isset($sql_bookmark) ? $sql_bookmark : '';
@@ -59,7 +59,7 @@ if ($sql_file != 'none') {
     }
 }
 elseif (empty($id_bookmark) && get_magic_quotes_gpc() == 1) {
-	$sql_query = stripslashes($sql_query);
+    $sql_query = stripslashes($sql_query);
 }
 $sql_query = trim($sql_query);
 // $sql_query come from the query textarea, if it's a reposted query gets its

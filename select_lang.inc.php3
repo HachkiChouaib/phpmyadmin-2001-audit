@@ -31,7 +31,7 @@ $lang_path = 'lang/';
  *    - the '|' character (it means 'OR');
  *    - the full language name.
  * 3. The second values associated to the key is the name of the file to load
- *    without the 'inc.php3' extension. 
+ *    without the 'inc.php3' extension.
  *
  * Beware that the sorting order (first values associated to keys by
  * alphabetical reverse order in the array) is important: 'zh-tw' (chinese
@@ -129,7 +129,7 @@ if (!isset($lang)) {
  * Do the work!
  */
 // Lang forced
-if (!empty($cfgLang)) { 
+if (!empty($cfgLang)) {
     $lang = $cfgLang;
 }
 
@@ -145,7 +145,7 @@ if (empty($lang) && !empty($HTTP_ACCEPT_LANGUAGE)) {
     $accepted    = explode(',', $HTTP_ACCEPT_LANGUAGE);
     $acceptedCnt = count($accepted);
     reset($accepted);
-    for ($i = 0; $i < $acceptedCnt && empty($lang); $i++) { 
+    for ($i = 0; $i < $acceptedCnt && empty($lang); $i++) {
       pmaLangDetect($accepted[$i], 1);
     }
 }

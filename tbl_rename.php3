@@ -12,7 +12,7 @@ require('./lib.inc.php3');
 /**
  * A new name has been submitted -> do the work
  */
-if (isset($new_name) && trim($new_name) != '') { 
+if (isset($new_name) && trim($new_name) != '') {
     $old_name = $table;
     $table    = $new_name;
     include('./header.inc.php3');
@@ -21,16 +21,16 @@ if (isset($new_name) && trim($new_name) != '') {
     $result      = mysql_query($local_query) or mysql_die('', $local_query);
     $message     = sprintf($strRenameTableOK, $old_name, $table);
     $reload      = 'true';
-} 
+}
 
 
 /**
  * No new name for the table!
  */
-else { 
+else {
     include('./header.inc.php3');
-    mysql_die($strTableEmpty); 
-} 
+    mysql_die($strTableEmpty);
+}
 
 
 /**

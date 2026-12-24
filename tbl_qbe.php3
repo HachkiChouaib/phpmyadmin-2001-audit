@@ -501,9 +501,9 @@ for ($y = 0; $y <= $row; $y++) {
             } else {
                 $stripped_or = ${$or}[$x];
             }
-	    } else {
-	        $stripped_or     = '';
-	    }
+        } else {
+            $stripped_or     = '';
+        }
         ?>
         <td align="center" bgcolor="<?php echo $bgcolor; ?>">
             <textarea cols="20" rows="2" style="width: <?php echo $widem; ?>" name="Or<?php echo $w . '[' . $z . ']'; ?>"><?php echo htmlspecialchars($stripped_or); ?></textarea>

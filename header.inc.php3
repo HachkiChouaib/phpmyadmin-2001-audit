@@ -3,7 +3,7 @@
 
 
 /**
- * Gets a core script and starts output buffering work 
+ * Gets a core script and starts output buffering work
  */
 require('./lib.inc.php3');
 require('./ob_lib.inc.php3');

@@ -71,7 +71,7 @@ if (($server > 0) && isset($mode) && ($mode == 'reload')) {
 
 
 /**
- * Displays the MySQL servers choice form 
+ * Displays the MySQL servers choice form
  */
 if ($server == 0 || count($cfgServers) > 1) {
     ?>
@@ -128,7 +128,7 @@ if ($server == 0 || count($cfgServers) > 1) {
 
 <?php
 /**
- * Displays the mysql server related links 
+ * Displays the mysql server related links
  */
 if ($server > 0
     && empty($cfgServer['only_db']))
@@ -142,7 +142,7 @@ if ($server > 0
         </tr>
     <?php
     echo "\n";
-    
+
     $common_url_query = 'lang=' . $lang . '&server=' . $server;
 
     // 1. With authentication
@@ -399,7 +399,7 @@ if ($server > 0
 
 
 /**
- * Displays the phpMyAdmin related links 
+ * Displays the phpMyAdmin related links
  */
 ?>
 
@@ -428,12 +428,12 @@ if (empty($cfgLang)) {
     /**
      * Sorts available languages by their true names
      *
-     * @param	array	the array to be sorted
-     * @param	mixed	a required parameter
+     * @param    array    the array to be sorted
+     * @param    mixed    a required parameter
      *
-     * @return	the sorted array
+     * @return    the sorted array
      *
-     * @access	private
+     * @access    private
      */
     function pmaComp(&$a, $b)
     {

@@ -1,7 +1,7 @@
 <?php
 /* $Id$ */
 
-/** 
+/**
  * Gets the variables sent to this script, retains the db name that may have
  * been defined as startup option and include a core library
  */
@@ -143,7 +143,7 @@ if ($num_dbs > 1) {
              while ($row = mysql_fetch_array($result)) {
                 $tot_data += $row['Data_length'];
                 $tot_idx  += $row['Index_length'];
-            } 
+            }
            $tot_all            = $tot_data + $tot_idx;
            $big_tot_all        += $tot_all;
            $big_tot_idx        += $tot_idx;

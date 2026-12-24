@@ -333,7 +333,7 @@ function grant_operations()
 
     if (isset($dbgrant) && isset($tablegrant)) {
        $result = mysql_query("SHOW COLUMNS FROM ".backquote($dbgrant)."." .
-	backquote($tablegrant));
+    backquote($tablegrant));
        if (@mysql_num_rows($result))
            while ($row = mysql_fetch_row($result))
                echo "<option>" . $row[0] . "</option>\n";
@@ -571,7 +571,7 @@ function table_privileges($form, $row = false)
     <table>
     <?php
     $list_priv = array("Select", "Insert", "Update", "Delete", "Create", "Drop", "Reload",
-		       "Shutdown", "Process", "File", "Grant", "References", "Index", "Alter");
+               "Shutdown", "Process", "File", "Grant", "References", "Index", "Alter");
 
     $item = 0;
     while ((list(,$priv) = each($list_priv)) && ++$item) {
@@ -698,7 +698,7 @@ function edit_operations($host, $user)
  * @return  boolean  true as soon as the current user is super-user, no return
  *                   else
  *
- * @access	private
+ * @access    private
  */
 function check_rights()
 {
@@ -706,7 +706,7 @@ function check_rights()
     if (mysql_error()) {
         mysql_die($GLOBALS['strNoRights']);
     }
-    
+
     return true;
 } // end of the 'check_rights()' function
 
@@ -805,7 +805,7 @@ function table_users($host = false, $user = false)
     }
 
     echo "</table>\n<hr>";
-	return $rows;
+    return $rows;
 }
 
 

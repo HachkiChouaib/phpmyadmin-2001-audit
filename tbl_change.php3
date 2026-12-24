@@ -212,7 +212,7 @@ for ($i = 0; $i < $fields_cnt; $i++) {
                 }
                 echo '>' . htmlspecialchars($enum_atom) . '</option>' . "\n";
             } // end for
-             
+
             if ($row_table_def['Null'] == 'YES') {
                 echo '                ';
                 echo '<option value="null"';

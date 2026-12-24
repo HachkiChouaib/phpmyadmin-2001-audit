@@ -32,7 +32,7 @@ if (!defined('__LIB_INC__')){
      * - db connection
      * - second load of the define.lib.php3 library to get the MySQL release
      *   number)
-     * - other functions, respecting dependencies 
+     * - other functions, respecting dependencies
      */
 
 
@@ -99,7 +99,7 @@ if (!defined('__LIB_INC__')){
             $a_string = str_replace('\\', '\\\\', $a_string);
         }
         $a_string = str_replace('\'', '\\\'', $a_string);
-    
+
         return $a_string;
     } // end of the 'sql_addslashes()' function
 
@@ -221,7 +221,7 @@ if (!defined('__LIB_INC__')){
             unset($cfgServers[$key]);
         }
     }
- 
+
     if (empty($server) || !isset($cfgServers[$server]) || !is_array($cfgServers[$server])) {
         $server = $cfgServerDefault;
     }
@@ -556,7 +556,7 @@ if (!defined('__LIB_INC__')){
     function which_crlf()
     {
         $the_crlf = "\n";
-        
+
         // Gets the 'HTTP_USER_AGENT' variable
         if (!isset($GLOBALS['HTTP_USER_AGENT'])) {
             if (!empty($GLOBALS['HTTP_SERVER_VARS']) && isset($GLOBALS['HTTP_SERVER_VARS']['HTTP_USER_AGENT'])) {
@@ -565,7 +565,7 @@ if (!defined('__LIB_INC__')){
                 $GLOBALS['HTTP_USER_AGENT'] = @getenv('HTTP_USER_AGENT');
             }
         } // end if
-        
+
         // Searches for the word 'win'
         if (!empty($GLOBALS['HTTP_USER_AGENT'])
             && ereg('[^(]*\((.*)\)[^)]*', $GLOBALS['HTTP_USER_AGENT'], $regs)) {
@@ -574,7 +574,7 @@ if (!defined('__LIB_INC__')){
             }
         } // end if
 
-    
+
         return $the_crlf;
     } // end of the 'which_crlf()' function
 
@@ -944,7 +944,7 @@ var errorMsg2 = '<?php echo(str_replace('\'', '\\\'', $GLOBALS['strNotValidNumbe
             $table = $field->table;
         }
         mysql_field_seek($dt_result, 0);
-        if (!$is_simple 
+        if (!$is_simple
             && (!isset($SelectNumRows) || $SelectNumRows > 1)) {
             show_table_navigation($pos_next, $pos_prev, $dt_result);
         } else {
@@ -1063,7 +1063,7 @@ var errorMsg2 = '<?php echo(str_replace('\'', '\\\'', $GLOBALS['strNotValidNumbe
             $primary_key              = '';
             $uva_nonprimary_condition = '';
             $bgcolor                  = ($foo % 2) ? $GLOBALS['cfgBgcolorOne'] : $GLOBALS['cfgBgcolorTwo'];
-            
+
             ?>
 <tr bgcolor="<?php echo $bgcolor; ?>">
             <?php
@@ -1097,7 +1097,7 @@ var errorMsg2 = '<?php echo(str_replace('\'', '\\\'', $GLOBALS['strNotValidNumbe
                 $uva_condition = $uva_nonprimary_condition;
             }
             $uva_condition     = urlencode(ereg_replace(' ?AND$', '', $uva_condition));
-            
+
             $url_query  = 'lang=' . $lang
                         . '&server=' . $server
                         . '&db=' . urlencode($db)
@@ -1403,7 +1403,7 @@ var errorMsg2 = '<?php echo(str_replace('\'', '\\\'', $GLOBALS['strNotValidNumbe
                 $schema_insert = 'INSERT INTO ' . backquote(html_format($table), $use_backquotes)
                                . ' VALUES (';
             }
-        
+
             $search     = array("\x0a","\x0d","\x1a"); //\x08\\x09, not required
             $replace    = array("\\n","\\r","\Z");
             $isFirstRow = true;
@@ -1439,20 +1439,20 @@ var errorMsg2 = '<?php echo(str_replace('\'', '\\\'', $GLOBALS['strNotValidNumbe
                     }
                 }
                 // Other inserts case
-                else { 
+                else {
                    $insert_line = $schema_insert . implode(',', $values) . ')';
                 }
 
                 // Call the handler
                 $handler($insert_line);
             } // end while
-            
+
             // Replace last comma by a semi-column in extended inserts case
             if (isset($GLOBALS['extended_ins'])) {
               $GLOBALS['tmp_buffer'] = ereg_replace(',([^,]*)$', ';\\1', $GLOBALS['tmp_buffer']);
             }
         } // end if ($result != FALSE)
-    
+
         return true;
     } // end of the 'get_table_content_fast()' function
 
@@ -1725,7 +1725,7 @@ var errorMsg2 = '<?php echo(str_replace('\'', '\\\'', $GLOBALS['strNotValidNumbe
      * Last revision: 22 August 2001 - loic1
      *
      * @param   string   the sql commands
-     * @param   string   the end of command line delimiter 
+     * @param   string   the end of command line delimiter
      *
      * @return  array    the splitted sql commands
      */

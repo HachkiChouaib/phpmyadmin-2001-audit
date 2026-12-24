@@ -99,7 +99,7 @@ unset($cfgServers[0]);
 $cfgConfirm               = true;   // confirm 'DROP TABLE' & 'DROP DATABASE'
 $cfgPersistentConnections = false;  // use persistent connections to MySQL database
 $cfgShowBlob              = false;  // display blob field contents in browse mode
-$cfgProtectBlob		      = true;  // disallow editing of blob fields in edit mode
+$cfgProtectBlob              = true;  // disallow editing of blob fields in edit mode
 $cfgAllowUserDropDatabase = false;  // disallow users to delete their own database
 $cfgShowSQL               = true;   // show SQL queries as run
 $cfgSkipLockedTables      = false;  // mark used tables, make possible to show
@@ -110,7 +110,7 @@ $cfgOrder                 = 'ASC';  // default for 'ORDER BY' clause (valid
                                     // descending order for fields of type
                                     // TIME, DATE, DATETIME & TIMESTAMP,
                                     // ascending order else-)
-$cfgOBGzip 		          = true;   // GZIP output buffering
+$cfgOBGzip                   = true;   // GZIP output buffering
 $cfgGZipDump              = true;   // Allow the use of gzip/bzip compression
 $cfgBZipDump              = true;   // for dump files
 $cfgShowPhpInfo           = false;  // show the phpinfo() page and its link

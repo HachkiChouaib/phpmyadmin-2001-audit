@@ -19,7 +19,7 @@ function my_handler($sql_insert = '')
 
     $sql_insert = eregi_replace('INSERT INTO (`?)' . $table . '(`?)', 'INSERT INTO ' . $target, $sql_insert);
     $result     = mysql_query($sql_insert) or mysql_die('', $sql_insert);
-    
+
     $sql_insert_data .= $sql_insert . ';' . "\n";
 } // end of the 'my_handler' function
 
@@ -88,7 +88,7 @@ if (isset($new_name) && trim($new_name) != '') {
  */
 else {
     mysql_die($strTableEmpty);
-} 
+}
 
 
 /**

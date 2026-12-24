@@ -26,9 +26,9 @@ if (isset($sessionMaxRows)) {
 }
 
 
-/** 
- * Check rights in case of DROP DATABASE 
- */ 
+/**
+ * Check rights in case of DROP DATABASE
+ */
 if (!defined('PMA_CHK_DROP')
     && !$cfgAllowUserDropDatabase
     && eregi('DROP[[:space:]]+(IF EXISTS[[:space:]]+)?DATABASE ', $sql_query)) {
@@ -297,7 +297,7 @@ else {
 
         // Displays the results in a table
         display_table($result, ($display == 'simple' || $display == 'bkmOnly'));
-        
+
         if ($display != 'simple') {
             // Insert a new row
             if ($display != 'bkmOnly') {

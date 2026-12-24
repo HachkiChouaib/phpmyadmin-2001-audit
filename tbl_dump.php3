@@ -237,7 +237,7 @@ else {
 if (isset($bzip) && $bzip == 'bzip') {
     if (@function_exists('bzcompress')) {
         echo bzcompress($dump_buffer);
-    } 
+    }
 }
 // 2. as a gzipped file
 elseif (isset($gzip) && $gzip == 'gzip') {

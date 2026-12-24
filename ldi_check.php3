@@ -19,7 +19,7 @@
  */
 require('./grab_globals.inc.php3');
 require('./lib.inc.php3');
- 
+
 
 /**
  * The form used to define the query has been submitted -> do the work
@@ -42,7 +42,7 @@ if (isset($btnLDI) && !empty($textfile) && is_uploaded_file($textfile)) {
         $escaped          = sql_addslashes($escaped);
         $column_name      = sql_addslashes($column_name);
     }
-    
+
     // Builds the query
     $query     = 'LOAD DATA LOCAL INFILE \'' . $textfile . '\'';
     if (!empty($replace)) {
