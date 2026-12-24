@@ -48,7 +48,7 @@ if (empty($db) || !$is_db) {
 }
 // Not a valid table name -> back to the db_details.php3
 if (!empty($table)) {
-    $is_table = @mysql_query('SHOW TABLES LIKE \'' . sql_addslashes($table, TRUE) . '\'');
+    $is_table = @mysql_query('SHOW TABLES LIKE \'' . sql_addslashes($table, true) . '\'');
 }
 if (empty($table) || !@mysql_numrows($is_table)) {
     header('Location: ' . $cfgPmaAbsoluteUri . 'db_details.php3?lang=' . $lang . '&server=' . $server . '&db=' . urlencode($db) . '&reload=true');
@@ -92,7 +92,7 @@ if (MYSQL_INT_VERSION >= 32303) {
     }
 
     // Get table type and comments and displays first browse links
-    $local_query = 'SHOW TABLE STATUS LIKE \'' . sql_addslashes($table, TRUE) . '\'';
+    $local_query = 'SHOW TABLE STATUS LIKE \'' . sql_addslashes($table, true) . '\'';
     $result      = mysql_query($local_query) or mysql_die('', $local_query);
     $showtable   = mysql_fetch_array($result);
     $tbl_type    = strtoupper($showtable['Type']);
@@ -338,18 +338,18 @@ if ($index_count > 0) {
 ?>
 <?php
 // BEGIN - Calc Table Space - staybyte - 9 June 2001
-$nonisam     = FALSE;
+$nonisam     = false;
 if (!eregi('ISAM|HEAP', $showtable['Type'])) {
-    $nonisam = TRUE;
+    $nonisam = true;
 }
-if (MYSQL_INT_VERSION >= 32303 && $nonisam == FALSE && isset($showtable)) {
+if (MYSQL_INT_VERSION >= 32303 && $nonisam == false && isset($showtable)) {
     // Gets some sizes
-    $mergetable     = FALSE;
+    $mergetable     = false;
     if (isset($showtable['Type']) && $showtable['Type'] == 'MRG_MyISAM') {
-        $mergetable = TRUE;
+        $mergetable = true;
     }
     list($data_size, $data_unit)       = format_byte_down($showtable['Data_length']);
-    if ($mergetable == FALSE) {
+    if ($mergetable == false) {
         list($index_size, $index_unit) = format_byte_down($showtable['Index_length']);
     }
     if (isset($showtable['Data_free']) && $showtable['Data_free'] > 0) {
@@ -407,7 +407,7 @@ if (MYSQL_INT_VERSION >= 32303 && $nonisam == FALSE && isset($showtable)) {
         </tr>
         <?php
     }
-    if (isset($tot_size) && $mergetable == FALSE) {
+    if (isset($tot_size) && $mergetable == false) {
         echo "\n";
         ?>
         <tr bgcolor="<?php echo $cfgBgcolorOne; ?>">
@@ -494,7 +494,7 @@ if (MYSQL_INT_VERSION >= 32303 && $nonisam == FALSE && isset($showtable)) {
         </tr>
         <?php
     }
-    if (isset($showtable['Data_length']) && $showtable['Rows'] > 0 && $mergetable == FALSE) {
+    if (isset($showtable['Data_length']) && $showtable['Rows'] > 0 && $mergetable == false) {
         echo (++$i%2)
              ? '    <tr bgcolor="' . $cfgBgcolorTwo . '">'
              : '    <tr bgcolor="' . $cfgBgcolorOne . '">';
@@ -743,7 +743,7 @@ echo "\n";
                     &nbsp;<?php echo $strData . '&nbsp;:&nbsp;' . $strOffSet; ?>&nbsp;
                     <input type="text" name="limit_from" value="0" size="5" style="vertical-align: middle" />
                     &nbsp;--&nbsp;<?php echo $strNbRecords; ?>&nbsp;
-                    <input type="text" name="limit_to" size="5" value="<?php echo count_records($db, $table, TRUE); ?>" style="vertical-align: middle" />
+                    <input type="text" name="limit_to" size="5" value="<?php echo count_records($db, $table, true); ?>" style="vertical-align: middle" />
                 </td>
             </tr>
             <tr>
@@ -908,28 +908,28 @@ if (MYSQL_INT_VERSION >= 32322) {
     // modify robbat2 code - staybyte - 11. June 2001
     $query  = "SHOW VARIABLES LIKE 'have_%'";
     $result = mysql_query($query);
-    if ($result != FALSE && mysql_num_rows($result) > 0) {
+    if ($result != false && mysql_num_rows($result) > 0) {
         while ($tmp = mysql_fetch_array($result)) {
             if (isset($tmp['Variable_name'])) {
                 switch ($tmp['Variable_name']) {
                     case 'have_bdb':
                         if ($tmp['Value'] == 'YES') {
-                            $tbl_bdb    = TRUE;
+                            $tbl_bdb    = true;
                         }
                         break;
                     case 'have_gemini':
                         if ($tmp['Value'] == 'YES') {
-                            $tbl_gemini = TRUE;
+                            $tbl_gemini = true;
                         }
                         break;
                     case 'have_innodb':
                         if ($tmp['Value'] == 'YES') {
-                            $tbl_innodb = TRUE;
+                            $tbl_innodb = true;
                         }
                         break;
                     case 'have_isam':
                         if ($tmp['Value'] == 'YES') {
-                            $tbl_isam   = TRUE;
+                            $tbl_isam   = true;
                         }
                         break;
                 } // end switch

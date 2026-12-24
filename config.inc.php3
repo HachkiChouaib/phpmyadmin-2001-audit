@@ -44,7 +44,7 @@ $cfgServers[1]['host']          = 'localhost'; // MySQL hostname
 $cfgServers[1]['port']          = '';          // MySQL port - leave blank for default port
 $cfgServers[1]['socket']        = '';          // Path to the socket - leave blank for default socket
 $cfgServers[1]['connect_type']  = 'tcp';       // How to connect to MySQL server ('tcp' or 'socket')
-$cfgServers[1]['adv_auth']      = FALSE;       // Use advanced authentication?
+$cfgServers[1]['adv_auth']      = false;       // Use advanced authentication?
 $cfgServers[1]['stduser']       = '';          // MySQL standard user (only needed with advanced auth)
 $cfgServers[1]['stdpass']       = '';          // MySQL standard password (only needed with advanced auth)
 $cfgServers[1]['user']          = 'root';      // MySQL user (only needed with basic auth)
@@ -59,7 +59,7 @@ $cfgServers[2]['host']          = '';
 $cfgServers[2]['port']          = '';
 $cfgServers[2]['socket']        = '';
 $cfgServers[2]['connect_type']  = 'tcp';
-$cfgServers[2]['adv_auth']      = FALSE;
+$cfgServers[2]['adv_auth']      = false;
 $cfgServers[2]['stduser']       = '';
 $cfgServers[2]['stdpass']       = '';
 $cfgServers[2]['user']          = 'root';
@@ -73,7 +73,7 @@ $cfgServers[3]['host']          = '';
 $cfgServers[3]['port']          = '';
 $cfgServers[3]['socket']        = '';
 $cfgServers[3]['connect_type']  = 'tcp';
-$cfgServers[3]['adv_auth']      = FALSE;
+$cfgServers[3]['adv_auth']      = false;
 $cfgServers[3]['stduser']       = '';
 $cfgServers[3]['stdpass']       = '';
 $cfgServers[3]['user']          = 'root';
@@ -96,13 +96,13 @@ unset($cfgServers[0]);
 /**
  * Other core phpMyAdmin settings
  */
-$cfgConfirm               = TRUE;   // confirm 'DROP TABLE' & 'DROP DATABASE'
-$cfgPersistentConnections = FALSE;  // use persistent connections to MySQL database
-$cfgShowBlob              = FALSE;  // display blob field contents in browse mode
-$cfgProtectBlob		      = TRUE;  // disallow editing of blob fields in edit mode
-$cfgAllowUserDropDatabase = FALSE;  // disallow users to delete their own database
-$cfgShowSQL               = TRUE;   // show SQL queries as run
-$cfgSkipLockedTables      = FALSE;  // mark used tables, make possible to show
+$cfgConfirm               = true;   // confirm 'DROP TABLE' & 'DROP DATABASE'
+$cfgPersistentConnections = false;  // use persistent connections to MySQL database
+$cfgShowBlob              = false;  // display blob field contents in browse mode
+$cfgProtectBlob		      = true;  // disallow editing of blob fields in edit mode
+$cfgAllowUserDropDatabase = false;  // disallow users to delete their own database
+$cfgShowSQL               = true;   // show SQL queries as run
+$cfgSkipLockedTables      = false;  // mark used tables, make possible to show
                                     // locked tables (since MySQL 3.23.30)
 $cfgMaxRows               = 30;     // maximum number of rows to display in browse mode
 $cfgOrder                 = 'ASC';  // default for 'ORDER BY' clause (valid
@@ -110,10 +110,10 @@ $cfgOrder                 = 'ASC';  // default for 'ORDER BY' clause (valid
                                     // descending order for fields of type
                                     // TIME, DATE, DATETIME & TIMESTAMP,
                                     // ascending order else-)
-$cfgOBGzip 		          = TRUE;   // GZIP output buffering
-$cfgGZipDump              = TRUE;   // Allow the use of gzip/bzip compression
-$cfgBZipDump              = TRUE;   // for dump files
-$cfgShowPhpInfo           = FALSE;  // show the phpinfo() page and its link
+$cfgOBGzip 		          = true;   // GZIP output buffering
+$cfgGZipDump              = true;   // Allow the use of gzip/bzip compression
+$cfgBZipDump              = true;   // for dump files
+$cfgShowPhpInfo           = false;  // show the phpinfo() page and its link
 
 
 /**
@@ -144,8 +144,8 @@ $cfgBgcolorTwo          = '#DDDDDD';    // table data row colour, alternate
 $cfgTextareaCols        = 40;           // textarea size (columns) in edit mode
 $cfgTextareaRows        = 7;            // textarea size (rows) in edit mode
 $cfgLimitChars          = 50;           // max field data length in browse mode
-$cfgModifyDeleteAtLeft  = TRUE;         // show edit/delete links on left side of browse
-$cfgModifyDeleteAtRight = FALSE;        // show edit/delete links on right side of browse
+$cfgModifyDeleteAtLeft  = true;         // show edit/delete links on left side of browse
+$cfgModifyDeleteAtRight = false;        // show edit/delete links on right side of browse
 $cfgLeftWidth           = 150;          // left frame width
 
 

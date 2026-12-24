@@ -117,7 +117,7 @@ if ($sql_query != '') {
             $a_sql_query = trim($pieces[$i]);
             if (!empty($a_sql_query) && $a_sql_query[0] != '#') {
                 $result = mysql_query($a_sql_query);
-                if ($result == FALSE) { // readdump failed
+                if ($result == false) { // readdump failed
                     $my_die = $a_sql_query;
                     break;
                 }

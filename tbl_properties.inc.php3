@@ -273,28 +273,28 @@ if ($action == 'tbl_create.php3' && MYSQL_INT_VERSION >= 32300) {
         // find mysql capability - staybyte - 11. June 2001
         $query = 'SHOW VARIABLES LIKE \'have_%\'';
         $result = mysql_query($query);
-        if ($result != FALSE && mysql_num_rows($result) > 0) {
+        if ($result != false && mysql_num_rows($result) > 0) {
             while ($tmp = mysql_fetch_array($result)) {
                 if (isset($tmp['Variable_name'])) {
                     switch ($tmp['Variable_name']) {
                         case 'have_bdb':
                             if (isset($tmp['Variable_name']) && $tmp['Value'] == 'YES') {
-                                $tbl_bdb    = TRUE;
+                                $tbl_bdb    = true;
                             }
                             break;
                         case 'have_gemini':
                             if (isset($tmp['Variable_name']) && $tmp['Value'] == 'YES') {
-                                $tbl_gemini = TRUE;
+                                $tbl_gemini = true;
                             }
                             break;
                         case 'have_innodb':
                             if (isset($tmp['Variable_name']) && $tmp['Value'] == 'YES') {
-                                $tbl_innodb = TRUE;
+                                $tbl_innodb = true;
                             }
                             break;
                         case 'have_isam':
                             if (isset($tmp['Variable_name']) && $tmp['Value'] == 'YES') {
-                                $tbl_isam   = TRUE;
+                                $tbl_isam   = true;
                             }
                             break;
                     } // end switch

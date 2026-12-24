@@ -127,7 +127,7 @@ for ($i = 0; $i < $fields_cnt; $i++) {
 
     if (strstr($row_table_def['True_Type'], 'blob')
         && !empty($data)
-        && $cfgProtectBlob == TRUE) {
+        && $cfgProtectBlob == true) {
         echo '        <td align="center">' . $strBinary . '</td>' . "\n";
     } elseif (strstr($row_table_def['True_Type'], 'enum') || strstr($row_table_def['True_Type'], 'set')) {
         echo '        <td align="center">--</td>' . "\n";
@@ -300,7 +300,7 @@ for ($i = 0; $i < $fields_cnt; $i++) {
     // Change by Bernard M. Piller <bernard@bmpsystems.com>
     // We don't want binary data destroyed
     elseif (strstr($row_table_def['Type'], 'blob') && !empty($data)) {
-        if ($cfgProtectBlob == TRUE) {
+        if ($cfgProtectBlob == true) {
             echo "\n";
             ?>
         <td align="center">

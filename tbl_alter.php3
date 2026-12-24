@@ -54,9 +54,9 @@ if (isset($submit)) {
  */
 else {
     if (get_magic_quotes_gpc()) {
-        $field = sql_addslashes(stripslashes($field), TRUE);
+        $field = sql_addslashes(stripslashes($field), true);
     } else {
-        $field = sql_addslashes($field, TRUE);
+        $field = sql_addslashes($field, true);
     }
     $local_query = 'SHOW FIELDS FROM ' . backquote($db) . '.' . backquote($table) . " LIKE '$field'";
     $result      = mysql_query($local_query) or mysql_die('', $local_query);

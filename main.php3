@@ -42,7 +42,7 @@ echo "\n";
 // Don't display server info if $server == 0 (no server selected)
 if ($server > 0) {
     $local_query = 'SELECT Version() as version';
-    $res_version = mysql_query($local_query) or mysql_die('', $local_query, FALSE, FALSE);
+    $res_version = mysql_query($local_query) or mysql_die('', $local_query, false, false);
     $row_version = mysql_fetch_array($res_version);
     echo '<p><b>MySQL ' . $row_version['version'] . ' ' . $strRunning . ' ' . $cfgServer['host'];
     if (!empty($cfgServer['port'])) {
@@ -59,7 +59,7 @@ if ($server > 0) {
  * Reload mysql (flush privileges)
  */
 if (($server > 0) && isset($mode) && ($mode == 'reload')) {
-    $result = mysql_query('FLUSH PRIVILEGES') or mysql_die('', 'FLUSH PRIVILEGES', FALSE);
+    $result = mysql_query('FLUSH PRIVILEGES') or mysql_die('', 'FLUSH PRIVILEGES', false);
     echo '<p><b>';
     if ($result != 0) {
       echo $strMySQLReloaded;
@@ -160,17 +160,17 @@ if ($server > 0
                              $cfgServer['stduser'],
                              $cfgServer['stdpass']
                          );
-        if ($stdlink == FALSE) {
+        if ($stdlink == false) {
             $local_query = $connect_func . '('
                          . $cfgServer['host'] . $server_port . $server_socket . ', '
                          . $cfgServer['stduser'] . ', '
                          . $cfgServer['stdpass'] . ')';
-            mysql_die('', $local_query, FALSE, FALSE);
+            mysql_die('', $local_query, false, false);
         }
 
         // Does user have global Create priv?
         $local_query  = 'SELECT * FROM mysql.user WHERE User = \'' . sql_addslashes($cfgServer['user']) . '\'';
-        $rs_usr       = mysql_query($local_query, $stdlink) or mysql_die('', $local_query, FALSE);
+        $rs_usr       = mysql_query($local_query, $stdlink) or mysql_die('', $local_query, false);
         $result_usr   = mysql_fetch_array($rs_usr);
         $create       = ($result_usr['Create_priv'] == 'Y');
         $db_to_create = '';
@@ -185,20 +185,20 @@ if ($server > 0
                                  $cfgServer['user'],
                                  $cfgServer['password']
                              );
-            if ($userlink == FALSE) {
+            if ($userlink == false) {
                 $local_query = 'mysql_connect('
                              . $cfgServer['host'] . $server_port . $server_socket . ', '
                              . $cfgServer['user'] . ', '
                              . $cfgServer['password'] . ')';
-                mysql_die('', $local_query, FALSE, FALSE);
+                mysql_die('', $local_query, false, false);
             }
 
             $local_query = 'SELECT Db FROM mysql.db WHERE User = \'' . sql_addslashes($cfgServer['user']) . '\'';
-            $rs_usr      = mysql_query($local_query, $stdlink) or mysql_die('', $local_query, FALSE);
+            $rs_usr      = mysql_query($local_query, $stdlink) or mysql_die('', $local_query, false);
             while ($row = mysql_fetch_array($rs_usr)) {
                 if (!mysql_select_db($row['Db'], $userlink)) {
                     $db_to_create = $row['Db'];
-                    $create       = TRUE;
+                    $create       = true;
                     break;
                 }
             }

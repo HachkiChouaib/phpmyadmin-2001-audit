@@ -158,18 +158,18 @@ else {
         $cfgMaxRows       = $sessionMaxRows;
     }
 
-    $is_select = $is_count = $is_delete = $is_insert = $is_affected = FALSE;
+    $is_select = $is_count = $is_delete = $is_insert = $is_affected = false;
     if (eregi('^SELECT ', $sql_query)) {
-        $is_select   = TRUE;
+        $is_select   = true;
         $is_count    = (eregi('^SELECT COUNT\((.*\.+)?\*\) FROM ', $sql_query));
     } elseif (eregi('^DELETE ', $sql_query)) {
-        $is_delete   = TRUE;
-        $is_affected = TRUE;
+        $is_delete   = true;
+        $is_affected = true;
     } elseif (eregi('^(INSERT|LOAD DATA) ', $sql_query)) {
-        $is_insert   = TRUE;
-        $is_affected = TRUE;
+        $is_insert   = true;
+        $is_affected = true;
     } elseif (eregi('^UPDATE ', $sql_query)) {
-        $is_affected = TRUE;
+        $is_affected = true;
     }
 
     $sql_limit_to_append  = (isset($pos)

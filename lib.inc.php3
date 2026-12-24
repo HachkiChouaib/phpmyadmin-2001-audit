@@ -46,7 +46,7 @@ if (!defined('__LIB_INC__')){
         $pos            = 0;
     }
     if (!isset($cfgProtectBlob)) {
-        $cfgProtectBlob = FALSE;
+        $cfgProtectBlob = false;
     }
 
 
@@ -91,7 +91,7 @@ if (!defined('__LIB_INC__')){
      *
      * @return  string   the slashed string
      */
-    function sql_addslashes($a_string = '', $is_like = FALSE)
+    function sql_addslashes($a_string = '', $is_like = false)
     {
         if ($is_like) {
             $a_string = str_replace('\\', '\\\\\\\\', $a_string);
@@ -159,7 +159,7 @@ if (!defined('__LIB_INC__')){
      * @param   boolean  whether to show a "back" link or not
      */
     function mysql_die($error_message = '', $the_query = '',
-                       $is_modify_link = TRUE, $is_back_link = TRUE)
+                       $is_modify_link = true, $is_back_link = true)
     {
         if (!$error_message) {
             $error_message = mysql_error();
@@ -308,18 +308,18 @@ if (!defined('__LIB_INC__')){
             // First load -> checks if authentication is required
             if (!isset($old_usr)) {
                 if (empty($PHP_AUTH_USER)) {
-                    $do_auth = TRUE;
+                    $do_auth = true;
                 } else {
-                    $do_auth = FALSE;
+                    $do_auth = false;
                 }
             }
             // Else ensure the username is not the same
             else {
                 // force user to enter a different username
                 if (isset($PHP_AUTH_USER) && $old_usr == $PHP_AUTH_USER) {
-                    $do_auth = TRUE;
+                    $do_auth = true;
                 } else {
-                    $do_auth = FALSE;
+                    $do_auth = false;
                 }
             }
 
@@ -333,7 +333,7 @@ if (!defined('__LIB_INC__')){
                                      $cfgServer['stduser'],
                                      $cfgServer['stdpass']
                                  );
-                if ($dbh == FALSE) {
+                if ($dbh == false) {
                     if (mysql_error()) {
                         $conn_error = mysql_error();
                     } elseif (isset($php_errormsg)) {
@@ -348,7 +348,7 @@ if (!defined('__LIB_INC__')){
                                     . $cfgServer['host'] . $server_port . $server_socket . ', '
                                     . $cfgServer['stduser'] . ', '
                                     . $cfgServer['stdpass'] . ')';
-                    mysql_die($conn_error, $local_query, FALSE, FALSE);
+                    mysql_die($conn_error, $local_query, false, false);
                 } elseif (PHP_INT_VERSION >= 40000) {
                     @ini_set('track_errors', $bkp_track_err);
                 }
@@ -362,7 +362,7 @@ if (!defined('__LIB_INC__')){
                             . 'WHERE '
                             .    'User = \'' . $auth_user . '\' '
                             .    'AND Password = PASSWORD(\'' . $auth_pw . '\')';
-                $rs         = mysql_query($auth_query, $dbh) or mysql_die('', $auth_query, FALSE, FALSE);
+                $rs         = mysql_query($auth_query, $dbh) or mysql_die('', $auth_query, false, false);
 
                 // Invalid login -> relog
                 if (@mysql_numrows($rs) <= 0) {
@@ -385,10 +385,10 @@ if (!defined('__LIB_INC__')){
                     // regular expressions.
                     if ($row['Select_priv'] != 'Y') {
                         $local_query = 'SELECT DISTINCT Db FROM mysql.db WHERE Select_priv = \'Y\' AND User = \'' . $auth_user . '\'';
-                        $rs          = mysql_query($local_query) or mysql_die('', $local_query, FALSE, FALSE);
+                        $rs          = mysql_query($local_query) or mysql_die('', $local_query, false, false);
                         if (@mysql_numrows($rs) <= 0) {
                             $local_query = 'SELECT Db FROM mysql.tables_priv WHERE Table_priv LIKE \'%Select%\' AND User = \'' . $auth_user . '\'';
-                            $rs          = mysql_query($local_query) or mysql_die('', $local_query, FALSE, FALSE);
+                            $rs          = mysql_query($local_query) or mysql_die('', $local_query, false, false);
                             if (@mysql_numrows($rs) <= 0) {
                                 auth();
                             } else {
@@ -447,7 +447,7 @@ if (!defined('__LIB_INC__')){
                              $cfgServer['user'],
                              $cfgServer['password']
                          );
-        if ($link == FALSE) {
+        if ($link == false) {
             if (mysql_error()) {
                 $conn_error = mysql_error();
             } elseif (isset($php_errormsg)) {
@@ -462,7 +462,7 @@ if (!defined('__LIB_INC__')){
                             . $cfgServer['host'] . $server_port . $server_socket . ', '
                             . $cfgServer['user'] . ', '
                             . $cfgServer['password'] . ')';
-            mysql_die($conn_error, $local_query, FALSE, FALSE);
+            mysql_die($conn_error, $local_query, false, false);
         } elseif (PHP_INT_VERSION >= 40000) {
             @ini_set('track_errors', $bkp_track_err);
         }
@@ -500,7 +500,7 @@ if (!defined('__LIB_INC__')){
      *                   current MySQL release is >= 3.23.6, the original one
      *                   else
      */
-    function backquote($a_name, $do_it = TRUE)
+    function backquote($a_name, $do_it = true)
     {
         if ($do_it
             && MYSQL_INT_VERSION >= 32306
@@ -591,7 +591,7 @@ if (!defined('__LIB_INC__')){
      *
      * @return  mixed    the number of records if retain is required, true else
      */
-    function count_records($db, $table, $ret = FALSE)
+    function count_records($db, $table, $ret = false)
     {
         $result = mysql_query('select count(*) as num from ' . backquote($db) . '.' . backquote($table));
         $num    = mysql_result($result,0,"num");
@@ -599,7 +599,7 @@ if (!defined('__LIB_INC__')){
             return $num;
         } else {
             echo number_format($num, 0, $GLOBALS['number_decimal_separator'], $GLOBALS['number_thousands_separator']);
-            return TRUE;
+            return true;
         }
     } // end of the 'count_records()' function
 
@@ -636,7 +636,7 @@ window.parent.frames['nav'].location.replace('<?php echo $reload_url; ?>');
         </td>
     </tr>
         <?php
-        if ($GLOBALS['cfgShowSQL'] == TRUE && !empty($GLOBALS['sql_query'])) {
+        if ($GLOBALS['cfgShowSQL'] == true && !empty($GLOBALS['sql_query'])) {
             echo "\n";
             ?>
     <tr>
@@ -875,7 +875,7 @@ window.parent.frames['nav'].location.replace('<?php echo $reload_url; ?>');
      * @global  boolean  whether to limit the number of displayed charcaters of
      *                   text type fields or not
      */
-    function display_table($dt_result, $is_simple = FALSE)
+    function display_table($dt_result, $is_simple = false)
     {
         global $lang, $server, $db, $table;
         global $sql_query, $goto, $pos;
@@ -988,7 +988,7 @@ var errorMsg2 = '<?php echo(str_replace('\'', '\\\'', $GLOBALS['strNotValidNumbe
                 }
                 // 2. Checks if the current column is used to sort the result
                 if (empty($sql_order)) {
-                    $is_in_sort = FALSE;
+                    $is_in_sort = false;
                 } else {
                     $is_in_sort = eregi(' (`?)' . str_replace('\\', '\\\\', $field->name) . '(`?)[ ,$]', $sql_order);
                 }
@@ -1158,12 +1158,12 @@ var errorMsg2 = '<?php echo(str_replace('\'', '\\\'', $GLOBALS['strNotValidNumbe
                     } else {
                         echo '    <td align="right">&nbsp;</td>' . "\n";
                     }
-                } elseif ($GLOBALS['cfgShowBlob'] == FALSE && eregi('BLOB', $primary->type)) {
+                } elseif ($GLOBALS['cfgShowBlob'] == false && eregi('BLOB', $primary->type)) {
                     // loic1 : mysql_fetch_fields returns BLOB in place of TEXT
                     // fields type, however TEXT fields must be displayed even
                     // if $cfgShowBlob is false -> get the true type of the
                     // fields.
-                    $local_query     = 'SHOW FIELDS FROM ' . backquote($db) . '.' . backquote($primary->table) . ' LIKE \'' . sql_addslashes($primary->name, TRUE) . '\'';
+                    $local_query     = 'SHOW FIELDS FROM ' . backquote($db) . '.' . backquote($primary->table) . ' LIKE \'' . sql_addslashes($primary->name, true) . '\'';
                     $result_type     = mysql_query($local_query) or mysql_die('', $local_query);
                     $true_field_type = mysql_fetch_array($result_type);
                     if (eregi('BLOB', $true_field_type['Type'])) {
@@ -1276,7 +1276,7 @@ var errorMsg2 = '<?php echo(str_replace('\'', '\\\'', $GLOBALS['strNotValidNumbe
                 mysql_query('SET SQL_QUOTE_SHOW_CREATE = 0');
             }
             $result = mysql_query('SHOW CREATE TABLE ' . backquote($db) . '.' . backquote($table));
-            if ($result != FALSE && mysql_num_rows($result) > 0) {
+            if ($result != false && mysql_num_rows($result) > 0) {
                 $tmpres        = mysql_fetch_array($result);
                 $schema_create .= str_replace("\n", $crlf, html_format($tmpres[1]));
             }
@@ -1377,7 +1377,7 @@ var errorMsg2 = '<?php echo(str_replace('\'', '\\\'', $GLOBALS['strNotValidNumbe
 
         $local_query = 'SELECT * FROM ' . backquote($db) . '.' . backquote($table) . $add_query;
         $result      = mysql_query($local_query) or mysql_die('', $local_query);
-        if ($result != FALSE) {
+        if ($result != false) {
             $fields_cnt = mysql_num_fields($result);
             $field_set  = array();
             $field_num  = array();
@@ -1388,9 +1388,9 @@ var errorMsg2 = '<?php echo(str_replace('\'', '\\\'', $GLOBALS['strNotValidNumbe
                 $type          = mysql_field_type($result, $j);
                 if ($type == 'tinyint' || $type == 'smallint' || $type == 'mediumint' || $type == 'int' ||
                     $type == 'bigint'  ||$type == 'timestamp') {
-                    $field_num[$j] = TRUE;
+                    $field_num[$j] = true;
                 } else {
-                    $field_num[$j] = FALSE;
+                    $field_num[$j] = false;
                 }
             } // end for
 
@@ -1406,7 +1406,7 @@ var errorMsg2 = '<?php echo(str_replace('\'', '\\\'', $GLOBALS['strNotValidNumbe
         
             $search     = array("\x0a","\x0d","\x1a"); //\x08\\x09, not required
             $replace    = array("\\n","\\r","\Z");
-            $isFirstRow = TRUE;
+            $isFirstRow = true;
 
             @set_time_limit(1200); // 20 Minutes
 
@@ -1433,7 +1433,7 @@ var errorMsg2 = '<?php echo(str_replace('\'', '\\\'', $GLOBALS['strNotValidNumbe
                 if (isset($GLOBALS['extended_ins'])) {
                     if ($isFirstRow) {
                         $insert_line = $schema_insert . implode(',', $values) . ')';
-                        $isFirstRow  = FALSE;
+                        $isFirstRow  = false;
                     } else {
                         $insert_line = '(' . implode(',', $values) . ')';
                     }
@@ -1453,7 +1453,7 @@ var errorMsg2 = '<?php echo(str_replace('\'', '\\\'', $GLOBALS['strNotValidNumbe
             }
         } // end if ($result != FALSE)
     
-        return TRUE;
+        return true;
     } // end of the 'get_table_content_fast()' function
 
 
@@ -1486,7 +1486,7 @@ var errorMsg2 = '<?php echo(str_replace('\'', '\\\'', $GLOBALS['strNotValidNumbe
         $local_query = 'SELECT * FROM ' . backquote($db) . '.' . backquote($table) . $add_query;
         $result      = mysql_query($local_query) or mysql_die('', $local_query);
         $i           = 0;
-        $isFirstRow  = TRUE;
+        $isFirstRow  = true;
 
         while ($row = mysql_fetch_row($result)) {
             @set_time_limit(60); // HaRa
@@ -1509,7 +1509,7 @@ var errorMsg2 = '<?php echo(str_replace('\'', '\\\'', $GLOBALS['strNotValidNumbe
                     $schema_insert = 'INSERT INTO ' . backquote(html_format($table), $use_backquotes)
                                    . ' VALUES (';
                 }
-                $isFirstRow        = FALSE;
+                $isFirstRow        = false;
             }
 
             for ($j = 0; $j < mysql_num_fields($result); $j++) {
@@ -1567,7 +1567,7 @@ var errorMsg2 = '<?php echo(str_replace('\'', '\\\'', $GLOBALS['strNotValidNumbe
             $GLOBALS['tmp_buffer'] = ereg_replace(',([^,]*)$', ';\\1', $GLOBALS['tmp_buffer']);
         }
 
-        return TRUE;
+        return true;
     } // end of the 'get_table_content_old()' function
 
 
@@ -1712,7 +1712,7 @@ var errorMsg2 = '<?php echo(str_replace('\'', '\\\'', $GLOBALS['strNotValidNumbe
             ++$i;
         } // end while
 
-        return TRUE;
+        return true;
     } // end of the 'get_table_csv()' function
 
 
@@ -1736,8 +1736,8 @@ var errorMsg2 = '<?php echo(str_replace('\'', '\\\'', $GLOBALS['strNotValidNumbe
         $last_char         = '';
         $ret               = array();
         $string_start      = '';
-        $in_string         = FALSE;
-        $escaped_backslash = FALSE;
+        $in_string         = false;
+        $escaped_backslash = false;
 
         for ($i = 0; $i < strlen($sql); ++$i) {
             $char = $sql[$i];
@@ -1754,7 +1754,7 @@ var errorMsg2 = '<?php echo(str_replace('\'', '\\\'', $GLOBALS['strNotValidNumbe
                 // We are in a string, first check for escaped backslashes
                 if ($char == '\\') {
                     if ($last_char != '\\') {
-                        $escaped_backslash = FALSE;
+                        $escaped_backslash = false;
                     } else {
                         $escaped_backslash = !$escaped_backslash;
                     }
@@ -1763,13 +1763,13 @@ var errorMsg2 = '<?php echo(str_replace('\'', '\\\'', $GLOBALS['strNotValidNumbe
                 // backquotes than cannot be escaped
                 if (($char == $string_start)
                     && ($char == '`' || !(($last_char == '\\') && !$escaped_backslash))) {
-                    $in_string    = FALSE;
+                    $in_string    = false;
                     $string_start = '';
                 }
             } else {
                 // we are not in a string, check for start of strings
                 if (($char == '"') || ($char == '\'') || ($char == '`')) {
-                    $in_string    = TRUE;
+                    $in_string    = true;
                     $string_start = $char;
                 }
             }
@@ -1880,7 +1880,7 @@ var errorMsg2 = '<?php echo(str_replace('\'', '\\\'', $GLOBALS['strNotValidNumbe
         }
         // No bookmarks for the current database
         else {
-            return FALSE;
+            return false;
         }
     } // end of the 'list_bookmarks()' function
 

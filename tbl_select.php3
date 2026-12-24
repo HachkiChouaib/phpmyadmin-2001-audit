@@ -146,7 +146,7 @@ else {
                     if (get_magic_quotes_gpc()) {
                         $fields[$i] = stripslashes($fields[$i]);
                     }
-                    $fields[$i]     = sql_addslashes($fields[$i], TRUE);
+                    $fields[$i]     = sql_addslashes($fields[$i], true);
                 }
                 elseif ($types[$i] == 'date' || $types[$i] == 'time') {
                     $quot = '\'';

@@ -135,7 +135,7 @@ if (!isset($table)) {
     $num_tables = @mysql_numrows($tables);
 } else {
     $num_tables = 1;
-    $single     = TRUE;
+    $single     = true;
 }
 
 // No table -> error message
@@ -173,7 +173,7 @@ else {
             if (!isset($single)) {
                 $table = mysql_tablename($tables, $i);
             }
-            if (isset($tmp_select) && is_int(strpos($tmp_select, '|' . $table . '|')) == FALSE) {
+            if (isset($tmp_select) && is_int(strpos($tmp_select, '|' . $table . '|')) == false) {
                 $i++;
             } else {
                 $formatted_table_name = (isset($use_backquotes))

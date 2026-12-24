@@ -65,7 +65,7 @@ if (isset($new_name) && trim($new_name) != '') {
     }
 
     // Copy the data
-    if ($result != FALSE && $what == 'data') {
+    if ($result != false && $what == 'data') {
         // speedup copy table - staybyte - 22. Juni 2001
         if (MYSQL_INT_VERSION >= 32300) {
             $sql_insert_data = 'INSERT INTO ' . $target . ' SELECT * FROM ' . backquote($table);

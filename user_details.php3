@@ -353,7 +353,7 @@ function grant_operations()
     <?php
 }
 
-function table_grants_header($dbcheck = FALSE) {
+function table_grants_header($dbcheck = false) {
     global $cfgBorder;
 
     global $strAction;
@@ -382,7 +382,7 @@ function table_grants_tail() {
 }
 
 
-function table_grants($host, $user, $dbcheck = FALSE)
+function table_grants($host, $user, $dbcheck = false)
 {
     global $cfgBgcolorOne, $cfgBgcolorTwo;
     global $server, $lang, $db, $table;
@@ -414,7 +414,7 @@ function table_grants($host, $user, $dbcheck = FALSE)
             $table = "&nbsp";
             $column = "&nbsp";
             $priv = "";
-            $grantopt = FALSE;
+            $grantopt = false;
         }
 
         if ($priv == "USAGE") $priv = "";
@@ -427,7 +427,7 @@ function table_grants($host, $user, $dbcheck = FALSE)
         if ((trim($priv) == "") && !$grantopt) continue;
 
         if (!$dbcheck && !isset($show_header)) {
-            $show_header = TRUE;
+            $show_header = true;
             table_grants_header();
         }
 
@@ -502,7 +502,7 @@ function table_grants($host, $user, $dbcheck = FALSE)
     return $rows;
 }
 
-function table_privileges($form, $row = FALSE)
+function table_privileges($form, $row = false)
 {
     global $strDelete;
     global $strCheckAll, $strUncheckAll;
@@ -711,7 +711,7 @@ function check_rights()
 } // end of the 'check_rights()' function
 
 
-function table_users($host = FALSE, $user = FALSE)
+function table_users($host = false, $user = false)
 {
     global $cfgBorder, $cfgBgcolorOne, $cfgBgcolorTwo;
     global $server, $lang, $db, $table;
@@ -909,8 +909,8 @@ if (isset($edit) && $edit) { # Edit an user
   check_operations();
 
 } else {            # Users actions
-  if (!isset($host)) $host = FALSE;
-  if (!isset($user)) $user = FALSE;
+  if (!isset($host)) $host = false;
+  if (!isset($user)) $user = false;
   table_users($host, $user) || mysql_die($strNoUsersFound);
   normal_operations();
 }

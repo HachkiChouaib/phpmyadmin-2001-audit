@@ -41,15 +41,15 @@ if (mysql_error() != '') {
 // speedup view on locked tables - staybyte - 11 June 2001
 if ($num_tables > 0 && MYSQL_INT_VERSION >= 32303) {
     // Special speedup for newer MySQL Versions (in 4.0 format changed)
-    if ($cfgSkipLockedTables == TRUE && MYSQL_INT_VERSION >= 32330) {
+    if ($cfgSkipLockedTables == true && MYSQL_INT_VERSION >= 32330) {
         $query  = 'SHOW OPEN TABLES FROM ' . backquote($db);
         $result = mysql_query($query);
         // Blending out tables in use
-        if ($result != FALSE && mysql_num_rows($result) > 0) {
+        if ($result != false && mysql_num_rows($result) > 0) {
             while ($tmp = mysql_fetch_array($result)) {
                 // if in use memorize tablename
                 if (eregi('in_use=[1-9]+', $tmp)) {
-                    $sot_cache[$tmp[0]] = TRUE;
+                    $sot_cache[$tmp[0]] = true;
                 }
             }
             mysql_free_result($result);
@@ -57,7 +57,7 @@ if ($num_tables > 0 && MYSQL_INT_VERSION >= 32303) {
             if (isset($sot_cache)) {
                 $query  = 'SHOW TABLES FROM ' . backquote($db);
                 $result = mysql_query($query);
-                if ($result != FALSE && mysql_num_rows($result) > 0) {
+                if ($result != false && mysql_num_rows($result) > 0) {
                     while ($tmp = mysql_fetch_array($result)) {
                         if (!isset($sot_cache[$tmp[0]])) {
                             $sts_result  = mysql_query('SHOW TABLE STATUS FROM ' . backquote($db) . ' LIKE \'' . addslashes($tmp[0]) . '\'');
@@ -68,14 +68,14 @@ if ($num_tables > 0 && MYSQL_INT_VERSION >= 32303) {
                         }
                     }
                     mysql_free_result($result);
-                    $sot_ready = TRUE;
+                    $sot_ready = true;
                 }
             }
         }
     }
     if (!isset($sot_ready)) {
         $result = mysql_query('SHOW TABLE STATUS FROM ' . backquote($db));
-        if ($result != FALSE && mysql_num_rows($result) > 0) {
+        if ($result != false && mysql_num_rows($result) > 0) {
             while ($sts_tmp = mysql_fetch_array($result)) {
                 $tbl_cache[] = $sts_tmp;
             }
@@ -146,19 +146,19 @@ elseif (MYSQL_INT_VERSION >= 32300 && isset($tbl_cache)) {
     </td>
         <?php
         echo "\n";
-        $mergetable         = FALSE;
-        $nonisam            = FALSE;
+        $mergetable         = false;
+        $nonisam            = false;
         if (isset($sts_data['Type'])) {
             if ($sts_data['Type'] == 'MRG_MyISAM') {
-                $mergetable = TRUE;
+                $mergetable = true;
             } elseif (!eregi('ISAM|HEAP', $sts_data['Type'])) {
-                $nonisam    = TRUE;
+                $nonisam    = true;
             }
         }
 
         if (isset($sts_data['Rows'])) {
-            if ($mergetable == FALSE) {
-                if ($nonisam == FALSE) {
+            if ($mergetable == false) {
+                if ($nonisam == false) {
                     $tblsize                        =  $sts_data['Data_length'] + $sts_data['Index_length'];
                     $sum_size                       += $tblsize;
                     if ($tblsize > 0) {
@@ -175,7 +175,7 @@ elseif (MYSQL_INT_VERSION >= 32300 && isset($tbl_cache)) {
                 }
             }
             // MyISAM MERGE Table
-            elseif ($mergetable == TRUE) {
+            elseif ($mergetable == true) {
                 $formated_size = '&nbsp;-&nbsp;';
                 $unit          = '';
             }
@@ -187,7 +187,7 @@ elseif (MYSQL_INT_VERSION >= 32300 && isset($tbl_cache)) {
     <td align="right">
             <?php
             echo "\n" . '        ';
-            if ($mergetable == TRUE) {
+            if ($mergetable == true) {
                 echo '<i>' . number_format($sts_data['Rows'], 0, $number_decimal_separator, $number_thousands_separator) . '</i>' . "\n";
             } else {
                 echo number_format($sts_data['Rows'], 0, $number_decimal_separator, $number_thousands_separator) . "\n";
