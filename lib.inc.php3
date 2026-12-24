@@ -505,7 +505,7 @@ if (!defined('__LIB_INC__')){
         if ($do_it
             && MYSQL_INT_VERSION >= 32306
             && !empty($a_name) && $a_name != '*') {
-            return '`' . $a_name . '`';
+            return '`' . str_replace('`', '``', $a_name) . '`';
         } else {
             return $a_name;
         }
