@@ -1,0 +1,10 @@
+DROP DATABASE IF EXISTS pma_demo; CREATE DATABASE pma_demo;
+DROP DATABASE IF EXISTS pma_ctrl; CREATE DATABASE pma_ctrl;
+CREATE TABLE pma_demo.clients (id int NOT NULL auto_increment, nom varchar(60) NOT NULL DEFAULT '', statut enum('actif','inactif') NOT NULL DEFAULT 'actif', options set('a','b','c') NOT NULL DEFAULT '', note text, PRIMARY KEY (id)) ENGINE=MyISAM;
+INSERT INTO pma_demo.clients (nom, statut, options, note) VALUES ('Alami','actif','a,b','premier'),('L''Oasis','inactif','c','apostrophe'),('Bennani','actif','','<b>html</b>');
+CREATE TABLE pma_ctrl.bookmark (id int NOT NULL auto_increment, dbase varchar(255) NOT NULL, user varchar(255) NOT NULL, label varchar(255) NOT NULL, query text NOT NULL, PRIMARY KEY (id));
+INSERT INTO pma_ctrl.bookmark (dbase,user,label,query) VALUES ('pma_demo','pma_test','la mienne','SELECT nom FROM clients'),('pma_demo','autre','privée','SELECT 4242 AS secret_autre');
+DROP USER IF EXISTS 'pma_test'@'127.0.0.1'; CREATE USER 'pma_test'@'127.0.0.1' IDENTIFIED BY 'test_local';
+DROP USER IF EXISTS 'pma_test'@'localhost'; CREATE USER 'pma_test'@'localhost' IDENTIFIED BY 'test_local';
+GRANT ALL ON *.* TO 'pma_test'@'127.0.0.1'; GRANT ALL ON *.* TO 'pma_test'@'localhost';
+FLUSH PRIVILEGES;
