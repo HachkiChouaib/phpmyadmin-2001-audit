@@ -96,7 +96,7 @@ function emptyFormElements(theForm, theFieldName)
 function checkFormElementInRange(theForm, theFieldName, min, max)
 {
     var theField         = theForm.elements[theFieldName];
-    var val              = parseInt(theField.value);
+    var val              = parseInt(theField.value, 10);
     var isRange          = (typeof(min) != 'undefined' && typeof(max) != 'undefined');
 
     // It's not a number
