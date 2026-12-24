@@ -1322,7 +1322,7 @@ var errorMsg2 = '<?php echo(str_replace('\'', '\\\'', $GLOBALS['strNotValidNumbe
                 $kname = "UNIQUE|$kname";
             }
             if ($comment == 'FULLTEXT') {
-                $kname = 'FULLTEXT|$kname';
+                $kname = "FULLTEXT|$kname";
             }
             if (!isset($index[$kname])) {
                 $index[$kname] = array();
