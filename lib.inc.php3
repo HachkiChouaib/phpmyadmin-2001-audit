@@ -745,6 +745,25 @@ window.parent.frames['nav'].location.replace('<?php echo $reload_url; ?>');
     /* ----- Functions used to display records returned by a sql query ----- */
 
     /**
+     * Displays a cell of the navigation bar made of a single button
+     *
+     * @param   array    the hidden fields of the form (name => value)
+     * @param   string   the label of the button
+     */
+    function show_navigation_button($fields, $label)
+    {
+        ?>
+    <td>
+        <form action="sql.php3" method="post">
+            <?php echo pma_hidden_inputs($fields); ?>
+            <input type="submit" name="navig" value="<?php echo $label; ?>" />
+        </form>
+    </td>
+        <?php
+    } // end of the 'show_navigation_button()' function
+
+
+    /**
      * Displays a navigation bar to browse among the results of a sql query
      *
      * @param   integer  the offset for the "next" page
@@ -769,14 +788,22 @@ window.parent.frames['nav'].location.replace('<?php echo $reload_url; ?>');
         global $lang, $server, $db, $table;
         global $sql_query, $pos, $goto, $dontlimitchars;
         global $sessionMaxRows, $SelectNumRows;
-        
+
+        $is_full_text = !empty($dontlimitchars);
+
         // $sql_query will be stripslashed in 'sql.php3' if the
         // 'magic_quotes_gpc' directive is set to 'on'
-        if (get_magic_quotes_gpc()) {
-            $encoded_sql_query = urlencode(addslashes($sql_query));
-        } else {
-            $encoded_sql_query = urlencode($sql_query);
-        }
+        $fields = array(
+            'lang'           => $lang,
+            'server'         => $server,
+            'db'             => $db,
+            'table'          => $table,
+            'sql_query'      => urlencode(get_magic_quotes_gpc() ? addslashes($sql_query) : $sql_query),
+            'goto'           => $goto,
+            'dontlimitchars' => $is_full_text ? 1 : 0
+        );
+        $form_fields              = $fields;
+        $fields['sessionMaxRows'] = $sessionMaxRows;
         ?>
 
 <!--  Beginning of table navigation bar -->
@@ -785,36 +812,10 @@ window.parent.frames['nav'].location.replace('<?php echo $reload_url; ?>');
         <?php
         // Move to the beginning or to the previous page
         if ($pos > 0) {
-            ?>
-    <td>
-        <form action="sql.php3" method="post">
-            <input type="hidden" name="lang" value="<?php echo $lang; ?>" />
-            <input type="hidden" name="server" value="<?php echo $server; ?>" />
-            <input type="hidden" name="db" value="<?php echo $db; ?>" />
-            <input type="hidden" name="table" value="<?php echo $table; ?>" />
-            <input type="hidden" name="sql_query" value="<?php echo $encoded_sql_query; ?>" />
-            <input type="hidden" name="pos" value="0" />
-            <input type="hidden" name="sessionMaxRows" value="<?php echo $sessionMaxRows; ?>" />
-            <input type="hidden" name="goto" value="<?php echo $goto; ?>" />
-            <input type="hidden" name="dontlimitchars" value="<?php echo $dontlimitchars; ?>" />
-            <input type="submit" name="navig" value="<?php echo $GLOBALS['strPos1'] . ' &lt;&lt;'; ?>" />
-        </form>
-    </td>
-    <td>
-        <form action="sql.php3" method="post">
-            <input type="hidden" name="lang" value="<?php echo $lang; ?>" />
-            <input type="hidden" name="server" value="<?php echo $server; ?>" />
-            <input type="hidden" name="db" value="<?php echo $db; ?>" />
-            <input type="hidden" name="table" value="<?php echo $table; ?>" />
-            <input type="hidden" name="sql_query" value="<?php echo $encoded_sql_query; ?>" />
-            <input type="hidden" name="pos" value="<?php echo $pos_prev; ?>" />
-            <input type="hidden" name="sessionMaxRows" value="<?php echo $sessionMaxRows; ?>" />
-            <input type="hidden" name="goto" value="<?php echo $goto; ?>" />
-            <input type="hidden" name="dontlimitchars" value="<?php echo $dontlimitchars; ?>" />
-            <input type="submit" name="navig" value="<?php echo $GLOBALS['strPrevious'] . ' &lt;'; ?>" />
-        </form>
-    </td>
-            <?php
+            $fields['pos'] = 0;
+            show_navigation_button($fields, $GLOBALS['strPos1'] . ' &lt;&lt;');
+            $fields['pos'] = $pos_prev;
+            show_navigation_button($fields, $GLOBALS['strPrevious'] . ' &lt;');
         } // end move back
         echo "\n";
         ?>
@@ -824,13 +825,7 @@ window.parent.frames['nav'].location.replace('<?php echo $reload_url; ?>');
     <td>
         <form action="sql.php3" method="post"
             onsubmit="return (checkFormElementInRange(this, 'pos', 0, <?php echo $SelectNumRows-1; ?>) && checkFormElementInRange(this, 'sessionMaxRows'))">
-            <input type="hidden" name="lang" value="<?php echo $lang; ?>" />
-            <input type="hidden" name="server" value="<?php echo $server; ?>" />
-            <input type="hidden" name="db" value="<?php echo $db; ?>" />
-            <input type="hidden" name="table" value="<?php echo $table; ?>" />
-            <input type="hidden" name="sql_query" value="<?php echo $encoded_sql_query; ?>" />
-            <input type="hidden" name="goto" value="<?php echo $goto; ?>" />
-            <input type="hidden" name="dontlimitchars" value="<?php echo $dontlimitchars; ?>" />
+            <?php echo pma_hidden_inputs($form_fields); ?>
             <input type="submit" name="navig" value="<?php echo $GLOBALS['strShow']; ?>&nbsp;:" />
             <input type="text" name="sessionMaxRows" size="3" value="<?php echo $sessionMaxRows; ?>" />
             <?php echo $GLOBALS['strRowsFrom'] . "\n"; ?>
@@ -843,83 +838,22 @@ window.parent.frames['nav'].location.replace('<?php echo $reload_url; ?>');
         <?php
         // Move to the next page or to the last one
         if (($pos + $sessionMaxRows < $SelectNumRows) && mysql_num_rows($dt_result) >= $sessionMaxRows) {
-            ?>
-    <td>
-        <form action="sql.php3" method="post">
-            <input type="hidden" name="lang" value="<?php echo $lang; ?>" />
-            <input type="hidden" name="server" value="<?php echo $server; ?>" />
-            <input type="hidden" name="db" value="<?php echo $db; ?>" />
-            <input type="hidden" name="table" value="<?php echo $table; ?>" />
-            <input type="hidden" name="sql_query" value="<?php echo $encoded_sql_query; ?>" />
-            <input type="hidden" name="pos" value="<?php echo $pos_next; ?>" />
-            <input type="hidden" name="sessionMaxRows" value="<?php echo $sessionMaxRows; ?>" />
-            <input type="hidden" name="goto" value="<?php echo $goto; ?>" />
-            <input type="hidden" name="dontlimitchars" value="<?php echo $dontlimitchars; ?>" />
-            <input type="submit" name="navig" value="<?php echo '&gt; ' . $GLOBALS['strNext']; ?>" />
-        </form>
-    </td>
-    <td>
-        <form action="sql.php3" method="post"
-            onsubmit="return <?php echo (($pos + $sessionMaxRows < $SelectNumRows && mysql_num_rows($dt_result) >= $sessionMaxRows) ? 'true' : 'false'); ?>">
-            <input type="hidden" name="lang" value="<?php echo $lang; ?>" />
-            <input type="hidden" name="server" value="<?php echo $server; ?>" />
-            <input type="hidden" name="db" value="<?php echo $db; ?>" />
-            <input type="hidden" name="table" value="<?php echo $table; ?>" />
-            <input type="hidden" name="sql_query" value="<?php echo $encoded_sql_query; ?>" />
-            <input type="hidden" name="pos" value="<?php echo $SelectNumRows - $sessionMaxRows; ?>" />
-            <input type="hidden" name="sessionMaxRows" value="<?php echo $sessionMaxRows; ?>" />
-            <input type="hidden" name="goto" value="<?php echo $goto; ?>" />
-            <input type="hidden" name="dontlimitchars" value="<?php echo $dontlimitchars; ?>" />
-            <input type="submit" name="navig" value="<?php echo '&gt;&gt; ' . $GLOBALS['strEnd']; ?>" />
-        </form>
-    </td>
-            <?php
+            $fields['pos'] = $pos_next;
+            show_navigation_button($fields, '&gt; ' . $GLOBALS['strNext']);
+            $fields['pos'] = $SelectNumRows - $sessionMaxRows;
+            show_navigation_button($fields, '&gt;&gt; ' . $GLOBALS['strEnd']);
         } // end move toward
 
-        // cfgLimitChars stuff
-        if (!$dontlimitchars) {
-            echo "\n";
-            ?>
+        // Switches between partial and full texts
+        $fields['pos']            = $pos;
+        $fields['dontlimitchars'] = $is_full_text ? 0 : 1;
+        echo "\n";
+        ?>
     <td>
         &nbsp;&nbsp;&nbsp;
     </td>
-    <td>
-        <form action="sql.php3" method="post">
-            <input type="hidden" name="lang" value="<?php echo $lang; ?>" />
-            <input type="hidden" name="server" value="<?php echo $server; ?>" />
-            <input type="hidden" name="db" value="<?php echo $db; ?>" />
-            <input type="hidden" name="table" value="<?php echo $table; ?>" />
-            <input type="hidden" name="sql_query" value="<?php echo $encoded_sql_query; ?>" />
-            <input type="hidden" name="pos" value="<?php echo ($pos); ?>" />
-            <input type="hidden" name="sessionMaxRows" value="<?php echo $sessionMaxRows; ?>" />
-            <input type="hidden" name="goto" value="<?php echo $goto; ?>" />
-            <input type="hidden" name="dontlimitchars" value="1" />
-            <input type="submit" name="navig" value="<?php echo $GLOBALS['strFullText']; ?>" />
-        </form>
-    </td>
-            <?php
-        } else {
-            echo "\n";
-            ?>
-    <td>
-        &nbsp;&nbsp;&nbsp;
-    </td>
-    <td>
-        <form action="sql.php3" method="post">
-            <input type="hidden" name="lang" value="<?php echo $lang; ?>" />
-            <input type="hidden" name="server" value="<?php echo $server; ?>" />
-            <input type="hidden" name="db" value="<?php echo $db; ?>" />
-            <input type="hidden" name="table" value="<?php echo $table; ?>" />
-            <input type="hidden" name="sql_query" value="<?php echo $encoded_sql_query; ?>" />
-            <input type="hidden" name="pos" value="<?php echo ($pos); ?>" />
-            <input type="hidden" name="sessionMaxRows" value="<?php echo $sessionMaxRows; ?>" />
-            <input type="hidden" name="goto" value="<?php echo $goto; ?>" />
-            <input type="hidden" name="dontlimitchars" value="0" />
-            <input type="submit" name="navig" value="<?php echo $GLOBALS['strPartialText']; ?>" />
-        </form>
-    </td>
-            <?php
-        } // end cfgLimitChars toward
+        <?php
+        show_navigation_button($fields, $GLOBALS[$is_full_text ? 'strPartialText' : 'strFullText']);
         echo "\n";
         ?>
 </tr>
