@@ -18,6 +18,12 @@ if (!empty($goto)) {
 if (!empty($back)) {
     $back = pma_safe_goto($back, 'db_details.php3');
 }
+if (isset($pos)) {
+    $pos            = intval($pos);
+}
+if (isset($sessionMaxRows)) {
+    $sessionMaxRows = max(1, intval($sessionMaxRows));
+}
 
 
 /** 
@@ -111,16 +117,20 @@ if ($do_confirm) {
     echo '<tt>' . htmlspecialchars($stripped_sql_query) . '</tt>&nbsp;?<br/>';
     ?>
 <form action="sql.php3" method="post" enctype="application/x-www-form-urlencoded">
-    <input type="hidden" name="sql_query" value="<?php echo urlencode($sql_query); ?>" />
-    <input type="hidden" name="server" value="<?php echo $server; ?>" />
-    <input type="hidden" name="lang" value="<?php echo $lang; ?>" />
-    <input type="hidden" name="db" value="<?php echo $db; ?>" />
-    <input type="hidden" name="zero_rows" value="<?php echo isset($zero_rows) ? $zero_rows : ''; ?>" />
-    <input type="hidden" name="table" value="<?php echo isset($table) ? $table : ''; ?>" />
-    <input type="hidden" name="goto" value="<?php echo isset($goto) ? $goto : ''; ?>" />
-    <input type="hidden" name="back" value="<?php echo isset($back) ? $back : ''; ?>" />
-    <input type="hidden" name="reload" value="<?php echo isset($reload) ? $reload : ''; ?>" />
-    <input type="hidden" name="show_query" value="<?php echo isset($show_query) ? $show_query : ''; ?>" />
+    <?php
+    echo pma_hidden_inputs(array(
+        'sql_query'  => urlencode($sql_query),
+        'server'     => $server,
+        'lang'       => $lang,
+        'db'         => $db,
+        'zero_rows'  => isset($zero_rows) ? $zero_rows : '',
+        'table'      => isset($table) ? $table : '',
+        'goto'       => isset($goto) ? $goto : '',
+        'back'       => isset($back) ? $back : '',
+        'reload'     => isset($reload) ? $reload : '',
+        'show_query' => isset($show_query) ? $show_query : ''
+    ));
+    ?>
     <input type="submit" name="btnDrop" value="<?php echo $strYes; ?>" />
     <input type="submit" name="btnDrop" value="<?php echo $strNo; ?>" />
 </form>
@@ -246,7 +256,7 @@ else {
             } else if ($is_affected) {
                 $message = $strAffectedRows . '&nbsp;' . $num_rows;
             } else if (!empty($zero_rows)) {
-                $message = $zero_rows;
+                $message = strip_tags($zero_rows);
             } else {
                 $message = $strEmptyResultSet;
             }
@@ -259,7 +269,7 @@ else {
             include('./' . $goto);
         } // end if file_exist
         else {
-            $message = $zero_rows;
+            $message = strip_tags($zero_rows);
             header('Location: ' . $cfgPmaAbsoluteUri . $goto);
         } // end else
         exit();
@@ -333,10 +343,14 @@ var errorMsg0 = '<?php echo(str_replace('\'', '\\\'', $strFormEmpty)); ?>';
                       . '&sql_query=' . urlencode($sql_query)
                       . '&id_bookmark=1';
                 ?>
-    <input type="hidden" name="goto" value="<?php echo $goto; ?>" />
-    <input type="hidden" name="fields[dbase]" value="<?php echo $db; ?>" />
-    <input type="hidden" name="fields[user]" value="<?php echo $cfgBookmark['user']; ?>" />
-    <input type="hidden" name="fields[query]" value="<?php echo urlencode($sql_query); ?>" />
+    <?php
+    echo pma_hidden_inputs(array(
+        'goto'          => $goto,
+        'fields[dbase]' => $db,
+        'fields[user]'  => $cfgBookmark['user'],
+        'fields[query]' => urlencode($sql_query)
+    ));
+    ?>
     <input type="text" name="fields[label]" value="" />
     <input type="submit" name="store_bkm" value="<?php echo $strBookmarkThis; ?>" />
 </form>

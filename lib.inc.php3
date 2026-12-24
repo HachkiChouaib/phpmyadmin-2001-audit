@@ -513,6 +513,25 @@ if (!defined('__LIB_INC__')){
 
 
     /**
+     * Builds the hidden fields of a form, with escaped values.
+     *
+     * @param   array    the fields (name => value)
+     *
+     * @return  string   the html code
+     */
+    function pma_hidden_inputs($fields)
+    {
+        $html = '';
+        reset($fields);
+        while (list($name, $value) = each($fields)) {
+            $html .= '<input type="hidden" name="' . $name . '" value="' . htmlspecialchars($value) . '" />' . "\n";
+        }
+
+        return $html;
+    } // end of the 'pma_hidden_inputs()' function
+
+
+    /**
      * Ensures the page to go back to is one of phpMyAdmin's pages.
      *
      * @param   string   the requested page, with or without its query string
