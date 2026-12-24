@@ -561,11 +561,9 @@ var errorMsg2 = '<?php echo(str_replace('\'', '\\\'', $strNotValidNumber)); ?>';
     <li>
         <form method="post" action="db_readdump.php3"
             onsubmit="return emptySqlQuery(this)">
-            <input type="hidden" name="server" value="<?php echo $server; ?>" />
-            <input type="hidden" name="lang" value="<?php echo $lang; ?>" />
+            <?php echo pma_hidden_inputs(array('server' => $server, 'lang' => $lang)); ?>
             <input type="hidden" name="pos" value="0" />
-            <input type="hidden" name="db" value="<?php echo $db; ?>" />
-            <input type="hidden" name="table" value="<?php echo $table; ?>" />
+            <?php echo pma_hidden_inputs(array('db' => $db, 'table' => $table)); ?>
             <input type="hidden" name="goto" value="tbl_properties.php3" />
             <input type="hidden" name="zero_rows" value="<?php echo $strSuccess; ?>" />
             <input type="hidden" name="prev_sql_query" value="<?php echo ((!empty($query_to_display)) ? urlencode($query_to_display) : ''); ?>" />
@@ -620,10 +618,7 @@ if ($cfgBookmark['db'] && $cfgBookmark['table'])  {
     <li>
         <form method="post" action="tbl_addfield.php3"
             onsubmit="return checkFormElementInRange(this, 'num_fields', 1, 99)">
-            <input type="hidden" name="server" value="<?php echo $server; ?>" />
-            <input type="hidden" name="lang" value="<?php echo $lang; ?>" />
-            <input type="hidden" name="db" value="<?php echo $db; ?>" />
-            <input type="hidden" name="table" value="<?php echo $table; ?>" />
+            <?php echo pma_hidden_inputs(array('server' => $server, 'lang' => $lang, 'db' => $db, 'table' => $table)); ?>
             <?php echo $strAddNewField; ?>&nbsp;:
             <input name="num_fields" size="2" maxlength="2" value="1" style="vertical-align: middle" />
             <select name="after_field" style="vertical-align: middle">
@@ -646,10 +641,7 @@ if (MYSQL_INT_VERSION >= 32334) {
     <!-- Order the table -->
     <li>
         <form method="post" action="tbl_properties.php3">
-            <input type="hidden" name="server" value="<?php echo $server; ?>" />
-            <input type="hidden" name="lang" value="<?php echo $lang; ?>" />
-            <input type="hidden" name="db" value="<?php echo $db; ?>" />
-            <input type="hidden" name="table" value="<?php echo $table; ?>" />
+            <?php echo pma_hidden_inputs(array('server' => $server, 'lang' => $lang, 'db' => $db, 'table' => $table)); ?>
             <?php echo $strAlterOrderBy; ?>&nbsp;:
             <select name="order_field" style="vertical-align: middle">
     <?php
@@ -677,10 +669,7 @@ echo "\n";
     <!-- Dump of a database -->
     <li>
         <form method="post" action="tbl_dump.php3" name="tbl_dump">
-            <input type="hidden" name="server" value="<?php echo $server; ?>" />
-            <input type="hidden" name="lang" value="<?php echo $lang; ?>" />
-            <input type="hidden" name="db" value="<?php echo $db; ?>" />
-            <input type="hidden" name="table" value="<?php echo $table; ?>" />
+            <?php echo pma_hidden_inputs(array('server' => $server, 'lang' => $lang, 'db' => $db, 'table' => $table)); ?>
             <?php echo $strViewDump; ?><br />
             <table cellpadding="5" border="2">
             <tr>
@@ -774,10 +763,7 @@ echo "\n";
             <td valign="top">
             <form method="post" action="tbl_rename.php3"
                 onsubmit="return emptyFormElements(this, 'new_name')">
-                <input type="hidden" name="server" value="<?php echo $server; ?>" />
-                <input type="hidden" name="lang" value="<?php echo $lang; ?>" />
-                <input type="hidden" name="db" value="<?php echo $db; ?>" />
-                <input type="hidden" name="table" value="<?php echo $table; ?>" />
+                <?php echo pma_hidden_inputs(array('server' => $server, 'lang' => $lang, 'db' => $db, 'table' => $table)); ?>
                 <input type="hidden" name="reload" value="true" />
                 <table border="0" cellspacing="0" cellpadding="0">
                 <tr>
@@ -802,10 +788,7 @@ echo "\n";
             <td valign="top">
             <form method="post" action="tbl_copy.php3"
                 onsubmit="return emptyFormElements(this, 'new_name')">
-                <input type="hidden" name="server" value="<?php echo $server; ?>" />
-                <input type="hidden" name="lang" value="<?php echo $lang; ?>" />
-                <input type="hidden" name="db" value="<?php echo $db; ?>" />
-                <input type="hidden" name="table" value="<?php echo $table; ?>" />
+                <?php echo pma_hidden_inputs(array('server' => $server, 'lang' => $lang, 'db' => $db, 'table' => $table)); ?>
                 <input type="hidden" name="reload" value="true" />
                 <table border="0" cellspacing="0" cellpadding="0">
                 <tr>
@@ -912,10 +895,7 @@ if (MYSQL_INT_VERSION >= 32322) {
     <!-- Table comments -->
     <li>
         <form method="post" action="tbl_properties.php3">
-            <input type="hidden" name="server" value="<?php echo $server; ?>" />
-            <input type="hidden" name="lang" value="<?php echo $lang; ?>" />
-            <input type="hidden" name="db" value="<?php echo $db; ?>" />
-            <input type="hidden" name="table" value="<?php echo $table; ?>" />
+            <?php echo pma_hidden_inputs(array('server' => $server, 'lang' => $lang, 'db' => $db, 'table' => $table)); ?>
             <?php echo $strTableComments; ?>&nbsp;:&nbsp;
             <input type="hidden" name="prev_comment" value="<?php echo urlencode($show_comment); ?>" />&nbsp;
             <input type="text" name="comment" maxlength="60" size="30" value="<?php echo str_replace('"', '&quot;', $show_comment); ?>" style="vertical-align: middle" />&nbsp;
@@ -960,10 +940,7 @@ if (MYSQL_INT_VERSION >= 32322) {
     ?>
     <li>
         <form method="post" action="tbl_properties.php3">
-            <input type="hidden" name="server" value="<?php echo $server; ?>" />
-            <input type="hidden" name="lang" value="<?php echo $lang; ?>" />
-            <input type="hidden" name="db" value="<?php echo $db; ?>" />
-            <input type="hidden" name="table" value="<?php echo $table; ?>" />
+            <?php echo pma_hidden_inputs(array('server' => $server, 'lang' => $lang, 'db' => $db, 'table' => $table)); ?>
             <?php echo $strTableType; ?>&nbsp;:&nbsp;
             <select name="tbl_type" style="vertical-align: middle">
                 <option value="MYISAM"<?php if ($tbl_type == 'MYISAM') echo ' selected="selected"'; ?>>MyISAM</option>

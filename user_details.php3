@@ -137,8 +137,7 @@ function normal_operations()
 ?>
     </select></td>
     </tr></table>
-    <input type="hidden" name="server" value="<?php echo $server; ?>">
-    <input type="hidden" name="lang" value="<?php echo $lang; ?>">
+    <?php echo pma_hidden_inputs(array('server' => $server, 'lang' => $lang)); ?>
     <input type="hidden" name="check" value="1">
     <input type="submit" value="<?php echo $strGo; ?>">
     </form>

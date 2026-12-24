@@ -62,13 +62,10 @@ require('./header.inc.php3');
     </tr>
     <tr>
         <td colspan="3" align="center">
-            <input type="hidden" name="lang" value="<?php echo $lang; ?>" />
-            <input type="hidden" name="server" value="<?php echo $server; ?>" />
-            <input type="hidden" name="db" value="<?php echo $db; ?>" />
-            <input type="hidden" name="table" value="<?php echo $table; ?>" />
+            <?php echo pma_hidden_inputs(array('lang' => $lang, 'server' => $server, 'db' => $db, 'table' => $table)); ?>
             <input type="hidden" name="zero_rows" value="<?php echo $strTheContent; ?>" />
             <input type="hidden" name="goto" value="tbl_properties.php3" />
-            <input type="hidden" name="into_table" value="<?php echo $table; ?>" />
+            <?php echo pma_hidden_inputs(array('into_table' => $table)); ?>
             <input type="submit" name="btnLDI" value="<?php echo $strSubmit; ?>" />&nbsp;&nbsp;
             <input type="reset" value="<?php echo $strReset; ?>" />
         </td>

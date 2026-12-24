@@ -4,10 +4,7 @@
 
 ?>
 <form method="post" action="<?php echo $action; ?>">
-    <input type="hidden" name="server" value="<?php echo $server; ?>" />
-    <input type="hidden" name="lang" value="<?php echo $lang; ?>" />
-    <input type="hidden" name="db" value="<?php echo $db; ?>" />
-    <input type="hidden" name="table" value="<?php echo $table; ?>" />
+    <?php echo pma_hidden_inputs(array('server' => $server, 'lang' => $lang, 'db' => $db, 'table' => $table)); ?>
 <?php
 if ($action == 'tbl_create.php3') {
     ?>
@@ -17,7 +14,7 @@ if ($action == 'tbl_create.php3') {
 else if ($action == 'tbl_addfield.php3') {
     echo "\n";
     ?>
-    <input type="hidden" name="after_field" value="<?php echo $after_field; ?>" />
+    <?php echo pma_hidden_inputs(array('after_field' => $after_field)); ?>
     <?php
 }
 echo "\n";

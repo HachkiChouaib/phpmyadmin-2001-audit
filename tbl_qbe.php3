@@ -647,8 +647,7 @@ $w--;
             <tr align="center" valign="top">
                 <td>
                     <input type="submit" name="modify" value="<?php echo $strUpdateQuery; ?>" />
-                    <input type="hidden" name="server" value="<?php echo $server; ?>" />
-                    <input type="hidden" name="lang" value="<?php echo $lang; ?>" />
+                    <?php echo pma_hidden_inputs(array('server' => $server, 'lang' => $lang)); ?>
                 </td>
             </tr>
             <!-- Executes a query -->

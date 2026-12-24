@@ -111,7 +111,7 @@ if ($server == 0 || count($cfgServers) > 1) {
     } // end while
     ?>
             </select>
-            <input type="hidden" name="lang" value="<?php echo $lang; ?>" />
+            <?php echo pma_hidden_inputs(array('lang' => $lang)); ?>
             <input type="submit" value="<?php echo $strGo; ?>" />
         </form>
     </td>
@@ -213,8 +213,7 @@ if ($server > 0
             <td>
             <form method="post" action="db_create.php3">
                 <?php echo $strCreateNewDatabase . '&nbsp;' . show_docu('manual_Reference.html#CREATE_DATABASE'); ?><br />
-                <input type="hidden" name="server" value="<?php echo $server; ?>" />
-                <input type="hidden" name="lang" value="<?php echo $lang; ?>" />
+                <?php echo pma_hidden_inputs(array('server' => $server, 'lang' => $lang)); ?>
                 <input type="hidden" name="reload" value="true" />
                 <input type="text" name="db" value="<?php echo $db_to_create; ?>" />
                 <input type="submit" value="<?php echo $strCreate; ?>" />
@@ -320,8 +319,7 @@ if ($server > 0
             <td>
             <form method="post" action="db_create.php3">
                 <?php echo $strCreateNewDatabase . ' &nbsp;' . show_docu('manual_Reference.html#CREATE_DATABASE'); ?><br />
-                <input type="hidden" name="server" value="<?php echo $server; ?>" />
-                <input type="hidden" name="lang" value="<?php echo $lang; ?>" />
+                <?php echo pma_hidden_inputs(array('server' => $server, 'lang' => $lang)); ?>
                 <input type="hidden" name="reload" value="true" />
                 <input type="text" name="db" />
                 <input type="submit" value="<?php echo $strCreate; ?>" />
@@ -421,7 +419,7 @@ if (empty($cfgLang)) {
             <td valign="baseline"><img src="images/item.gif" width="7" height="7" alt="item" /></td>
             <td>
                 <form method="post" action="index.php3" target="_top">
-                    <input type="hidden" name="server" value="<?php echo $server; ?>" />
+                    <?php echo pma_hidden_inputs(array('server' => $server)); ?>
                     Language:
                     <select name="lang" onchange="this.form.submit();">
     <?php

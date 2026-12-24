@@ -41,13 +41,9 @@ else
 
 <!-- Change table properties form -->
 <form method="post" action="tbl_replace.php3">
-    <input type="hidden" name="server" value="<?php echo $server; ?>" />
-    <input type="hidden" name="lang" value="<?php echo $lang; ?>" />
-    <input type="hidden" name="db" value="<?php echo $db; ?>" />
-    <input type="hidden" name="table" value="<?php echo $table; ?>" />
-    <input type="hidden" name="goto" value="<?php echo $goto; ?>" />
+    <?php echo pma_hidden_inputs(array('server' => $server, 'lang' => $lang, 'db' => $db, 'table' => $table, 'goto' => $goto)); ?>
     <input type="hidden" name="sql_query" value="<?php echo isset($sql_query) ? urlencode($sql_query) : ''; ?>" />
-    <input type="hidden" name="pos" value="<?php echo isset($pos) ? $pos : 0; ?>" />
+    <?php echo pma_hidden_inputs(array('pos' => isset($pos) ? $pos : 0)); ?>
 <?php
 if (isset($primary_key)) {
     ?>

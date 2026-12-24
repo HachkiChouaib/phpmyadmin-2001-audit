@@ -350,10 +350,9 @@ if ($num_tables > 0) {
     <li>
         <form method="post" action="db_readdump.php3" enctype="multipart/form-data"
             onsubmit="return emptySqlQuery(this)">
-            <input type="hidden" name="server" value="<?php echo $server; ?>" />
-            <input type="hidden" name="lang" value="<?php echo $lang; ?>" />
+            <?php echo pma_hidden_inputs(array('server' => $server, 'lang' => $lang)); ?>
             <input type="hidden" name="pos" value="0" />
-            <input type="hidden" name="db" value="<?php echo $db; ?>" />
+            <?php echo pma_hidden_inputs(array('db' => $db)); ?>
             <input type="hidden" name="goto" value="db_details.php3" />
             <input type="hidden" name="zero_rows" value="<?php echo htmlspecialchars($strSuccess); ?>" />
             <input type="hidden" name="prev_sql_query" value="<?php echo ((!empty($query_to_display)) ? urlencode($query_to_display) : ''); ?>" />
@@ -513,9 +512,7 @@ if ($num_tables > 0) {
             </td>
         </tr>
         </table>
-        <input type="hidden" name="server" value="<?php echo $server; ?>" />
-        <input type="hidden" name="lang" value="<?php echo $lang;?>" />
-        <input type="hidden" name="db" value="<?php echo $db;?>" />
+        <?php echo pma_hidden_inputs(array('server' => $server, 'lang' => $lang, 'db' => $db)); ?>
         </form>
     </li>
     <?php
@@ -526,9 +523,7 @@ if ($num_tables > 0) {
     <li>
         <form method="post" action="tbl_create.php3"
             onsubmit="return (emptyFormElements(this, 'table') && checkFormElementInRange(this, 'num_fields', 1, 1000))">
-        <input type="hidden" name="server" value="<?php echo $server; ?>" />
-        <input type="hidden" name="lang" value="<?php echo $lang; ?>" />
-        <input type="hidden" name="db" value="<?php echo $db; ?>" />
+        <?php echo pma_hidden_inputs(array('server' => $server, 'lang' => $lang, 'db' => $db)); ?>
 <?php
 echo '        ' . $strCreateNewTable . htmlspecialchars($db) . '&nbsp;:<br />' . "\n";
 echo '        ' . $strName . '&nbsp;:&nbsp;' . "\n";
