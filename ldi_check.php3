@@ -24,7 +24,7 @@ require('./lib.inc.php3');
 /**
  * The form used to define the query has been submitted -> do the work
  */
-if (isset($btnLDI) && ($textfile != 'none')) {
+if (isset($btnLDI) && !empty($textfile) && is_uploaded_file($textfile)) {
     if (!isset($replace)) {
         $replace = '';
     }
