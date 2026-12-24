@@ -48,10 +48,11 @@ if (!empty($id_bookmark)) {
  */
 // Gets the query from a file if required 
 if ($sql_file != 'none') {
-// loic1: php < 4.05 for windows seems not to list the regexp test
-//    if (ereg('^php[0-9A-Za-z_.-]+$', basename($sql_file))) {
-    if (file_exists($sql_file)) {
-        $sql_query = fread(fopen($sql_file, 'r'), filesize($sql_file));
+    // Only a file uploaded with the current request may be read
+    if (is_uploaded_file($sql_file)) {
+        $sql_handle = fopen($sql_file, 'r');
+        $sql_query  = fread($sql_handle, filesize($sql_file));
+        fclose($sql_handle);
         if (get_magic_quotes_runtime() == 1) {
             $sql_query = stripslashes($sql_query);
         }
