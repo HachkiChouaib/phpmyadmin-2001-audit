@@ -1312,8 +1312,8 @@ var errorMsg2 = '<?php echo(str_replace('\'', '\\\'', $GLOBALS['strNotValidNumbe
 
         $local_query = 'SHOW KEYS FROM ' . backquote($db) . '.' . backquote($table);
         $result      = mysql_query($local_query) or mysql_die('', $local_query);
-        while ($row = mysql_fetch_array($result))
-        {
+        $index       = array();
+        while ($row = mysql_fetch_array($result)) {
             $kname    = $row['Key_name'];
             $comment  = (isset($row['Comment'])) ? $row['Comment'] : '';
             $sub_part = (isset($row['Sub_part'])) ? $row['Sub_part'] : '';
@@ -1334,7 +1334,7 @@ var errorMsg2 = '<?php echo(str_replace('\'', '\\\'', $GLOBALS['strNotValidNumbe
             }
         } // end while
 
-        while (list($x, $columns) = @each($index)) {
+        while (list($x, $columns) = each($index)) {
             $schema_create     .= ',' . $crlf;
             if ($x == 'PRIMARY') {
                 $schema_create .= '   PRIMARY KEY (';
@@ -1345,7 +1345,7 @@ var errorMsg2 = '<?php echo(str_replace('\'', '\\\'', $GLOBALS['strNotValidNumbe
             } else {
                 $schema_create .= '   KEY ' . $x . ' (';
             }
-            $schema_create     .= implode($columns, ', ') . ')';
+            $schema_create     .= implode(', ', $columns) . ')';
         } // end while
 
         $schema_create .= $crlf . ')';
@@ -1392,6 +1392,8 @@ var errorMsg2 = '<?php echo(str_replace('\'', '\\\'', $GLOBALS['strNotValidNumbe
         $result      = mysql_query($local_query) or mysql_die('', $local_query);
         if ($result != FALSE) {
             $fields_cnt = mysql_num_fields($result);
+            $field_set  = array();
+            $field_num  = array();
 
             // Checks whether the field is an integer or not
             for ($j = 0; $j < $fields_cnt; $j++) {
@@ -1422,6 +1424,7 @@ var errorMsg2 = '<?php echo(str_replace('\'', '\\\'', $GLOBALS['strNotValidNumbe
             @set_time_limit(1200); // 20 Minutes
 
             while ($row = mysql_fetch_row($result)) {
+                $values = array();
                 for ($j = 0; $j < $fields_cnt; $j++) {
                     if (!isset($row[$j])) {
                         $values[]     = 'NULL';
@@ -1452,7 +1455,6 @@ var errorMsg2 = '<?php echo(str_replace('\'', '\\\'', $GLOBALS['strNotValidNumbe
                 else { 
                    $insert_line = $schema_insert . implode(',', $values) . ')';
                 }
-                unset($values);
 
                 // Call the handler
                 $handler($insert_line);
@@ -1861,7 +1863,8 @@ var errorMsg2 = '<?php echo(str_replace('\'', '\\\'', $GLOBALS['strNotValidNumbe
 
         // There is some bookmarks -> store them
         if ($result > 0 && mysql_num_rows($result) > 0) {
-            $flag = 1;
+            $flag          = 1;
+            $bookmark_list = array();
             while ($row = mysql_fetch_row($result)) {
                 $bookmark_list[$flag . ' - ' . $row[0]] = $row[1];
                 $flag++;
