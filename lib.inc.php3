@@ -513,6 +513,22 @@ if (!defined('__LIB_INC__')){
 
 
     /**
+     * Ensures the page to go back to is one of phpMyAdmin's pages.
+     *
+     * @param   string   the requested page, with or without its query string
+     * @param   string   the page to use if the requested one is not allowed
+     *
+     * @return  string   the page to use
+     */
+    function pma_safe_goto($goto, $default = 'main.php3')
+    {
+        $allowed = '^(main|db_details|tbl_properties|sql|user_details)\\.php3(\\?[^[:cntrl:]]*)?$';
+
+        return (ereg($allowed, $goto)) ? $goto : $default;
+    } // end of the 'pma_safe_goto()' function
+
+
+    /**
      * Defines the <CR><LF> value depending on the user OS that may be grabbed
      * from the 'HTTP_USER_AGENT' variable.
      *

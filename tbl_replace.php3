@@ -16,6 +16,7 @@ require('./lib.inc.php3');
 if (isset($sql_query)) {
     $sql_query = urldecode($sql_query);
 }
+$goto = pma_safe_goto((isset($goto) ? $goto : ''), 'tbl_properties.php3');
 if ($goto == 'sql.php3') {
     $goto  = 'sql.php3?'
            . 'lang=' . $lang
@@ -112,7 +113,7 @@ if (isset($primary_key) && ($submit_type != $strInsertAsNewRow)) {
         if (file_exists('./' . $goto)) {
             include('./header.inc.php3');
             $message = $strNoModification;
-            include('./' . ereg_replace('\.\.*', '.', $goto));
+            include('./' . $goto);
         } else {
             header('Location: ' . $cfgPmaAbsoluteUri . $goto);
         }
@@ -209,7 +210,7 @@ if (!$result) {
         } else {
             $message = $strModifications;
         }
-        include('./' . ereg_replace('\.\.*', '.', $goto));
+        include('./' . $goto);
     } else {
         header('Location: ' . $cfgPmaAbsoluteUri . $goto);
     }

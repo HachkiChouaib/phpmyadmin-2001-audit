@@ -9,6 +9,17 @@ require('./grab_globals.inc.php3');
 require('./lib.inc.php3');
 
 
+/**
+ * Only accepts phpMyAdmin's own pages as pages to go back to
+ */
+if (!empty($goto)) {
+    $goto = pma_safe_goto($goto, 'db_details.php3');
+}
+if (!empty($back)) {
+    $back = pma_safe_goto($back, 'db_details.php3');
+}
+
+
 /** 
  * Check rights in case of DROP DATABASE 
  */ 
@@ -75,7 +86,7 @@ if (isset($btnDrop) && $btnDrop == $strNo) {
         if ($goto == 'db_details.php3' && !empty($table)) {
             unset($table);
         }
-        include('./' . ereg_replace('\.\.*', '.', $goto));
+        include('./' . $goto);
     } else {
         header('Location: ' . $cfgPmaAbsoluteUri . $goto);
     }
@@ -239,7 +250,6 @@ else {
             } else {
                 $message = $strEmptyResultSet;
             }
-            $goto = ereg_replace('\.\.*', '.', $goto);
             if ($goto != 'main.php3') {
                 include('./header.inc.php3');
             }
