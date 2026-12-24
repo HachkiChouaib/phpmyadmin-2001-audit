@@ -18,10 +18,11 @@ if (!defined('__OB_LIB_INC__')) {
   # needed because both header and footer functions must know
   # what each other is doing.
   {
-    if (@function_exists('ob_start'))
+    if (@function_exists('ob_start')) {
       $mode = 1;
-    else
+    } else {
       $mode = 0;
+    }
 
     /**
      * If a user sets the output_handler in php.ini to ob_gzhandler, then
@@ -58,45 +59,19 @@ if (!defined('__OB_LIB_INC__')) {
   # from the out_buffer_mode_get() function or it will be useless.
   function out_buffer_pre($mode)
   {
-    switch($mode)
-    {
-      case 1:
+    if ($mode == 1) {
         ob_start('ob_gzhandler');
-        $retval = TRUE;
-        break;
-
-      case 0:
-        $retval = FALSE;
-        break;
-
-      // loic1: php3 fix
-      default:
-        $retval = FALSE;
-        break;
     }
-    return $retval;
+    return ($mode == 1);
   }
-  
+
   # This function will need to run at the bottom of all pages if
   # output buffering is turned on.  It also needs to be passed $mode
   # from the out_buffer_mode_get() function or it will be useless.
   function out_buffer_post($mode)
   {
-    switch($mode)
-    {
-      case 1:
-        # This output buffer doesn't need a footer.
-        $retval = TRUE;
-        break;
-
-      case 0:
-        $retval = FALSE;
-
-      // loic1: php3 fix
-      default:
-        $retval = FALSE;
-    }
-    return $retval;
+    # Mode 1 (gzip) doesn't need a footer.
+    return ($mode == 1);
   }
 
 } // $__OB_LIB_INC__
