@@ -125,8 +125,6 @@ for ($i = 0; $i < $fields_cnt; $i++) {
     //       stored or retrieved" so it does not mean that the contents is
     //       binary
 
-    //if ((strstr($row_table_def['Type'], 'blob') || strstr($row_table_def['Type'], 'binary'))
-    //    && !empty($data)) {
     if (strstr($row_table_def['True_Type'], 'blob')
         && !empty($data)
         && $cfgProtectBlob == TRUE) {

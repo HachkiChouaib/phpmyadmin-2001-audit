@@ -664,13 +664,6 @@ window.parent.frames['nav'].location.replace('<?php echo $reload_url; ?>');
             if (!empty($GLOBALS['sql_limit_to_append'])) {
                 echo $GLOBALS['sql_limit_to_append'];
             }
-            // loic1 : this was far to be optimal
-            // $is_append_limit = (isset($GLOBALS['pos'])
-            //                     && (eregi('^SELECT', $GLOBALS['sql_query']) && !eregi('^SELECT COUNT\((.*\.+)?\*\) FROM ', $GLOBALS['sql_query']))
-            //                     && !eregi('LIMIT[ 0-9,]+$', $GLOBALS['sql_query']));
-            // if ($is_append_limit) {
-            //     echo ' LIMIT ' . $GLOBALS['pos'] . ', ' . $GLOBALS['cfgMaxRows'];
-            // }
             echo "\n";
             ?>
         </td>
@@ -1350,13 +1343,7 @@ var errorMsg2 = '<?php echo(str_replace('\'', '\\\'', $GLOBALS['strNotValidNumbe
 
         $schema_create .= $crlf . ')';
 
-        // ??? Why bother about get_magic_quotes_gpc() here ???
-        // if (get_magic_quotes_gpc()) {
-        //     return stripslashes($schema_create);
-        // } else {
-        //     return $schema_create;
-        // }
-          return $schema_create;
+        return $schema_create;
     } // end of the 'get_table_def()' function
 
 
