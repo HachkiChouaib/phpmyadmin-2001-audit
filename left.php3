@@ -124,7 +124,7 @@ if ($num_dbs > 1) {
     <?php
 } // end if ($num_dbs > 1)
 
-else if ($num_dbs == 1) {
+elseif ($num_dbs == 1) {
     echo "\n";
     ?>
     <style type="text/css">
@@ -261,7 +261,7 @@ if ($num_dbs > 1) {
 } // end if ($server > 1)
 
 // Case where only one database has to be displayed
-else if ($num_dbs == 1) {
+elseif ($num_dbs == 1) {
     $db                  = $dblist[0];
     $tables              = @mysql_list_tables($db);
     $num_tables          = @mysql_numrows($tables);

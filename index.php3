@@ -14,7 +14,7 @@ if (empty($HTTP_HOST)) {
     if (!empty($HTTP_ENV_VARS) && isset($HTTP_ENV_VARS['HTTP_HOST'])) {
         $HTTP_HOST = $HTTP_ENV_VARS['HTTP_HOST'];
     }
-    else if (@getenv('HTTP_HOST')) {
+    elseif (@getenv('HTTP_HOST')) {
         $HTTP_HOST = getenv('HTTP_HOST');
     }
     else {

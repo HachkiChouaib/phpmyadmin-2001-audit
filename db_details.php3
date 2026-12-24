@@ -89,7 +89,7 @@ if ($num_tables == 0) {
     echo $strNoTablesFound . "\n";
 }
 // show table size on mysql >= 3.23 - staybyte - 11 June 2001
-else if (MYSQL_INT_VERSION >= 32300 && isset($tbl_cache)) {
+elseif (MYSQL_INT_VERSION >= 32300 && isset($tbl_cache)) {
     ?>
 
 
@@ -151,7 +151,7 @@ else if (MYSQL_INT_VERSION >= 32300 && isset($tbl_cache)) {
         if (isset($sts_data['Type'])) {
             if ($sts_data['Type'] == 'MRG_MyISAM') {
                 $mergetable = TRUE;
-            } else if (!eregi('ISAM|HEAP', $sts_data['Type'])) {
+            } elseif (!eregi('ISAM|HEAP', $sts_data['Type'])) {
                 $nonisam    = TRUE;
             }
         }
@@ -175,7 +175,7 @@ else if (MYSQL_INT_VERSION >= 32300 && isset($tbl_cache)) {
                 }
             }
             // MyISAM MERGE Table
-            else if ($mergetable == TRUE) {
+            elseif ($mergetable == TRUE) {
                 $formated_size = '&nbsp;-&nbsp;';
                 $unit          = '';
             }
@@ -314,7 +314,7 @@ if (isset($show_query) && $show_query == 'y') {
         $query_to_display = $sql_query_cpy;
     }
     // Other cases
-    else if (get_magic_quotes_gpc()) {
+    elseif (get_magic_quotes_gpc()) {
         $query_to_display = stripslashes($sql_query);
     }
     else {

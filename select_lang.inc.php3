@@ -116,10 +116,10 @@ if (!isset($lang)) {
     if (isset($HTTP_GET_VARS) && !empty($HTTP_GET_VARS['lang'])) {
         $lang = $HTTP_GET_VARS['lang'];
     }
-    else if (isset($HTTP_POST_VARS) && !empty($HTTP_POST_VARS['lang'])) {
+    elseif (isset($HTTP_POST_VARS) && !empty($HTTP_POST_VARS['lang'])) {
         $lang = $HTTP_POST_VARS['lang'];
     }
-    else if (isset($HTTP_COOKIE_VARS) && !empty($HTTP_COOKIE_VARS['lang'])) {
+    elseif (isset($HTTP_COOKIE_VARS) && !empty($HTTP_COOKIE_VARS['lang'])) {
         $lang = $HTTP_COOKIE_VARS['lang'];
     }
 }

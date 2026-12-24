@@ -140,7 +140,7 @@ else {
                     $quot = '';
                     $cmp  = 'IS';
                 }
-                else if ($types[$i] == 'string' || $types[$i] == 'blob') {
+                elseif ($types[$i] == 'string' || $types[$i] == 'blob') {
                     $quot = '\'';
                     $cmp  = 'LIKE';
                     if (get_magic_quotes_gpc()) {
@@ -148,15 +148,15 @@ else {
                     }
                     $fields[$i]     = sql_addslashes($fields[$i], TRUE);
                 }
-                else if ($types[$i] == 'date' || $types[$i] == 'time') {
+                elseif ($types[$i] == 'date' || $types[$i] == 'time') {
                     $quot = '\'';
                     $cmp  = '=';
                 }
-                else if (strstr($fields[$i], '%')) {
+                elseif (strstr($fields[$i], '%')) {
                     $quot = '\'';
                     $cmp  = 'LIKE';
                 }
-                else if (substr($fields[$i], 0, 1) == '<' || substr($fields[$i], 0, 1) == '>') {
+                elseif (substr($fields[$i], 0, 1) == '<' || substr($fields[$i], 0, 1) == '>') {
                     $quot = '';
                     $cmp  = '';
                 }

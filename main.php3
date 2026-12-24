@@ -18,7 +18,7 @@ require('./header.inc.php3');
 if (isset($message)) {
     show_message($message);
 }
-else if (!empty($reload) && $reload == 'true') {
+elseif (!empty($reload) && $reload == 'true') {
     // Reloads the navigation frame via JavaScript if required
     echo "\n";
     ?>

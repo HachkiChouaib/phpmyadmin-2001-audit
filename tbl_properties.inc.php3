@@ -11,7 +11,7 @@ if ($action == 'tbl_create.php3') {
     <input type="hidden" name="reload" value="true" />
     <?php
 }
-else if ($action == 'tbl_addfield.php3') {
+elseif ($action == 'tbl_addfield.php3') {
     echo "\n";
     ?>
     <?php echo pma_hidden_inputs(array('after_field' => $after_field)); ?>
@@ -74,7 +74,7 @@ for ($i = 0 ; $i < $num_fields; $i++) {
         $row['Type'] = '';
         $type        = '';
     }
-    else if (get_magic_quotes_gpc()) {
+    elseif (get_magic_quotes_gpc()) {
         $type        = stripslashes($row['Type']);
     }
     else {

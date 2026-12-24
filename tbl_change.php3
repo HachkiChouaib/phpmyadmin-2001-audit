@@ -129,7 +129,7 @@ for ($i = 0; $i < $fields_cnt; $i++) {
         && !empty($data)
         && $cfgProtectBlob == TRUE) {
         echo '        <td align="center">' . $strBinary . '</td>' . "\n";
-    } else if (strstr($row_table_def['True_Type'], 'enum') || strstr($row_table_def['True_Type'], 'set')) {
+    } elseif (strstr($row_table_def['True_Type'], 'enum') || strstr($row_table_def['True_Type'], 'set')) {
         echo '        <td align="center">--</td>' . "\n";
     } else {
         ?>
@@ -175,7 +175,7 @@ for ($i = 0; $i < $fields_cnt; $i++) {
             echo '        <td>' . $strTextAreaLength . '</td>' . "\n";
         }
     }
-    else if (strstr($row_table_def['True_Type'], 'enum')) {
+    elseif (strstr($row_table_def['True_Type'], 'enum')) {
         $enum        = str_replace('enum(', '', $row_table_def['Type']);
         $enum        = ereg_replace('\\)$', '', $enum);
         $enum        = explode('\',\'', substr($enum, 1, -1));
@@ -261,7 +261,7 @@ for ($i = 0; $i < $fields_cnt; $i++) {
         <?php
         echo "\n";
     }
-    else if (strstr($row_table_def['Type'], 'set')) {
+    elseif (strstr($row_table_def['Type'], 'set')) {
         $set = str_replace('set(', '', $row_table_def['Type']);
         $set = ereg_replace('\)$', '', $set);
         $set = explode(',', $set);
@@ -299,7 +299,7 @@ for ($i = 0; $i < $fields_cnt; $i++) {
     }
     // Change by Bernard M. Piller <bernard@bmpsystems.com>
     // We don't want binary data destroyed
-    else if (strstr($row_table_def['Type'], 'blob') && !empty($data)) {
+    elseif (strstr($row_table_def['Type'], 'blob') && !empty($data)) {
         if ($cfgProtectBlob == TRUE) {
             echo "\n";
             ?>

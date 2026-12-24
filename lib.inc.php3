@@ -242,7 +242,7 @@ if (!defined('__LIB_INC__')){
     /**
      * Otherwise, set up $cfgServer and do the usual login stuff.
      */
-    else if (isset($cfgServers[$server])) {
+    elseif (isset($cfgServers[$server])) {
         $cfgServer = $cfgServers[$server];
 
         // Check how the config says to connect to the server
@@ -273,13 +273,13 @@ if (!defined('__LIB_INC__')){
                 if (!empty($HTTP_SERVER_VARS) && isset($HTTP_SERVER_VARS['PHP_AUTH_USER'])) {
                     $PHP_AUTH_USER = $HTTP_SERVER_VARS['PHP_AUTH_USER'];
                 }
-                else if (isset($REMOTE_USER)) {
+                elseif (isset($REMOTE_USER)) {
                     $PHP_AUTH_USER = $REMOTE_USER;
                 }
-                else if (!empty($HTTP_ENV_VARS) && isset($HTTP_ENV_VARS['REMOTE_USER'])) {
+                elseif (!empty($HTTP_ENV_VARS) && isset($HTTP_ENV_VARS['REMOTE_USER'])) {
                     $PHP_AUTH_USER = $HTTP_ENV_VARS['REMOTE_USER'];
                 }
-                else if (@getenv('REMOTE_USER')) {
+                elseif (@getenv('REMOTE_USER')) {
                     $PHP_AUTH_USER = getenv('REMOTE_USER');
                 }
             }
@@ -289,13 +289,13 @@ if (!defined('__LIB_INC__')){
                 if (!empty($HTTP_SERVER_VARS) && isset($HTTP_SERVER_VARS['PHP_AUTH_PW'])) {
                     $PHP_AUTH_PW = $HTTP_SERVER_VARS['PHP_AUTH_PW'];
                 }
-                else if (isset($REMOTE_PASSWORD)) {
+                elseif (isset($REMOTE_PASSWORD)) {
                     $PHP_AUTH_PW = $REMOTE_PASSWORD;
                 }
-                else if (!empty($HTTP_ENV_VARS) && isset($HTTP_ENV_VARS['REMOTE_PASSWORD'])) {
+                elseif (!empty($HTTP_ENV_VARS) && isset($HTTP_ENV_VARS['REMOTE_PASSWORD'])) {
                     $PHP_AUTH_PW = $HTTP_ENV_VARS['REMOTE_PASSWORD'];
                 }
-                else if (@getenv('REMOTE_PASSWORD')) {
+                elseif (@getenv('REMOTE_PASSWORD')) {
                     $PHP_AUTH_PW = getenv('REMOTE_PASSWORD');
                 }
             }
@@ -336,7 +336,7 @@ if (!defined('__LIB_INC__')){
                 if ($dbh == FALSE) {
                     if (mysql_error()) {
                         $conn_error = mysql_error();
-                    } else if (isset($php_errormsg)) {
+                    } elseif (isset($php_errormsg)) {
                         $conn_error = $php_errormsg;
                     } else {
                         $conn_error = 'Cannot connect: invalid settings.';
@@ -349,7 +349,7 @@ if (!defined('__LIB_INC__')){
                                     . $cfgServer['stduser'] . ', '
                                     . $cfgServer['stdpass'] . ')';
                     mysql_die($conn_error, $local_query, FALSE, FALSE);
-                } else if (PHP_INT_VERSION >= 40000) {
+                } elseif (PHP_INT_VERSION >= 40000) {
                     @ini_set('track_errors', $bkp_track_err);
                 }
 
@@ -450,7 +450,7 @@ if (!defined('__LIB_INC__')){
         if ($link == FALSE) {
             if (mysql_error()) {
                 $conn_error = mysql_error();
-            } else if (isset($php_errormsg)) {
+            } elseif (isset($php_errormsg)) {
                 $conn_error = $php_errormsg;
             } else {
                 $conn_error = 'Cannot connect: invalid settings.';
@@ -463,7 +463,7 @@ if (!defined('__LIB_INC__')){
                             . $cfgServer['user'] . ', '
                             . $cfgServer['password'] . ')';
             mysql_die($conn_error, $local_query, FALSE, FALSE);
-        } else if (PHP_INT_VERSION >= 40000) {
+        } elseif (PHP_INT_VERSION >= 40000) {
             @ini_set('track_errors', $bkp_track_err);
         }
     } // end server connecting
@@ -716,11 +716,11 @@ window.parent.frames['nav'].location.replace('<?php echo $reload_url; ?>');
             $value = round($value/(1073741824/$dh))/$dh;
             $unit  = $GLOBALS['byteUnits'][3];
         }
-        else if ($value >= $li*1000) {
+        elseif ($value >= $li*1000) {
             $value = round($value/(1048576/$dh))/$dh;
             $unit  = $GLOBALS['byteUnits'][2];
         }
-        else if ($value >= $li) {
+        elseif ($value >= $li) {
             $value = round($value/(1024/$dh))/$dh;
             $unit  = $GLOBALS['byteUnits'][1];
         }
@@ -906,7 +906,7 @@ var errorMsg2 = '<?php echo(str_replace('\'', '\\\'', $GLOBALS['strNotValidNumbe
         if (isset($SelectNumRows) && $SelectNumRows != '') {
             $total = $SelectNumRows;
         }
-        else if (!$is_simple && !empty($table) && !empty($db)) {
+        elseif (!$is_simple && !empty($table) && !empty($db)) {
             $local_query = 'SELECT COUNT(*) as total FROM ' . backquote($db) . '.' . backquote($table);
             $result      = mysql_query($local_query) or mysql_die('', $local_query);
             $row         = mysql_fetch_array($result);
@@ -976,7 +976,7 @@ var errorMsg2 = '<?php echo(str_replace('\'', '\\\'', $GLOBALS['strNotValidNumbe
                         $unsorted_sql_query = trim($regs1[1] . ' ' . $regs2[5]);
                         $sql_order          = trim($regs2[1]);
                     }
-                    else if (eregi('((.*)) (LIMIT (.*)|PROCEDURE (.*)|FOR UPDATE|LOCK IN SHARE MODE)', $regs1[2], $regs3)) {
+                    elseif (eregi('((.*)) (LIMIT (.*)|PROCEDURE (.*)|FOR UPDATE|LOCK IN SHARE MODE)', $regs1[2], $regs3)) {
                         $unsorted_sql_query = trim($regs1[1] . ' ' . $regs3[3]);
                         $sql_order          = trim($regs3[1]) . ' ASC';
                     } else {
@@ -1002,11 +1002,11 @@ var errorMsg2 = '<?php echo(str_replace('\'', '\\\'', $GLOBALS['strNotValidNumbe
                     $sort_order = ' ORDER BY ' . backquote($field->name) . ' ' . $cfgOrder;
                     $order_img  = '';
                 }
-                else if (substr($sql_order, -3) == 'ASC' && $is_in_sort) {
+                elseif (substr($sql_order, -3) == 'ASC' && $is_in_sort) {
                     $sort_order = ' ORDER BY ' . backquote($field->name) . ' DESC';
                     $order_img  = '&nbsp;<img src="./images/asc_order.gif" border="0" width="7" height="7" alt="ASC" />';
                 }
-                else if (substr($sql_order, -4) == 'DESC' && $is_in_sort) {
+                elseif (substr($sql_order, -4) == 'DESC' && $is_in_sort) {
                     $sort_order = ' ORDER BY ' . backquote($field->name) . ' ASC';
                     $order_img  = '&nbsp;<img src="./images/desc_order.gif" border="0" width="7" height="7" alt="DESC" />';
                 }
@@ -1158,7 +1158,7 @@ var errorMsg2 = '<?php echo(str_replace('\'', '\\\'', $GLOBALS['strNotValidNumbe
                     } else {
                         echo '    <td align="right">&nbsp;</td>' . "\n";
                     }
-                } else if ($GLOBALS['cfgShowBlob'] == FALSE && eregi('BLOB', $primary->type)) {
+                } elseif ($GLOBALS['cfgShowBlob'] == FALSE && eregi('BLOB', $primary->type)) {
                     // loic1 : mysql_fetch_fields returns BLOB in place of TEXT
                     // fields type, however TEXT fields must be displayed even
                     // if $cfgShowBlob is false -> get the true type of the
@@ -1331,9 +1331,9 @@ var errorMsg2 = '<?php echo(str_replace('\'', '\\\'', $GLOBALS['strNotValidNumbe
             $schema_create     .= ',' . $crlf;
             if ($x == 'PRIMARY') {
                 $schema_create .= '   PRIMARY KEY (';
-            } else if (substr($x, 0, 6) == 'UNIQUE') {
+            } elseif (substr($x, 0, 6) == 'UNIQUE') {
                 $schema_create .= '   UNIQUE ' . substr($x, 7) . ' (';
-            } else if (substr($x, 0, 8) == 'FULLTEXT') {
+            } elseif (substr($x, 0, 8) == 'FULLTEXT') {
                 $schema_create .= '   FULLTEXT ' . substr($x, 9) . ' (';
             } else {
                 $schema_create .= '   KEY ' . $x . ' (';
@@ -1415,7 +1415,7 @@ var errorMsg2 = '<?php echo(str_replace('\'', '\\\'', $GLOBALS['strNotValidNumbe
                 for ($j = 0; $j < $fields_cnt; $j++) {
                     if (!isset($row[$j])) {
                         $values[]     = 'NULL';
-                    } else if (!empty($row[$j])) {
+                    } elseif (!empty($row[$j])) {
                         // a number
                         if ($field_num[$j]) {
                             $values[] = $row[$j];
@@ -1515,7 +1515,7 @@ var errorMsg2 = '<?php echo(str_replace('\'', '\\\'', $GLOBALS['strNotValidNumbe
             for ($j = 0; $j < mysql_num_fields($result); $j++) {
                 if (!isset($row[$j])) {
                     $schema_insert .= ' NULL,';
-                } else if ($row[$j] != '') {
+                } elseif ($row[$j] != '') {
                     $dummy  = '';
                     $srcstr = $row[$j];
                     for ($xx = 0; $xx < strlen($srcstr); $xx++) {
@@ -1692,7 +1692,7 @@ var errorMsg2 = '<?php echo(str_replace('\'', '\\\'', $GLOBALS['strNotValidNumbe
                 if (!isset($row[$j])) {
                     $schema_insert .= 'NULL';
                 }
-                else if ($row[$j] != '') {
+                elseif ($row[$j] != '') {
                     // loic1 : always enclose fields
                     if ($what == 'excel') {
                         $row[$j]   = ereg_replace("\015(\012)?", "\012", $row[$j]);

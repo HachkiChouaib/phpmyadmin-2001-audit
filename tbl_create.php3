@@ -79,7 +79,7 @@ else {
         mysql_die($strTableEmpty);
     }
     // No valid number of fields
-    else if (empty($num_fields) || !is_int($num_fields)) {
+    elseif (empty($num_fields) || !is_int($num_fields)) {
         mysql_die($strFieldsEmpty);
     }
     // Table name and number of fields are valid -> show the form

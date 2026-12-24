@@ -104,7 +104,7 @@ if (isset($primary_key) && ($submit_type != $strInsertAsNewRow)) {
             && ("'" . sql_addslashes(urldecode($fields_prev[$encoded_key])) . "'" == $val)) {
             continue;
         }
-        else if (!empty($val)) {
+        elseif (!empty($val)) {
             $function   = isset($funcs[$encoded_key]) ? $funcs[$encoded_key] : '';
             $valuelist .= backquote($key) . ' = ' . pma_apply_function($function, $val) . ', ';
         }

@@ -107,10 +107,10 @@ else {
     if (isset($bzip) && $bzip == 'bzip') {
         $ext       = 'bz2';
         $mime_type = 'application/x-bzip';
-    } else if (isset($gzip) && $gzip == 'gzip') {
+    } elseif (isset($gzip) && $gzip == 'gzip') {
         $ext       = 'gz';
         $mime_type = 'application/x-gzip';
-    } else if ($what == 'csv' || $what == 'excel') {
+    } elseif ($what == 'csv' || $what == 'excel') {
         $ext       = 'csv';
         $mime_type = 'text/x-csv';
     } else {
@@ -212,7 +212,7 @@ else {
         // Handles the EOL character
         if ($GLOBALS['what'] == 'excel') {
             $add_character = "\015\012";
-        } else if (empty($add_character)) {
+        } elseif (empty($add_character)) {
             $add_character = $GLOBALS['crlf'];
         } else {
             if (get_magic_quotes_gpc()) {
@@ -240,7 +240,7 @@ if (isset($bzip) && $bzip == 'bzip') {
     } 
 }
 // 2. as a gzipped file
-else if (isset($gzip) && $gzip == 'gzip') {
+elseif (isset($gzip) && $gzip == 'gzip') {
     if ($gzip == 'gzip' && @function_exists('gzencode')) {
         // without the optional parameter level because it bug
         echo gzencode($dump_buffer);

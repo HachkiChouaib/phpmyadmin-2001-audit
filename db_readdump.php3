@@ -58,7 +58,7 @@ if ($sql_file != 'none') {
         }
     }
 }
-else if (empty($id_bookmark) && get_magic_quotes_gpc() == 1) {
+elseif (empty($id_bookmark) && get_magic_quotes_gpc() == 1) {
 	$sql_query = stripslashes($sql_query);
 }
 $sql_query = trim($sql_query);
@@ -112,7 +112,7 @@ if ($sql_query != '') {
     }
 
     // Runs multiple queries
-    else if (mysql_select_db($db)) {
+    elseif (mysql_select_db($db)) {
         for ($i = 0; $i < $pieces_count; $i++) {
             $a_sql_query = trim($pieces[$i]);
             if (!empty($a_sql_query) && $a_sql_query[0] != '#') {

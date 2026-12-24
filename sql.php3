@@ -70,7 +70,7 @@ if (isset($btnDrop) || isset($navig)) {
  */
 if (empty($goto)) {
     $goto = (empty($table)) ? 'db_details.php3' : 'tbl_properties.php3';
-} else if ($goto == 'sql.php3') {
+} elseif ($goto == 'sql.php3') {
     $goto = 'sql.php3'
           . '?lang=' . $lang
           . '&server=' . $server
@@ -145,7 +145,7 @@ if ($do_confirm) {
 else {
     if (!isset($sql_query)) {
         $sql_query = '';
-    } else if (get_magic_quotes_gpc()) {
+    } elseif (get_magic_quotes_gpc()) {
         $sql_query = stripslashes($sql_query);
     }
 
@@ -162,13 +162,13 @@ else {
     if (eregi('^SELECT ', $sql_query)) {
         $is_select   = TRUE;
         $is_count    = (eregi('^SELECT COUNT\((.*\.+)?\*\) FROM ', $sql_query));
-    } else if (eregi('^DELETE ', $sql_query)) {
+    } elseif (eregi('^DELETE ', $sql_query)) {
         $is_delete   = TRUE;
         $is_affected = TRUE;
-    } else if (eregi('^(INSERT|LOAD DATA) ', $sql_query)) {
+    } elseif (eregi('^(INSERT|LOAD DATA) ', $sql_query)) {
         $is_insert   = TRUE;
         $is_affected = TRUE;
-    } else if (eregi('^UPDATE ', $sql_query)) {
+    } elseif (eregi('^UPDATE ', $sql_query)) {
         $is_affected = TRUE;
     }
 
@@ -212,7 +212,7 @@ else {
     // Gets the number of rows affected/returned
     if (!$is_affected) {
         $num_rows = @mysql_num_rows($result);
-    } else if (!isset($num_rows)) {
+    } elseif (!isset($num_rows)) {
         $num_rows = @mysql_affected_rows();
     }
 
@@ -221,7 +221,7 @@ else {
     if (empty($sql_limit_to_append)) {
         $SelectNumRows = $num_rows;
     }
-    else if ($is_select) {
+    elseif ($is_select) {
         // reads only the from-part of the query...
         $array = split(' from | FROM | order | ORDER | having | HAVING | limit | LIMIT | group by | GROUP BY', $sql_query);
         if (!empty($array[1])) {
@@ -251,11 +251,11 @@ else {
         if (file_exists('./' . $goto)) {
             if ($is_delete) {
                 $message = $strDeletedRows . '&nbsp;' . $num_rows;
-            } else if ($is_insert) {
+            } elseif ($is_insert) {
                 $message = $strInsertedRows . '&nbsp;' . $num_rows;
-            } else if ($is_affected) {
+            } elseif ($is_affected) {
                 $message = $strAffectedRows . '&nbsp;' . $num_rows;
-            } else if (!empty($zero_rows)) {
+            } elseif (!empty($zero_rows)) {
                 $message = strip_tags($zero_rows);
             } else {
                 $message = $strEmptyResultSet;
@@ -290,7 +290,7 @@ else {
             $display = eregi('^((SHOW (VARIABLES|PROCESSLIST|STATUS|TABLE|GRANTS|CREATE|LOGS))|((CHECK|ANALYZE|REPAIR|OPTIMIZE) TABLE ))', $sql_query, $which);
             if (!empty($which[2]) && !empty($which[3])) {
                 $display = 'simple';
-            } else if (!empty($which[4]) && !empty($which[5])) {
+            } elseif (!empty($which[4]) && !empty($which[5])) {
                 $display = 'bkmOnly';
             }
         }

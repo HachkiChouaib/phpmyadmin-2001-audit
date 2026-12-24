@@ -32,7 +32,7 @@ if ($server > 0) {
     }
     if ($num_dbs && empty($true_dblist)) {
         $dblist = array();
-    } else if ($num_dbs) {
+    } elseif ($num_dbs) {
         for ($i = 0; $i < $num_dbs; $i++) {
             if (isset($true_dblist[$dblist[$i]])) {
                 $dblist_valid[] = $dblist[$i];
