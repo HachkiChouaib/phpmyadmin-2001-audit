@@ -33,7 +33,7 @@ $url_query = 'lang=' . $lang
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Frameset//EN" "DTD/xhtml1-frameset.dtd">
 <html>
 <head>
-<title>phpMyAdmin <?php echo PHPMYADMIN_VERSION; ?> - <?php echo $HTTP_HOST; ?></title>
+<title>phpMyAdmin <?php echo PHPMYADMIN_VERSION; ?> - <?php echo htmlspecialchars($HTTP_HOST); ?></title>
 </head>
 
 <frameset cols="<?php echo $cfgLeftWidth; ?>,*"  rows="*" border="0" frameborder="0">
