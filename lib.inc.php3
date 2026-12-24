@@ -1520,16 +1520,36 @@ var errorMsg2 = '<?php echo(str_replace('\'', '\\\'', $GLOBALS['strNotValidNumbe
                     $srcstr = $row[$j];
                     for ($xx = 0; $xx < strlen($srcstr); $xx++) {
                         $yy = strlen($dummy);
-                        if ($srcstr[$xx] == "\\")   $dummy .= "\\\\";
-                        if ($srcstr[$xx] == "'")    $dummy .= "\\'";
-                        if ($srcstr[$xx] == "\"")   $dummy .= "\\\"";
-                        if ($srcstr[$xx] == "\x00") $dummy .= "\\0";
-                        if ($srcstr[$xx] == "\x0a") $dummy .= "\\n";
-                        if ($srcstr[$xx] == "\x0d") $dummy .= "\\r";
-                        if ($srcstr[$xx] == "\x08") $dummy .= "\\b";
-                        if ($srcstr[$xx] == "\t")   $dummy .= "\\t";
-                        if ($srcstr[$xx] == "\x1a") $dummy .= "\\Z";
-                        if (strlen($dummy) == $yy)  $dummy .= $srcstr[$xx];
+                        if ($srcstr[$xx] == "\\") {
+                            $dummy .= "\\\\";
+                        }
+                        if ($srcstr[$xx] == "'") {
+                            $dummy .= "\\'";
+                        }
+                        if ($srcstr[$xx] == "\"") {
+                            $dummy .= "\\\"";
+                        }
+                        if ($srcstr[$xx] == "\x00") {
+                            $dummy .= "\\0";
+                        }
+                        if ($srcstr[$xx] == "\x0a") {
+                            $dummy .= "\\n";
+                        }
+                        if ($srcstr[$xx] == "\x0d") {
+                            $dummy .= "\\r";
+                        }
+                        if ($srcstr[$xx] == "\x08") {
+                            $dummy .= "\\b";
+                        }
+                        if ($srcstr[$xx] == "\t") {
+                            $dummy .= "\\t";
+                        }
+                        if ($srcstr[$xx] == "\x1a") {
+                            $dummy .= "\\Z";
+                        }
+                        if (strlen($dummy) == $yy) {
+                            $dummy .= $srcstr[$xx];
+                        }
                     }
                     $schema_insert .= " '" . $dummy . "',";
                 } else {
