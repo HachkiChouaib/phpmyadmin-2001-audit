@@ -193,23 +193,8 @@ while ($row = mysql_fetch_array($result)) {
     $bgcolor          = ($i % 2) ? $cfgBgcolorOne : $cfgBgcolorTwo;
     $aryFields[]      = $row['Field'];
 
-    $field            = pma_describe_field($row);
-    $type             = $field['type'];
-    $type_nowrap      = $field['nowrap'];
-    $strAttribute     = $field['attribute'];
-    if ($field['default'] != '') {
-        $row['Default'] = $field['default'];
-    }
-    echo "\n";
-    ?>
-<tr bgcolor="<?php echo $bgcolor; ?>">
-    <td nowrap="nowrap"><?php echo htmlspecialchars($row['Field']); ?>&nbsp;</td>
-    <td<?php echo $type_nowrap; ?>><?php echo $type; ?></td>
-    <td nowrap="nowrap"><?php echo $strAttribute; ?></td>
-    <td><?php echo (($row['Null'] == '') ? $strNo : $strYes); ?>&nbsp;</td>
-    <td nowrap="nowrap"><?php if (isset($row['Default'])) echo $row['Default']; ?>&nbsp;</td>
-    <td nowrap="nowrap"><?php echo $row['Extra']; ?>&nbsp;</td>
-    <?php
+    echo "\n" . '<tr bgcolor="' . $bgcolor . '">' . "\n";
+    show_field_cells($row);
     if (empty($printer_friendly)) {
         echo "\n";
         ?>
