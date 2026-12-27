@@ -351,7 +351,7 @@ var errorMsg0 = '<?php echo(str_replace('\'', '\\\'', $strFormEmpty)); ?>';
         'fields[query]' => urlencode($sql_query)
     ));
     ?>
-    <input type="text" name="fields[label]" value="" />
+    <input aria-label="<?php echo pma_text('strBookmarkLabel'); ?>" type="text" name="fields[label]" value="" />
     <input type="submit" name="store_bkm" value="<?php echo $strBookmarkThis; ?>" />
 </form>
                 <?php

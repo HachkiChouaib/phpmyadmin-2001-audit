@@ -83,7 +83,7 @@ if ($server == 0 || count($cfgServers) > 1) {
 <tr>
     <td>
         <form action="index.php3" target="_top">
-            <select name="server">
+            <select aria-label="<?php echo pma_text('strServerChoice'); ?>" name="server">
     <?php
     echo "\n";
     reset($cfgServers);
@@ -215,7 +215,7 @@ if ($server > 0
                 <?php echo $strCreateNewDatabase . '&nbsp;' . show_docu('manual_Reference.html#CREATE_DATABASE'); ?><br />
                 <?php echo pma_hidden_inputs(array('server' => $server, 'lang' => $lang)); ?>
                 <input type="hidden" name="reload" value="true" />
-                <input type="text" name="db" value="<?php echo htmlspecialchars($db_to_create); ?>" />
+                <input aria-label="<?php echo pma_text('strDatabase'); ?>" type="text" name="db" value="<?php echo htmlspecialchars($db_to_create); ?>" />
                 <input type="submit" value="<?php echo $strCreate; ?>" />
             </form>
             </td>
@@ -321,7 +321,7 @@ if ($server > 0
                 <?php echo $strCreateNewDatabase . ' &nbsp;' . show_docu('manual_Reference.html#CREATE_DATABASE'); ?><br />
                 <?php echo pma_hidden_inputs(array('server' => $server, 'lang' => $lang)); ?>
                 <input type="hidden" name="reload" value="true" />
-                <input type="text" name="db" />
+                <input aria-label="<?php echo pma_text('strDatabase'); ?>" type="text" name="db" />
                 <input type="submit" value="<?php echo $strCreate; ?>" />
             </form>
             </td>
@@ -421,7 +421,7 @@ if (empty($cfgLang)) {
                 <form method="post" action="index.php3" target="_top">
                     <?php echo pma_hidden_inputs(array('server' => $server)); ?>
                     Language:
-                    <select name="lang" onchange="this.form.submit();">
+                    <select aria-label="Language" name="lang" onchange="this.form.submit();">
     <?php
     echo "\n";
 

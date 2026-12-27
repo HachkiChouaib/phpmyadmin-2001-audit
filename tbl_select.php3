@@ -32,7 +32,7 @@ if (!isset($param) || $param[0] == '') {
     &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
     <?php echo $strSelectFields; ?>&nbsp;:<br />
     &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-    <select name="param[]" size="10" multiple="multiple">
+    <select aria-label="<?php echo pma_text('strSelectFields'); ?>" name="param[]" size="10" multiple="multiple">
         <?php
         echo "\n";
         // Displays the list of the fields
@@ -45,13 +45,13 @@ if (!isset($param) || $param[0] == '') {
         <li>
             <div style="margin-bottom: 10px">
             <?php echo $strDisplay; ?>&nbsp;
-            <input type="text" size="4" name="sessionMaxRows" value="<?php echo $cfgMaxRows; ?>" />
+            <input aria-label="<?php echo pma_text('strRows'); ?>" type="text" size="4" name="sessionMaxRows" value="<?php echo $cfgMaxRows; ?>" />
             <?php echo $strLimitNumRows . "\n"; ?>
             </div>
         </li>
         <li>
             <?php echo $strAddSearchConditions; ?><br />
-            <input type="text" name="where" />&nbsp;
+            <input aria-label="<?php echo pma_text('strAddSearchConditions'); ?>" type="text" name="where" />&nbsp;
             <?php print show_docu("manual_Reference.html#Functions") . "\n"; ?>
             <br /><br />
             <?php echo '<i>' . $strOr . '</i> ' . $strDoAQuery; ?><br />
@@ -72,7 +72,7 @@ if (!isset($param) || $param[0] == '') {
                 <td><?php echo htmlspecialchars($fields_list[$i]); ?></td>
                 <td><?php echo $fields_type[$i]; ?></td>
                 <td>
-                    <input type="text" name="fields[]" size="<?php echo $fieldsize; ?>" maxlength="<?php echo $maxlength; ?>" />
+                    <input aria-label="<?php echo pma_text('strValue'); ?>" type="text" name="fields[]" size="<?php echo $fieldsize; ?>" maxlength="<?php echo $maxlength; ?>" />
                     <input type="hidden" name="names[]" value="<?php echo urlencode($fields_list[$i]); ?>" />
                     <input type="hidden" name="types[]" value="<?php echo $fields_type[$i]; ?>" />
                 </td>
@@ -85,7 +85,7 @@ if (!isset($param) || $param[0] == '') {
         </li>
         <li>
             <?php echo $strDisplayOrder; ?><br />
-            <select name="orderField" style="vertical-align: middle">
+            <select aria-label="<?php echo pma_text('strDisplayOrder'); ?>" name="orderField" style="vertical-align: middle">
                 <option value="--nil--"></option>
         <?php
         echo "\n";
@@ -96,9 +96,9 @@ if (!isset($param) || $param[0] == '') {
         } // end for
         ?>
             </select>
-            <input type="radio" name="order" value="ASC" checked="checked" />
+            <input aria-label="<?php echo pma_text('strAscending'); ?>" type="radio" name="order" value="ASC" checked="checked" />
             <?php echo $strAscending; ?>&nbsp;
-            <input type="radio" name="order" value="DESC" />
+            <input aria-label="<?php echo pma_text('strDescending'); ?>" type="radio" name="order" value="DESC" />
             <?php echo $strDescending; ?><br /><br />
         </li>
     </ul>

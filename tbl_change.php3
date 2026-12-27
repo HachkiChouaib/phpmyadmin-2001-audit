@@ -134,7 +134,7 @@ for ($i = 0; $i < $fields_cnt; $i++) {
     } else {
         ?>
         <td>
-            <select name="funcs[<?php echo urlencode($field); ?>]">
+            <select aria-label="<?php echo pma_text('strFunction', $field); ?>" name="funcs[<?php echo urlencode($field); ?>]">
                 <option></option>
         <?php
         echo "\n";
@@ -167,7 +167,7 @@ for ($i = 0; $i < $fields_cnt; $i++) {
         ?>
         <td>
             <?php echo $backup_field . "\n"; ?>
-            <textarea name="fields[<?php echo urlencode($field); ?>]" rows="<?php echo $cfgTextareaRows; ?>" cols="<?php echo $cfgTextareaCols; ?>"><?php if (!empty($special_chars)) echo $special_chars; ?></textarea>
+            <textarea aria-label="<?php echo pma_text('strValue', $field); ?>" name="fields[<?php echo urlencode($field); ?>]" rows="<?php echo $cfgTextareaRows; ?>" cols="<?php echo $cfgTextareaCols; ?>"><?php if (!empty($special_chars)) echo $special_chars; ?></textarea>
         </td>
         <?php
         echo "\n";
@@ -191,7 +191,7 @@ for ($i = 0; $i < $fields_cnt; $i++) {
         if (strlen($row_table_def['Type']) > 20) {
             echo "\n";
             ?>
-            <select name="field_<?php echo bin2hex($field); ?>[]">
+            <select aria-label="<?php echo pma_text('strValue', $field); ?>" name="field_<?php echo bin2hex($field); ?>[]">
                 <option value=""></option>
             <?php
             echo "\n";
@@ -277,7 +277,7 @@ for ($i = 0; $i < $fields_cnt; $i++) {
         <td>
             <?php echo $backup_field . "\n"; ?>
             <input type="hidden" name="fields[<?php echo urlencode($field); ?>]" value="$set$" />
-            <select name="field_<?php echo bin2hex($field); ?>[]" size="<?php echo $size; ?>" multiple="multiple">
+            <select aria-label="<?php echo pma_text('strValue', $field); ?>" name="field_<?php echo bin2hex($field); ?>[]" size="<?php echo $size; ?>" multiple="multiple">
         <?php
         echo "\n";
         $countset = count($set);
@@ -312,7 +312,7 @@ for ($i = 0; $i < $fields_cnt; $i++) {
             ?>
         <td>
             <?php echo $backup_field . "\n"; ?>
-            <textarea name="fields[<?php echo urlencode($field); ?>]" rows="<?php echo $cfgTextareaRows; ?>" cols="<?php echo $cfgTextareaCols; ?>"><?php if (!empty($special_chars)) echo $special_chars; ?></textarea>
+            <textarea aria-label="<?php echo pma_text('strValue', $field); ?>" name="fields[<?php echo urlencode($field); ?>]" rows="<?php echo $cfgTextareaRows; ?>" cols="<?php echo $cfgTextareaCols; ?>"><?php if (!empty($special_chars)) echo $special_chars; ?></textarea>
         </td>
             <?php
         } // end if...else
@@ -324,7 +324,7 @@ for ($i = 0; $i < $fields_cnt; $i++) {
         ?>
         <td>
             <?php echo $backup_field . "\n"; ?>
-            <input type="text" name="fields[<?php echo urlencode($field); ?>]" value="<?php echo $special_chars; ?>" size="<?php echo $fieldsize; ?>" maxlength="<?php echo $maxlength; ?>" />
+            <input aria-label="<?php echo pma_text('strValue', $field); ?>" type="text" name="fields[<?php echo urlencode($field); ?>]" value="<?php echo $special_chars; ?>" size="<?php echo $fieldsize; ?>" maxlength="<?php echo $maxlength; ?>" />
         </td>
         <?php
     }

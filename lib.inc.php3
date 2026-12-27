@@ -513,6 +513,22 @@ if (!defined('__LIB_INC__')){
 
 
     /**
+     * Returns a translated message that can be used in an html attribute.
+     *
+     * @param   string   the name of the message ('strField'...)
+     * @param   string   a detail to add after it (field name...)
+     *
+     * @return  string   the text
+     */
+    function pma_text($name, $detail = '')
+    {
+        $text = str_replace('"', '&quot;', strip_tags($GLOBALS[$name]));
+
+        return ($detail == '') ? $text : $text . ' ' . htmlspecialchars($detail);
+    } // end of the 'pma_text()' function
+
+
+    /**
      * Builds the hidden fields of a form, with escaped values.
      *
      * @param   array    the fields (name => value)
@@ -820,9 +836,9 @@ window.parent.frames['nav'].location.replace('<?php echo $reload_url; ?>');
             onsubmit="return (checkFormElementInRange(this, 'pos', 0, <?php echo $SelectNumRows-1; ?>) && checkFormElementInRange(this, 'sessionMaxRows'))">
             <?php echo pma_hidden_inputs($form_fields); ?>
             <input type="submit" name="navig" value="<?php echo $GLOBALS['strShow']; ?>&nbsp;:" />
-            <input type="text" name="sessionMaxRows" size="3" value="<?php echo $sessionMaxRows; ?>" />
+            <input aria-label="<?php echo pma_text('strRows'); ?>" type="text" name="sessionMaxRows" size="3" value="<?php echo $sessionMaxRows; ?>" />
             <?php echo $GLOBALS['strRowsFrom'] . "\n"; ?>
-            <input type="text" name="pos" size="3" value="<?php echo (($pos_next >= $SelectNumRows) ? 0 : $pos_next); ?>" />
+            <input aria-label="<?php echo pma_text('strRowsFrom'); ?>" type="text" name="pos" size="3" value="<?php echo (($pos_next >= $SelectNumRows) ? 0 : $pos_next); ?>" />
         </form>
     </td>
     <td>

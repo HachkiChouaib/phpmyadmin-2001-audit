@@ -358,15 +358,15 @@ if ($num_tables > 0) {
             <input type="hidden" name="prev_sql_query" value="<?php echo ((!empty($query_to_display)) ? urlencode($query_to_display) : ''); ?>" />
             <?php echo $strRunSQLQuery . $db . ' ' . show_docu('manual_Reference.html#SELECT'); ?>&nbsp;:<br />
             <div style="margin-bottom: 5px">
-<textarea name="sql_query" cols="<?php echo $cfgTextareaCols; ?>" rows="<?php echo $cfgTextareaRows; ?>" wrap="virtual">
+<textarea aria-label="<?php echo pma_text('strSQLQuery'); ?>" name="sql_query" cols="<?php echo $cfgTextareaCols; ?>" rows="<?php echo $cfgTextareaRows; ?>" wrap="virtual">
 <?php echo ((!empty($query_to_display)) ? htmlspecialchars($query_to_display) : ''); ?>
 </textarea><br />
-            <input type="checkbox" name="show_query" value="y" checked="checked" />&nbsp;
+            <input aria-label="<?php echo pma_text('strShowThisQuery'); ?>" type="checkbox" name="show_query" value="y" checked="checked" />&nbsp;
                 <?php echo $strShowThisQuery; ?><br />
             </div>
             <?php echo "<i>$strOr</i> $strLocationTextfile"; ?>&nbsp;:<br />
             <div style="margin-bottom: 5px">
-            <input type="file" name="sql_file" /><br />
+            <input aria-label="<?php echo pma_text('strLocationTextfile'); ?>" type="file" name="sql_file" /><br />
             </div>
 <?php
 // Bookmark Support
@@ -420,7 +420,7 @@ if ($num_tables > 0) {
         echo "\n";
         ?>
             <td>
-                <select name="table_select[]" size="5" multiple="multiple">
+                <select aria-label="<?php echo pma_text('strTables'); ?>" name="table_select[]" size="5" multiple="multiple">
         <?php
         $i = 0;
         echo "\n";
@@ -437,29 +437,29 @@ if ($num_tables > 0) {
     echo "\n";
     ?>
             <td valign="middle">
-                <input type="radio" name="what" value="structure" checked="checked" />
+                <input aria-label="<?php echo pma_text('strStrucOnly'); ?>" type="radio" name="what" value="structure" checked="checked" />
                 <?php echo $strStrucOnly; ?><br />
-                <input type="radio" name="what" value="data" />
+                <input aria-label="<?php echo pma_text('strStrucData'); ?>" type="radio" name="what" value="data" />
                 <?php echo $strStrucData; ?><br />
-                <input type="radio" name="what" value="dataonly" />
+                <input aria-label="<?php echo pma_text('strDataOnly'); ?>" type="radio" name="what" value="dataonly" />
                 <?php echo $strDataOnly . "\n"; ?>
             </td>
         </tr>
         <tr>
             <td<?php echo $colspan; ?>>
-                <input type="checkbox" name="drop" value="1" />
+                <input aria-label="<?php echo pma_text('strStrucDrop'); ?>" type="checkbox" name="drop" value="1" />
                 <?php echo $strStrucDrop . "\n"; ?>
             </td>
         </tr>
         <tr>
             <td<?php echo $colspan; ?>>
-                <input type="checkbox" name="showcolumns" value="yes" />
+                <input aria-label="<?php echo pma_text('strCompleteInserts'); ?>" type="checkbox" name="showcolumns" value="yes" />
                 <?php echo $strCompleteInserts . "\n"; ?>
             </td>
         </tr>
         <tr>
             <td<?php echo $colspan; ?>>
-                <input type="checkbox" name="extended_ins" value="yes" />
+                <input aria-label="<?php echo pma_text('strExtendedInserts'); ?>" type="checkbox" name="extended_ins" value="yes" />
                 <?php echo $strExtendedInserts . "\n"; ?>
             </td>
         </tr>
@@ -469,7 +469,7 @@ if ($num_tables > 0) {
         ?>
         <tr>
             <td<?php echo $colspan; ?>>
-                <input type="checkbox" name="use_backquotes" value="1" />
+                <input aria-label="<?php echo pma_text('strUseBackquotes'); ?>" type="checkbox" name="use_backquotes" value="1" />
                 <?php echo $strUseBackquotes . "\n"; ?>
             </td>
         </tr>
@@ -479,7 +479,7 @@ if ($num_tables > 0) {
     ?>
         <tr>
             <td<?php echo $colspan; ?>>
-                <input type="checkbox" name="asfile" value="sendit" onclick="return checkTransmitDump(this.form, 'transmit')" />
+                <input aria-label="<?php echo pma_text('strSend'); ?>" type="checkbox" name="asfile" value="sendit" onclick="return checkTransmitDump(this.form, 'transmit')" />
                 <?php echo $strSend . "\n"; ?>
     <?php
     // gzip and bzip2 encode features
@@ -490,13 +490,13 @@ if ($num_tables > 0) {
             echo "\n" . '                (';
             if ($is_gzip) {
                 ?>
-                <input type="checkbox" name="gzip" value="gzip" onclick="return checkTransmitDump(this.form, 'gzip')" /><?php echo $strGzip . (($is_bzip) ? '&nbsp;' : '') . "\n"; ?>
+                <input aria-label="<?php echo pma_text('strGzip'); ?>" type="checkbox" name="gzip" value="gzip" onclick="return checkTransmitDump(this.form, 'gzip')" /><?php echo $strGzip . (($is_bzip) ? '&nbsp;' : '') . "\n"; ?>
                 <?php
             }
             if ($is_bzip) {
                 echo "\n"
                 ?>
-                <input type="checkbox" name="bzip" value="bzip" onclick="return checkTransmitDump(this.form, 'bzip')" /><?php echo $strBzip . "\n"; ?>
+                <input aria-label="<?php echo pma_text('strBzip'); ?>" type="checkbox" name="bzip" value="bzip" onclick="return checkTransmitDump(this.form, 'bzip')" /><?php echo $strBzip . "\n"; ?>
                 <?php
             }
             echo "\n" . '                )';

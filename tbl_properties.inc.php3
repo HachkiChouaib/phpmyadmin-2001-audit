@@ -64,10 +64,10 @@ for ($i = 0 ; $i < $num_fields; $i++) {
     }
     echo "\n";
     ?>
-            <input type="text" name="field_name[]" size="10" value="<?php if (isset($row) && isset($row['Field'])) echo str_replace('"', '&quot;', $row['Field']); ?>" />
+            <input aria-label="<?php echo pma_text('strField'); ?>" type="text" name="field_name[]" size="10" value="<?php if (isset($row) && isset($row['Field'])) echo str_replace('"', '&quot;', $row['Field']); ?>" />
         </td>
         <td>
-            <select name="field_type[]">
+            <select aria-label="<?php echo pma_text('strType'); ?>" name="field_type[]">
     <?php
     echo "\n";
     if (empty($row['Type'])) {
@@ -114,10 +114,10 @@ for ($i = 0 ; $i < $num_fields; $i++) {
     }
     echo "\n";
     ?>
-            <input type="text" name="field_length[]" size="8" value="<?php echo str_replace('"', '&quot;', $length); ?>" />
+            <input aria-label="<?php echo pma_text('strLengthSet'); ?>" type="text" name="field_length[]" size="8" value="<?php echo str_replace('"', '&quot;', $length); ?>" />
         </td>
         <td>
-            <select name="field_attribute[]">
+            <select aria-label="<?php echo pma_text('strAttr'); ?>" name="field_attribute[]">
     <?php
     echo "\n";
     $binary           = eregi('BINARY', $row['Type'], $test_attribute1);
@@ -144,7 +144,7 @@ for ($i = 0 ; $i < $num_fields; $i++) {
             </select>
         </td>
         <td>
-            <select name="field_null[]">
+            <select aria-label="<?php echo pma_text('strNull'); ?>" name="field_null[]">
     <?php
     if (!isset($row) || empty($row['Null'])) {
         echo "\n";
@@ -180,10 +180,10 @@ for ($i = 0 ; $i < $num_fields; $i++) {
     }
     echo "\n";
     ?>
-            <input type="text" name="field_default[]" size="8" value="<?php if(isset($row) && isset($row['Default'])) echo str_replace('"', '&quot;', $row['Default']); ?>" />
+            <input aria-label="<?php echo pma_text('strDefault'); ?>" type="text" name="field_default[]" size="8" value="<?php if(isset($row) && isset($row['Default'])) echo str_replace('"', '&quot;', $row['Default']); ?>" />
         </td>
         <td>
-            <select name="field_extra[]">
+            <select aria-label="<?php echo pma_text('strExtra'); ?>" name="field_extra[]">
     <?php
     if(!isset($row) || empty($row['Extra'])) {
         echo "\n";
@@ -223,13 +223,13 @@ for ($i = 0 ; $i < $num_fields; $i++) {
             echo "\n";
             ?>
         <td align="center">
-            <input type="checkbox" name="field_primary[]" value="<?php echo $i; ?>"<?php echo $checked_primary; ?> />
+            <input aria-label="<?php echo pma_text('strPrimary'); ?>" type="checkbox" name="field_primary[]" value="<?php echo $i; ?>"<?php echo $checked_primary; ?> />
         </td>
         <td align="center">
-            <input type="checkbox" name="field_index[]" value="<?php echo $i; ?>"<?php echo $checked_index; ?> />
+            <input aria-label="<?php echo pma_text('strIndex'); ?>" type="checkbox" name="field_index[]" value="<?php echo $i; ?>"<?php echo $checked_index; ?> />
         </td>
         <td align="center">
-            <input type="checkbox" name="field_unique[]" value="<?php echo $i; ?>"<?php echo $checked_unique; ?> />
+            <input aria-label="<?php echo pma_text('strUnique'); ?>" type="checkbox" name="field_unique[]" value="<?php echo $i; ?>"<?php echo $checked_unique; ?> />
         </td>
             <?php
         } // end if (empty($num_indexes))
@@ -264,7 +264,7 @@ if ($action == 'tbl_create.php3' && MYSQL_INT_VERSION >= 32300) {
     </tr>
     <tr>
         <td>
-            <input type="text" name="comment" size="40" maxlength="80" />
+            <input aria-label="<?php echo pma_text('strTableComments'); ?>" type="text" name="comment" size="40" maxlength="80" />
         </td>
     <?php
     // BEGIN - Table Type - 2 May 2001 - Robbat2
@@ -305,7 +305,7 @@ if ($action == 'tbl_create.php3' && MYSQL_INT_VERSION >= 32300) {
         ?>
         <td width="25">&nbsp;</td>
         <td>
-            <select name="tbl_type">
+            <select aria-label="<?php echo pma_text('strTableType'); ?>" name="tbl_type">
                 <option value="Default"><?php echo $strDefault; ?></option>
                 <option value="MYISAM">MyISAM</option>
                 <option value="HEAP">Heap</option>
