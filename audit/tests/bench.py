@@ -34,7 +34,7 @@ open(libp, 'w', encoding='latin-1', newline='').write(_l)
 config(False)
 s = socket.socket(); s.bind(('127.0.0.1', 0)); port = s.getsockname()[1]; s.close()
 log = open(tmp + '/php.log', 'w')
-srv = subprocess.Popen(['php', '-d', 'disable_functions=extension_loaded', '-d', 'opcache.enable=0', '-d', 'mysqli.allow_local_infile=On', '-S', '127.0.0.1:%d' % port, '-t', www, here + '/router.php'], stdout=log, stderr=log)
+srv = subprocess.Popen(['php', '-d', 'disable_functions=extension_loaded', '-d', 'opcache.enable=0', '-d', 'log_errors=1', '-d', 'error_log=' + tmp + '/err.log', '-d', 'mysqli.allow_local_infile=On', '-S', '127.0.0.1:%d' % port, '-t', www, here + '/router.php'], stdout=log, stderr=log)
 for _ in range(50):
     try: socket.create_connection(('127.0.0.1', port), .2).close(); break
     except OSError: time.sleep(.1)
@@ -56,10 +56,12 @@ def req(page, get=None, post=None, headers=None, files=None):
     except urllib.error.HTTPError as e: r = e
     return r.status if hasattr(r, 'status') else r.code, dict(r.headers), r.read().decode('latin-1')
 _req = req
-crash = []
+crash = []; seen = [0]
 def req(*a, **k):
     r = _req(*a, **k)
-    if 'Fatal error' in r[2]: crash.append(re.sub(r'<[^>]+>|\s+', ' ', r[2][r[2].index('Fatal error'):])[:230])
+    # Le journal voit aussi les erreurs masquees par la compression de la page
+    lines = open(tmp + '/err.log', errors='replace').read().splitlines() if os.path.exists(tmp + '/err.log') else []
+    crash.extend(l[:260] for l in lines[seen[0]:] if 'PHP Fatal' in l or 'PHP Parse' in l); seen[0] = len(lines)
     return r
 def sql(q): return subprocess.run(['mariadb', '-N', '-e', q], capture_output=True, text=True).stdout.strip()
 subprocess.run('mariadb < "%s/schema.sql"' % here, shell=True, check=True)

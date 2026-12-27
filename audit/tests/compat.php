@@ -4,7 +4,7 @@
  * Outil de test uniquement : hors périmètre SonarQube, à ne jamais déployer.
  * Nécessite disable_functions=extension_loaded et l'extension mysqli.
  */
-error_reporting(E_ERROR | E_PARSE);
+error_reporting(E_ERROR | E_PARSE | E_CORE_ERROR | E_COMPILE_ERROR);
 ini_set('display_errors', '1');
 mysqli_report(MYSQLI_REPORT_OFF);
 
