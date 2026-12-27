@@ -20,7 +20,7 @@ Le script analyse le tag `avant` puis la branche `audit/sonarqube` avec le même
 
 `tests/bench.py` exécute phpMyAdmin 2.2.0 sous PHP 8 (couche de compatibilité
 `compat.php`) avec une base MariaDB locale, puis rejoue 18 attaques et
-38 scénarios d'utilisation sur la version Git demandée.
+39 scénarios d'utilisation sur la version Git demandée.
 
 ```bash
 python tests/bench.py .. avant 3306

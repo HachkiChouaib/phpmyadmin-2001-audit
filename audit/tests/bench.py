@@ -112,8 +112,8 @@ try:
     hid = lambda k: re.findall(r'name="%s" value="([^"]*)"' % re.escape(k), b)
     t('fonc', 'Navigation : champs db/table/pos transmis', 'pma_demo' in hid('db') and 'clients' in hid('table') and hid('pos'), (hid('db')[:1], hid('pos')[:3]))
     _, _, b = req('tbl_change.php3', {**C, 'primary_key': ' `id` = \'2\'', 'goto': 'tbl_properties.php3'})
-    m = re.findall(r'name="field_([0-9a-f]{32})\[\]"', b); t('fonc', 'Édition : champs enum/set présents', len(set(m)) == 2, len(set(m)))
-    import hashlib; f = lambda k: 'field_' + hashlib.md5(k.encode()).hexdigest() + '[]'
+    m = re.findall(r'name="field_([0-9a-f]+)\[\]"', b); t('fonc', 'Édition : champs enum/set présents', len(set(m)) == 2, len(set(m)))
+    import hashlib; enc = (lambda k: k.encode().hex()) if b'statut'.hex() in m else (lambda k: hashlib.md5(k.encode()).hexdigest()); f = lambda k: 'field_' + enc(k) + '[]'
     P = {**C, 'goto': 'tbl_properties.php3', 'pos': '0', 'sql_query': ''}
     _, _, b = req('tbl_replace.php3', post={**P, 'primary_key': urllib.parse.quote(" `id` = '2'"), 'submit_type': 'Save', 'fields[nom]': "L'été\\2", 'fields[statut]': '$enum$', f('statut'): 'actif', 'fields[options]': '$set$', f('options'): 'b', 'fields[note]': 'modif', 'funcs[note]': 'UCASE'})
     r = sql("SELECT nom,statut,options,note FROM pma_demo.clients WHERE id=2"); t('fonc', 'UPDATE : apostrophe, antislash, enum, set, fonction', r.split('\t')[1:] == ['actif', 'b', 'MODIF'] and r.startswith("L'"), r)
@@ -126,7 +126,8 @@ try:
     r = sql("SHOW COLUMNS FROM pma_demo.t_new"); t('fonc', 'ADD FIELD : après c1, unique', [l.split('\t')[0] for l in r.split('\n')] == ['c1', 'c3', 'c2'] and 'UNI' in r, r.replace('\n', '|'))
     _, _, b = req('tbl_alter.php3', post={**C, 'table': 't_new', 'submit': 'Save', **F(field_orig='c2', field_name='c2b', field_type='VARCHAR', field_length='30', field_attribute='', field_default="a'b", field_null='NOT NULL', field_extra='', field_default_orig='', field_length_orig='20')})
     r = sql("SHOW COLUMNS FROM pma_demo.t_new LIKE 'c2b'"); t('fonc', 'ALTER FIELD : renommage et longueur', 'varchar(30)' in r and "a'b" in r, r)
-    _, _, b = req('tbl_dump.php3', post={**C, 'what': 'data', 'asfile': '1', 'use_backquotes': '1', 'drop': '1', 'limit_from': '0', 'limit_to': '0'}); t('fonc', 'Export SQL', 'CREATE TABLE' in b and 'INSERT INTO `clients`' in b and 'Bennani' in b, b[-120:])
+    _, _, b = req('tbl_dump.php3', post={**C, 'what': 'data', 'asfile': '1', 'use_backquotes': '1', 'drop': '1', 'limit_from': '0', 'limit_to': '0'}); t('fonc', 'Export SQL', 'CREATE TABLE `clients`' in b and 'INSERT INTO `clients`' in b and 'Bennani' in b, b[-120:])
+    _, _, b = req('tbl_dump.php3', post={**C, 'what': 'data', 'asfile': '1', 'limit_from': '0', 'limit_to': '0'}); t('fonc', 'Export SQL sans guillemets inversés', 'CREATE TABLE clients (' in b, b[b.find('CREATE'):][:60])
     _, _, b = req('tbl_dump.php3', post={**C, 'what': 'csv', 'asfile': '1', 'separator': ';', 'enclosed': '"', 'escaped': '\\', 'add_character': '\\n', 'limit_from': '0', 'limit_to': '0'}); t('fonc', 'Export CSV', '"Bennani";"actif"' in b, b[:120])
     _, _, b = req('db_readdump.php3', post={**C, 'sql_query': ''}, files={'sql_file': ('d.sql', "CREATE TABLE imp (a int);\nINSERT INTO imp VALUES (7);\nINSERT INTO imp VALUES (8);\n")}); t('fonc', 'Import d\'un fichier .sql téléversé', sql('SELECT SUM(a) FROM pma_demo.imp') == '15', sql('SELECT * FROM pma_demo.imp'))
     _, _, b = req('ldi_check.php3', post={**C, 'btnLDI': '1', 'into_table': 'imp', 'enclosed': '', 'escaped': '', 'line_terminator': '\\n', 'column_name': '', 'field_terminater': ';', 'goto': 'tbl_properties.php3', 'zero_rows': 'ok'}, files={'textfile': ('d.csv', '100\n200\n')}); t('fonc', 'Import CSV téléversé (LOAD DATA)', sql('SELECT SUM(a) FROM pma_demo.imp') == '315', sql('SELECT * FROM pma_demo.imp').replace('\n', ','))
