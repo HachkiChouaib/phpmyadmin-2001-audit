@@ -120,7 +120,7 @@ $cfgShowPhpInfo           = false;  // show the phpinfo() page and its link
  * Link to the official MySQL documentation
  * Be sure to include no trailing slash on the path
  */
-$cfgManualBase = 'http://www.mysql.com/documentation/mysql/bychapter';
+$cfgManualBase = 'https://www.mysql.com/documentation/mysql/bychapter';
 
 
 /**
