@@ -446,7 +446,7 @@ if (MYSQL_INT_VERSION >= 32303 && $nonisam == false && isset($showtable)) {
     $i = 0;
     if (isset($showtable['Row_format'])) {
         echo (++$i%2)
-             ? '    <tr bgcolor="' . $cfgBgcolorTwo . '">'
+             ? '    <tr bgcolor="' . $cfgBgcolorOne . '">'
              : '    <tr bgcolor="' . $cfgBgcolorTwo . '">';
         echo "\n";
         ?>
