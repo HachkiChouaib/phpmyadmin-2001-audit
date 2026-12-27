@@ -342,4 +342,4 @@ echo "\n";
 </table>
 <br />
 
-<center><?php echo show_docu('manual_Reference.html#CREATE_TABLE'); ?></center>
+<div style="text-align: center"><?php echo show_docu('manual_Reference.html#CREATE_TABLE'); ?></div>

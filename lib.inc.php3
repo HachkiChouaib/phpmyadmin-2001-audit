@@ -69,9 +69,9 @@ if (!defined('__LIB_INC__')){
 
 <body bgcolor="#FFFFFF">
 <br /><br />
-<center>
+<div style="text-align: center">
     <h1><?php echo $GLOBALS['strWrongUser']; ?></h1>
-</center>
+</div>
 </body>
 
 </html>
