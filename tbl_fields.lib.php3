@@ -56,6 +56,25 @@ if (!defined('__LIB_TBL_FIELDS__')) {
 
 
     /**
+     * Displays the cells that describe a field
+     *
+     * @param   array    the row returned by SHOW FIELDS
+     */
+    function show_field_cells($row)
+    {
+        $field = pma_describe_field($row);
+        ?>
+    <td nowrap="nowrap"><?php echo htmlspecialchars($row['Field']); ?>&nbsp;</td>
+    <td<?php echo $field['nowrap']; ?>><?php echo $field['type']; ?></td>
+    <td nowrap="nowrap"><?php echo $field['attribute']; ?></td>
+    <td><?php echo $GLOBALS[($row['Null'] == '') ? 'strNo' : 'strYes']; ?>&nbsp;</td>
+    <td nowrap="nowrap"><?php echo $field['default']; ?>&nbsp;</td>
+    <td nowrap="nowrap"><?php echo $row['Extra']; ?>&nbsp;</td>
+        <?php
+    } // end of the 'show_field_cells()' function
+
+
+    /**
      * Builds the definition of a field, without its name
      *
      * @param   string   the type of the field

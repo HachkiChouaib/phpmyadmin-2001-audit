@@ -59,22 +59,9 @@ while ($row = mysql_fetch_array($result)) {
     $bgcolor = ($i % 2) ?$cfgBgcolorOne : $cfgBgcolorTwo;
     $i++;
 
-    $field            = pma_describe_field($row);
-    $type             = $field['type'];
-    $type_nowrap      = $field['nowrap'];
-    $strAttribute     = $field['attribute'];
-    if ($field['default'] != '') {
-        $row['Default'] = $field['default'];
-    }
-    echo "\n";
+    echo "\n" . '<tr bgcolor="' . $bgcolor . '">' . "\n";
+    show_field_cells($row);
     ?>
-<tr bgcolor="<?php echo $bgcolor; ?>">
-    <td nowrap="nowrap"><?php echo htmlspecialchars($row['Field']); ?>&nbsp;</td>
-    <td<?php echo $type_nowrap; ?>><?php echo $type; ?></td>
-    <td nowrap="nowrap"><?php echo $strAttribute; ?></td>
-    <td><?php echo (($row['Null'] == '') ? $strNo : $strYes); ?>&nbsp;</td>
-    <td nowrap="nowrap"><?php if (isset($row['Default'])) echo $row['Default']; ?>&nbsp;</td>
-    <td nowrap="nowrap"><?php echo $row['Extra']; ?>&nbsp;</td>
 </tr>
     <?php
 } // end while
