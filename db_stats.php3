@@ -88,7 +88,7 @@ header('Content-Type: text/html; charset=' . $charset);
 <h2><?php echo $strGenTime . ': ' . date('F j, Y, H:i'); ?></h2>
 
 
-<table border="0" cellspacing="0" cellpadding="0">
+<table role="presentation" border="0" cellspacing="0" cellpadding="0">
 <tr>
     <td valign="top" align="left">
 

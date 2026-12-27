@@ -19,7 +19,7 @@ require('./header.inc.php3');
  */
 ?>
 <form action="ldi_check.php3" method="post" enctype="multipart/form-data">
-    <table cellpadding="5" border="2">
+    <table role="presentation" cellpadding="5" border="2">
     <tr>
         <td><?php echo $strLocationTextfile; ?></td>
         <td colspan="2"><input aria-label="<?php echo pma_text('strLocationTextfile'); ?>" type="file" name="textfile" /></td>

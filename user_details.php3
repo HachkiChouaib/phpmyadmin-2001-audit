@@ -127,7 +127,7 @@ function normal_operations()
     <li><a href="<?php echo "$self?server=$server&lang=$lang&db=mysql&table=user&mode=reload"; ?>"><?php echo $strReloadMySQL; ?></a> <?php print show_docu("manual_Reference.html#FLUSH"); ?></li>
 
     <li><form name=userForm1 method="POST" action="<?php echo $self; ?>"><?php echo $strCheckDbPriv; ?>
-    <table width="100%"><tr>
+    <table role="presentation" width="100%"><tr>
     <td><?php echo $strDatabase; ?>:&nbsp;<select aria-label="<?php echo pma_text('strDatabase'); ?>" name="db">
 <?php
     $result = mysql_query("SHOW DATABASES");
@@ -144,21 +144,21 @@ function normal_operations()
     </li>
 
     <li><form name=userForm2 onsubmit ="return false"><?php echo $strAddUser; ?>
-    <table>
+    <table role="presentation">
     <tr>
     <td><input aria-label="<?php echo pma_text('strAnyHost'); ?>" type="radio" name="anyhost">
     <?php echo $strHost; ?>: <input aria-label="<?php echo pma_text('strHost'); ?>" type="text" name="host" size=10 onchange="anyhost[0].checked = true"></td>
     <td>&nbsp;</td><td><input aria-label="<?php echo pma_text('strHost'); ?>" type="radio" name="anyhost" checked><?php echo $strAnyHost; ?></td>
     </tr>
     </table>
-    <table>
+    <table role="presentation">
     <tr>
     <td><input aria-label="<?php echo pma_text('strAnyUser'); ?>" type="radio" name="anyuser" checked>
     <?php echo $strUserName; ?>: <input aria-label="<?php echo pma_text('strUserName'); ?>" type="text" name="user" size=10 onchange="anyuser[0].checked = true"></td>
     <td>&nbsp;</td><td><input aria-label="<?php echo pma_text('strUserName'); ?>" type="radio" name="anyuser"><?php echo $strAnyUser; ?></td>
     </tr>
     </table>
-    <table>
+    <table role="presentation">
     <tr>
     <td><input aria-label="<?php echo pma_text('strNoPassword'); ?>" type="radio" name="nopass" checked>
     <?php echo $strPassword; ?>: <input aria-label="<?php echo pma_text('strPassword'); ?>" type="password" name="pw" size=10 onchange="nopass[0].checked = true"></td>
@@ -286,7 +286,7 @@ function grant_operations()
     <li><a href="<?php echo "$self?server=$server&lang=$lang&db=mysql&table=user"; ?>"><?php echo $strBack; ?></a></li>
 
     <li><form name=userForm3 onsubmit ="return false"><?php echo $strAddPriv; ?>
-    <table width="100%"><tr>
+    <table role="presentation" width="100%"><tr>
     <td><input aria-label="<?php echo pma_text('strAnyDatabase'); ?>" type="radio" name="anydb"<?php echo ($dbgrant) ? "": " checked"; ?>><?php echo $strAnyDatabase; ?></td>
     <td>&nbsp;</td>
     <td><input aria-label="<?php echo pma_text('strDatabase'); ?>" type="radio" name="anydb"<?php echo ($dbgrant) ? " checked":""; ?>><?php echo $strDatabase; ?>:&nbsp;
@@ -303,7 +303,7 @@ function grant_operations()
     </select></td>
     </tr></table>
 
-    <table width="100%"><tr>
+    <table role="presentation" width="100%"><tr>
     <td><input aria-label="<?php echo pma_text('strAnyTable'); ?>" type="radio" name="anytable"<?php echo ($tablegrant) ? "":" checked"; ?>><?php echo $strAnyTable; ?></td>
     <td>&nbsp;</td>
     <td><input aria-label="<?php echo pma_text('strTable'); ?>" type="radio" name="anytable"<?php echo ($tablegrant) ? " checked":""; ?>><?php echo $strTable; ?>:&nbsp;
@@ -323,7 +323,7 @@ function grant_operations()
     </select></td>
     </tr></table>
 
-    <table width="100%"><tr>
+    <table role="presentation" width="100%"><tr>
     <td VALIGN=TOP><input aria-label="<?php echo pma_text('strAnyColumn'); ?>" type="radio" name="anycolumn" checked><?php echo $strAnyColumn; ?></td>
     <td>&nbsp;</td>
     <td VALIGN=TOP><input aria-label="<?php echo pma_text('strColumn'); ?>" type="radio" name="anycolumn"><?php echo $strColumn; ?>:</td>
@@ -343,7 +343,7 @@ function grant_operations()
     </td>
     </tr></table>
 
-    <table><tr><td><br><?php echo $strPrivileges; ?>:<br></td></tr></table>
+    <table role="presentation"><tr><td><br><?php echo $strPrivileges; ?>:<br></td></tr></table>
     <?php table_privileges("userForm3") ?>
     <input type="button" value="<?php echo $strGo; ?>" onclick="addGrant(userForm3)"></p>
     </form>
@@ -568,7 +568,7 @@ function table_privileges($form, $row = false)
     }
     //-->
     </script>
-    <table>
+    <table role="presentation">
     <?php
     $list_priv = array("Select", "Insert", "Update", "Delete", "Create", "Drop", "Reload",
                "Shutdown", "Process", "File", "Grant", "References", "Index", "Alter");
@@ -588,7 +588,7 @@ function table_privileges($form, $row = false)
 
     ?>
     </table>
-    <table>
+    <table role="presentation">
     <tr><td><a href="javascript:checkForm(document.<?php echo $form; ?>, true)"><?php echo $strCheckAll; ?></a></td>
     <td>&nbsp;</td><td><a href="javascript:checkForm(document.<?php echo $form; ?>, false)"><?php echo $strUncheckAll; ?></a></td></tr>
     </table>
@@ -673,7 +673,7 @@ function edit_operations($host, $user)
     <?php } ?>
 
     <li><form name=passForm onsubmit ="return false"><?php echo $strUpdatePassword; ?>
-    <table>
+    <table role="presentation">
     <tr><td><?php echo $strPassword; ?>: <input aria-label="<?php echo pma_text('strPassword'); ?>" type="password" name="pw" size=10></td>
     <td>&nbsp;</td>
     <td><?php echo $strReType; ?>: <input aria-label="<?php echo pma_text('strReType'); ?>" type="password" name="pw2" size=10></td></tr>

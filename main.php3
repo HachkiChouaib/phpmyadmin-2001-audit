@@ -123,7 +123,7 @@ if ($server == 0 || count($cfgServers) > 1) {
 ?>
 
 <!-- MySQL and phpMyAdmin related links -->
-<table>
+<table role="presentation">
 <tr>
 
 <?php

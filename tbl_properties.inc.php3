@@ -248,7 +248,7 @@ for ($i = 0 ; $i < $num_fields; $i++) {
 if ($action == 'tbl_create.php3' && MYSQL_INT_VERSION >= 32300) {
     echo "\n";
     ?>
-    <table>
+    <table role="presentation">
     <tr valign="top">
         <td><?php echo $strTableComments; ?>&nbsp;:</td>
     <?php
@@ -332,7 +332,7 @@ echo "\n";
 <input type="submit" name="submit" value="<?php echo $strSave; ?>" />
 </form>
 
-<table>
+<table role="presentation">
 <tr>
     <td valign="top">*&nbsp;</td>
     <td>

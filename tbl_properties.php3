@@ -282,7 +282,7 @@ echo "\n";
  */
 ?>
 <!-- Indexes, space usage and row statistics -->
-<table border="0" cellspacing="0" cellpadding="0">
+<table role="presentation" border="0" cellspacing="0" cellpadding="0">
 <tr>
 <?php
 $index_count = (isset($ret_keys))
@@ -671,7 +671,7 @@ echo "\n";
         <form method="post" action="tbl_dump.php3" name="tbl_dump">
             <?php echo pma_hidden_inputs(array('server' => $server, 'lang' => $lang, 'db' => $db, 'table' => $table)); ?>
             <?php echo $strViewDump; ?><br />
-            <table cellpadding="5" border="2">
+            <table role="presentation" cellpadding="5" border="2">
             <tr>
                 <td nowrap="nowrap">
                     <input aria-label="<?php echo pma_text('strStrucOnly'); ?>" type="radio" name="what" value="structure" checked="checked" />
@@ -758,14 +758,14 @@ echo "\n";
     <!-- Change table name and copy table -->
     <li style="vertical-align: top">
         <div style="margin-bottom: 10px">
-        <table border="0" cellspacing="0" cellpadding="0" style="vertical-align: top">
+        <table role="presentation" border="0" cellspacing="0" cellpadding="0" style="vertical-align: top">
         <tr>
             <td valign="top">
             <form method="post" action="tbl_rename.php3"
                 onsubmit="return emptyFormElements(this, 'new_name')">
                 <?php echo pma_hidden_inputs(array('server' => $server, 'lang' => $lang, 'db' => $db, 'table' => $table)); ?>
                 <input type="hidden" name="reload" value="true" />
-                <table border="0" cellspacing="0" cellpadding="0">
+                <table role="presentation" border="0" cellspacing="0" cellpadding="0">
                 <tr>
                     <td>
                         <?php echo $strRenameTable; ?>&nbsp;:
@@ -790,7 +790,7 @@ echo "\n";
                 onsubmit="return emptyFormElements(this, 'new_name')">
                 <?php echo pma_hidden_inputs(array('server' => $server, 'lang' => $lang, 'db' => $db, 'table' => $table)); ?>
                 <input type="hidden" name="reload" value="true" />
-                <table border="0" cellspacing="0" cellpadding="0">
+                <table role="presentation" border="0" cellspacing="0" cellpadding="0">
                 <tr>
                     <td colspan="2">
                         <?php echo $strCopyTable . ' (' . trim($strDatabase) . '<b>.</b>' . trim($strTable) . ')'; ?>&nbsp;:
@@ -829,7 +829,7 @@ if (MYSQL_INT_VERSION >= 32322) {
     <!-- Table maintenance -->
     <li style="vertical-align: top">
         <div style="margin-bottom: 10px">
-        <table border="0" cellspacing="0" cellpadding="0" style="vertical-align: top">
+        <table role="presentation" border="0" cellspacing="0" cellpadding="0" style="vertical-align: top">
         <tr>
             <td><?php echo $strTableMaintenance; ?>&nbsp;:&nbsp;</td>
         <?php

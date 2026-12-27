@@ -645,7 +645,7 @@ window.parent.frames['nav'].location.replace('<?php echo $reload_url; ?>');
         echo "\n";
         ?>
 <div align="left">
-    <table border="<?php echo $GLOBALS['cfgBorder']; ?>">
+    <table role="presentation" border="<?php echo $GLOBALS['cfgBorder']; ?>">
     <tr>
         <td bgcolor="<?php echo $GLOBALS['cfgThBgcolor']; ?>">
             <b><?php echo stripslashes($message); ?></b><br />
@@ -816,7 +816,7 @@ window.parent.frames['nav'].location.replace('<?php echo $reload_url; ?>');
         ?>
 
 <!--  Beginning of table navigation bar -->
-<table border="0">
+<table role="presentation" border="0">
 <tr>
         <?php
         // Move to the beginning or to the previous page

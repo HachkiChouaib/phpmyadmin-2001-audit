@@ -147,7 +147,7 @@ while ($i < mysql_num_rows($tbl_result)) {
 
 <!-- Query by example form -->
 <form action="tbl_qbe.php3" method="post">
-    <table border="<?php echo $cfgBorder; ?>">
+    <table role="presentation" border="<?php echo $cfgBorder; ?>">
 
     <!-- Fields row -->
     <tr>
@@ -365,7 +365,7 @@ for ($y = 0; $y <= $row; $y++) {
     <tr>
         <td align="right" bgcolor="<?php echo $bgcolor; ?>" nowrap="nowrap">
             <!-- Row controls -->
-            <table bgcolor="<?php echo $bgcolor; ?>">
+            <table role="presentation" bgcolor="<?php echo $bgcolor; ?>">
             <tr>
                 <td align="right" nowrap="nowrap">
                     <small><?php echo $strQBEIns; ?>&nbsp;:</small>
@@ -446,7 +446,7 @@ for ($y = 0; $y <= $row; $y++) {
     <tr>
         <td align="right" nowrap="nowrap">
             <!-- Row controls -->
-            <table bgcolor="<?php echo $bgcolor; ?>">
+            <table role="presentation" bgcolor="<?php echo $bgcolor; ?>">
             <tr>
                 <td align="right" nowrap="nowrap">
                     <small><?php echo $strQBEIns; ?>&nbsp;:</small>
@@ -593,10 +593,10 @@ for ($x = 0; $x < $col; $x++) {
 
 
     <!-- Other controls -->
-    <table border="0">
+    <table role="presentation" border="0">
     <tr>
         <td valign="top">
-            <table border="0" align="left">
+            <table role="presentation" border="0" align="left">
             <tr>
                 <td rowspan="4" valign="top">
                     <?php echo $strUseTables; ?>&nbsp;:

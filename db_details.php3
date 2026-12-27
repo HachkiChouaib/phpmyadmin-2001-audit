@@ -409,7 +409,7 @@ if ($num_tables > 0) {
     <li>
         <form method="post" action="tbl_dump.php3" name="db_dump">
         <?php echo $strViewDumpDB; ?><br />
-        <table>
+        <table role="presentation">
         <tr>
     <?php
     $colspan    = '';
