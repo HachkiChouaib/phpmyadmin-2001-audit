@@ -16,7 +16,7 @@ require('./lib.inc.php3');
 
 
 /**
- * Set up default values for some variables and 
+ * Set up default values for some variables and
  */
 $view_bookmark = 0;
 $sql_bookmark  = isset($sql_bookmark) ? $sql_bookmark : '';
@@ -37,7 +37,8 @@ if (!empty($id_bookmark)) {
             $view_bookmark = 1;
             break;
         case 2: // bookmarked query that have to be deleted
-            $sql_query = delete_bookmarks($db, $cfgBookmark, $id_bookmark);
+            delete_bookmarks($db, $cfgBookmark, $id_bookmark);
+            $sql_query = '';
             break;
     }
 } // end if
@@ -48,17 +49,18 @@ if (!empty($id_bookmark)) {
  */
 // Gets the query from a file if required 
 if ($sql_file != 'none') {
-// loic1: php < 4.05 for windows seems not to list the regexp test
-//    if (ereg('^php[0-9A-Za-z_.-]+$', basename($sql_file))) {
-    if (file_exists($sql_file)) {
-        $sql_query = fread(fopen($sql_file, 'r'), filesize($sql_file));
+    // Only a file uploaded with the current request may be read
+    if (is_uploaded_file($sql_file)) {
+        $sql_handle = fopen($sql_file, 'r');
+        $sql_query  = fread($sql_handle, filesize($sql_file));
+        fclose($sql_handle);
         if (get_magic_quotes_runtime() == 1) {
             $sql_query = stripslashes($sql_query);
         }
     }
 }
-else if (empty($id_bookmark) && get_magic_quotes_gpc() == 1) {
-	$sql_query = stripslashes($sql_query);
+elseif (empty($id_bookmark) && get_magic_quotes_gpc() == 1) {
+    $sql_query = stripslashes($sql_query);
 }
 $sql_query = trim($sql_query);
 // $sql_query come from the query textarea, if it's a reposted query gets its
@@ -111,12 +113,12 @@ if ($sql_query != '') {
     }
 
     // Runs multiple queries
-    else if (mysql_select_db($db)) {
+    elseif (mysql_select_db($db)) {
         for ($i = 0; $i < $pieces_count; $i++) {
             $a_sql_query = trim($pieces[$i]);
             if (!empty($a_sql_query) && $a_sql_query[0] != '#') {
                 $result = mysql_query($a_sql_query);
-                if ($result == FALSE) { // readdump failed
+                if ($result == false) { // readdump failed
                     $my_die = $a_sql_query;
                     break;
                 }

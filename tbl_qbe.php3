@@ -147,7 +147,7 @@ while ($i < mysql_num_rows($tbl_result)) {
 
 <!-- Query by example form -->
 <form action="tbl_qbe.php3" method="post">
-    <table border="<?php echo $cfgBorder; ?>">
+    <table role="presentation" border="<?php echo $cfgBorder; ?>">
 
     <!-- Fields row -->
     <tr>
@@ -160,7 +160,7 @@ for ($x = 0; $x < $col; $x++) {
     if (isset($InsCol[$x]) && $InsCol[$x] == 'on') {
         ?>
         <td align="center" bgcolor="<?php echo $cfgBgcolorOne; ?>">
-            <select style="width: <?php echo $widem; ?>" name="Field[<?php echo $z; ?>]" size="1">
+            <select aria-label="<?php echo pma_text('strField'); ?>" style="width: <?php echo $widem; ?>" name="Field[<?php echo $z; ?>]" size="1">
                 <option value=""></option>
         <?php
         echo "\n";
@@ -186,7 +186,7 @@ for ($x = 0; $x < $col; $x++) {
     }
     ?>
         <td align="center" bgcolor="<?php echo $cfgBgcolorOne; ?>">
-            <select style="width: <?php echo $widem; ?>" name="Field[<?php echo $z; ?>]" size="1">
+            <select aria-label="<?php echo pma_text('strField'); ?>" style="width: <?php echo $widem; ?>" name="Field[<?php echo $z; ?>]" size="1">
                 <option value=""></option>
     <?php
     echo "\n";
@@ -221,7 +221,7 @@ for ($x = 0; $x < $col; $x++) {
     if (isset($InsCol[$x]) && $InsCol[$x] == 'on') {
         ?>
         <td align="center" bgcolor="<?php echo $cfgBgcolorTwo; ?>">
-            <select style="width: <?php echo $widem; ?>" name="Sort[<?php echo $z; ?>]" size="1">
+            <select aria-label="<?php echo pma_text('strSort'); ?>" style="width: <?php echo $widem; ?>" name="Sort[<?php echo $z; ?>]" size="1">
                 <option value=""></option>
                 <option value="ASC"><?php echo $strAscending; ?></option>
                 <option value="DESC"><?php echo $strDescending; ?></option>
@@ -237,7 +237,7 @@ for ($x = 0; $x < $col; $x++) {
     }
     ?>
         <td align="center" bgcolor="<?php echo $cfgBgcolorTwo; ?>">
-            <select style="width: <?php echo $widem; ?>" name="Sort[<?php echo $z; ?>]" size="1">
+            <select aria-label="<?php echo pma_text('strSort'); ?>" style="width: <?php echo $widem; ?>" name="Sort[<?php echo $z; ?>]" size="1">
                 <option value=""></option>
     <?php
     echo "\n";
@@ -278,7 +278,7 @@ for ($x = 0; $x < $col; $x++) {
     if (isset($InsCol[$x]) && $InsCol[$x] == 'on') {
         ?>
         <td align="center" bgcolor="<?php echo $cfgBgcolorOne; ?>">
-            <input type="checkbox" name="Show[<?php echo $z; ?>]" />
+            <input aria-label="<?php echo pma_text('strShow'); ?>" type="checkbox" name="Show[<?php echo $z; ?>]" />
         </td>
         <?php
         $z++;
@@ -296,7 +296,7 @@ for ($x = 0; $x < $col; $x++) {
     }
     ?>
         <td align="center" bgcolor="<?php echo $cfgBgcolorOne; ?>">
-            <input type="checkbox" name="Show[<?php echo $z; ?>]"<?php echo $checked; ?> />
+            <input aria-label="<?php echo pma_text('strShow'); ?>" type="checkbox" name="Show[<?php echo $z; ?>]"<?php echo $checked; ?> />
         </td>
     <?php
     $z++;
@@ -316,7 +316,7 @@ for ($x = 0; $x < $col; $x++) {
     if (isset($InsCol[$x]) && $InsCol[$x] == 'on') {
         ?>
         <td align="center" bgcolor="<?php echo $cfgBgcolorTwo; ?>">
-            <input type="text" name="Criteria[<?php echo $z; ?>]" value="" style="width: <?php echo $widem; ?>" size="20" />
+            <input aria-label="<?php echo pma_text('strCriteria'); ?>" type="text" name="Criteria[<?php echo $z; ?>]" value="" style="width: <?php echo $widem; ?>" size="20" />
         </td>
         <?php
         $z++;
@@ -344,7 +344,7 @@ for ($x = 0; $x < $col; $x++) {
     ?>
         <td align="center" bgcolor="<?php echo $cfgBgcolorTwo; ?>">
             <input type="hidden" name="prev_Criteria[<?php echo $z; ?>]" value="<?php echo $encoded_Criteria; ?>" />
-            <input type="text" name="Criteria[<?php echo $z; ?>]" value="<?php echo htmlspecialchars($stripped_Criteria); ?>" style="width: <?php echo $widem; ?>" size="20" />
+            <input aria-label="<?php echo pma_text('strCriteria'); ?>" type="text" name="Criteria[<?php echo $z; ?>]" value="<?php echo htmlspecialchars($stripped_Criteria); ?>" style="width: <?php echo $widem; ?>" size="20" />
         </td>
     <?php
     $z++;
@@ -365,30 +365,30 @@ for ($y = 0; $y <= $row; $y++) {
     <tr>
         <td align="right" bgcolor="<?php echo $bgcolor; ?>" nowrap="nowrap">
             <!-- Row controls -->
-            <table bgcolor="<?php echo $bgcolor; ?>">
+            <table role="presentation" bgcolor="<?php echo $bgcolor; ?>">
             <tr>
                 <td align="right" nowrap="nowrap">
                     <small><?php echo $strQBEIns; ?>&nbsp;:</small>
-                    <input type="checkbox" name="InsRow[<?php echo $w; ?>]" />
+                    <input aria-label="<?php echo pma_text('strQBEIns'); ?>" type="checkbox" name="InsRow[<?php echo $w; ?>]" />
                 </td>
                 <td align="right">
                     <b><?php echo $strAnd; ?>&nbsp;:</b>
                 </td>
                 <td>
-                    <input type="radio" name="AndOrRow[<?php echo $w; ?>]" value="and"<?php echo $chk['and']; ?> />
+                    <input aria-label="<?php echo pma_text('strAnd'); ?>" type="radio" name="AndOrRow[<?php echo $w; ?>]" value="and"<?php echo $chk['and']; ?> />
                     &nbsp;
                 </td>
             </tr>
             <tr>
                 <td align="right" nowrap="nowrap">
                     <small><?php echo $strQBEDel; ?>&nbsp;:</small>
-                    <input type="checkbox" name="DelRow[<?php echo $w; ?>]" />
+                    <input aria-label="<?php echo pma_text('strQBEDel'); ?>" type="checkbox" name="DelRow[<?php echo $w; ?>]" />
                 </td>
                 <td align="right">
                     <b><?php echo $strOr; ?>&nbsp;:</b>
                 </td>
                 <td>
-                    <input type="radio" name="AndOrRow[<?php echo $w; ?>]" value="or"<?php echo $chk['or']; ?> />
+                    <input aria-label="<?php echo pma_text('strOr'); ?>" type="radio" name="AndOrRow[<?php echo $w; ?>]" value="or"<?php echo $chk['or']; ?> />
                     &nbsp;
                 </td>
             </tr>
@@ -402,7 +402,7 @@ for ($y = 0; $y <= $row; $y++) {
                 $or = 'Or' . $w . '[' . $z . ']';
                 ?>
         <td align="center" bgcolor="<?php echo $bgcolor; ?>">
-            <textarea cols="20" rows="2" style="width: <?php echo $widem; ?>" name="<?php echo $or; ?>"></textarea>
+            <textarea aria-label="<?php echo pma_text('strOr'); ?>" cols="20" rows="2" style="width: <?php echo $widem; ?>" name="<?php echo $or; ?>"></textarea>
         </td>
                 <?php
                 $z++;
@@ -415,7 +415,7 @@ for ($y = 0; $y <= $row; $y++) {
             $or = 'Or' . $w . '[' . $z . ']';
             ?>
         <td align="center" bgcolor="<?php echo $bgcolor; ?>">
-            <textarea cols="20" rows="2" style="width: <?php echo $widem; ?>" name="<?php echo $or; ?>"></textarea>
+            <textarea aria-label="<?php echo pma_text('strOr'); ?>" cols="20" rows="2" style="width: <?php echo $widem; ?>" name="<?php echo $or; ?>"></textarea>
         </td>
             <?php
             $z++;
@@ -446,29 +446,29 @@ for ($y = 0; $y <= $row; $y++) {
     <tr>
         <td align="right" nowrap="nowrap">
             <!-- Row controls -->
-            <table bgcolor="<?php echo $bgcolor; ?>">
+            <table role="presentation" bgcolor="<?php echo $bgcolor; ?>">
             <tr>
                 <td align="right" nowrap="nowrap">
                     <small><?php echo $strQBEIns; ?>&nbsp;:</small>
-                    <input type="checkbox" name="InsRow[<?php echo $w; ?>]" />
+                    <input aria-label="<?php echo pma_text('strQBEIns'); ?>" type="checkbox" name="InsRow[<?php echo $w; ?>]" />
                 </td>
                 <td align="right">
                     <b><?php echo $strAnd; ?>&nbsp;:</b>
                 </td>
                 <td>
-                    <input type="radio" name="AndOrRow[<?php echo $w; ?>]" value="and"<?php echo $chk['and']; ?> />
+                    <input aria-label="<?php echo pma_text('strAnd'); ?>" type="radio" name="AndOrRow[<?php echo $w; ?>]" value="and"<?php echo $chk['and']; ?> />
                 </td>
             </tr>
             <tr>
                 <td align="right" nowrap="nowrap">
                     <small><?php echo $strQBEDel; ?>&nbsp;:</small>
-                    <input type="checkbox" name="DelRow[<?php echo $w; ?>]" />
+                    <input aria-label="<?php echo pma_text('strQBEDel'); ?>" type="checkbox" name="DelRow[<?php echo $w; ?>]" />
                 </td>
                 <td align="right">
                     <b><?php echo $strOr; ?>&nbsp;:</b>
                 </td>
                 <td>
-                    <input type="radio" name="AndOrRow[<?php echo $w; ?>]" value="or"<?php echo $chk['or']; ?> />
+                    <input aria-label="<?php echo pma_text('strOr'); ?>" type="radio" name="AndOrRow[<?php echo $w; ?>]" value="or"<?php echo $chk['or']; ?> />
                 </td>
             </tr>
             </table>
@@ -481,7 +481,7 @@ for ($y = 0; $y <= $row; $y++) {
             $or = 'Or' . $w . '[' . $z . ']';
             ?>
         <td align="center" bgcolor="<?php echo $bgcolor; ?>">
-            <textarea cols="20" rows="2" style="width: <?php echo $widem; ?>" name="<?php echo $or; ?>"></textarea>
+            <textarea aria-label="<?php echo pma_text('strOr'); ?>" cols="20" rows="2" style="width: <?php echo $widem; ?>" name="<?php echo $or; ?>"></textarea>
         </td>
             <?php
             $z++;
@@ -501,12 +501,12 @@ for ($y = 0; $y <= $row; $y++) {
             } else {
                 $stripped_or = ${$or}[$x];
             }
-	    } else {
-	        $stripped_or     = '';
-	    }
+        } else {
+            $stripped_or     = '';
+        }
         ?>
         <td align="center" bgcolor="<?php echo $bgcolor; ?>">
-            <textarea cols="20" rows="2" style="width: <?php echo $widem; ?>" name="Or<?php echo $w . '[' . $z . ']'; ?>"><?php echo htmlspecialchars($stripped_or); ?></textarea>
+            <textarea aria-label="<?php echo pma_text('strOr'); ?>" cols="20" rows="2" style="width: <?php echo $widem; ?>" name="Or<?php echo $w . '[' . $z . ']'; ?>"><?php echo htmlspecialchars($stripped_or); ?></textarea>
         </td>
         <?php
         if (isset(${$or}[$x])) {
@@ -543,14 +543,14 @@ for ($x = 0; $x < $col; $x++) {
         ?>
         <td align="center" bgcolor="<?php echo $cfgBgcolorTwo; ?>">
             <b><?php echo $strOr; ?>&nbsp;:</b>
-            <input type="radio" name="AndOrCol[<?php echo $z; ?>]" value="or"<?php echo $chk['or']; ?> />
+            <input aria-label="<?php echo pma_text('strOr'); ?>" type="radio" name="AndOrCol[<?php echo $z; ?>]" value="or"<?php echo $chk['or']; ?> />
             &nbsp;&nbsp;<b><?php echo $strAnd; ?>&nbsp;:</b>
-            <input type="radio" name="AndOrCol[<?php echo $z; ?>]" value="and"<?php echo $chk['and']; ?> />
+            <input aria-label="<?php echo pma_text('strAnd'); ?>" type="radio" name="AndOrCol[<?php echo $z; ?>]" value="and"<?php echo $chk['and']; ?> />
             <br />
             <?php echo $strQBEIns . "\n"; ?>
-            <input type="checkbox" name="InsCol[<?php echo $z; ?>]" />
+            <input aria-label="<?php echo pma_text('strQBEIns'); ?>" type="checkbox" name="InsCol[<?php echo $z; ?>]" />
             &nbsp;&nbsp;<?php echo $strQBEDel . "\n"; ?>
-            <input type="checkbox" name="DelCol[<?php echo $z; ?>]" />
+            <input aria-label="<?php echo pma_text('strQBEDel'); ?>" type="checkbox" name="DelCol[<?php echo $z; ?>]" />
         </td>
         <?php
         $z++;
@@ -574,14 +574,14 @@ for ($x = 0; $x < $col; $x++) {
     ?>
         <td align="center" bgcolor="<?php echo $cfgBgcolorTwo; ?>">
             <b><?php echo $strOr; ?>&nbsp;:</b>
-            <input type="radio" name="AndOrCol[<?php echo $z; ?>]" value="or"<?php echo $chk['or']; ?> />
+            <input aria-label="<?php echo pma_text('strOr'); ?>" type="radio" name="AndOrCol[<?php echo $z; ?>]" value="or"<?php echo $chk['or']; ?> />
             &nbsp;&nbsp;<b><?php echo $strAnd; ?>&nbsp;:</b>
-            <input type="radio" name="AndOrCol[<?php echo $z; ?>]" value="and"<?php echo $chk['and']; ?> />
+            <input aria-label="<?php echo pma_text('strAnd'); ?>" type="radio" name="AndOrCol[<?php echo $z; ?>]" value="and"<?php echo $chk['and']; ?> />
             <br />
             <?php echo $strQBEIns . "\n"; ?>
-            <input type="checkbox" name="InsCol[<?php echo $z; ?>]" />
+            <input aria-label="<?php echo pma_text('strQBEIns'); ?>" type="checkbox" name="InsCol[<?php echo $z; ?>]" />
             &nbsp;&nbsp;<?php echo $strQBEDel . "\n"; ?>
-            <input type="checkbox" name="DelCol[<?php echo $z; ?>]" />
+            <input aria-label="<?php echo pma_text('strQBEDel'); ?>" type="checkbox" name="DelCol[<?php echo $z; ?>]" />
         </td>
     <?php
     $z++;
@@ -593,15 +593,15 @@ for ($x = 0; $x < $col; $x++) {
 
 
     <!-- Other controls -->
-    <table border="0">
+    <table role="presentation" border="0">
     <tr>
         <td valign="top">
-            <table border="0" align="left">
+            <table role="presentation" border="0" align="left">
             <tr>
                 <td rowspan="4" valign="top">
                     <?php echo $strUseTables; ?>&nbsp;:
                     <br />
-                    <select name="TableList[]" size="7" multiple="multiple">
+                    <select aria-label="<?php echo pma_text('strUseTables'); ?>" name="TableList[]" size="7" multiple="multiple">
 <?php
 while (list($key, $val) = each($tbl_names)) {
     echo '                        ';
@@ -611,14 +611,14 @@ while (list($key, $val) = each($tbl_names)) {
                     </select>
                 </td>
                 <td align="right" valign="bottom">
-                    <input type="hidden" value="<?php echo $db; ?>" name="db" />
+                    <?php echo pma_hidden_inputs(array('db' => $db)); ?>
                     <input type="hidden" value="<?php echo $z; ?>" name="Columns" />
 <?php
 $w--;
 ?>
                     <input type="hidden" value="<?php echo $w; ?>" name="Rows" />
                     <?php echo $strAddDeleteRow; ?>&nbsp;:
-                    <select size="1" name="Add_Row">
+                    <select aria-label="<?php echo pma_text('strAddDeleteRow'); ?>" size="1" name="Add_Row">
                         <option value="-3">-3</option>
                         <option value="-2">-2</option>
                         <option value="-1">-1</option>
@@ -632,7 +632,7 @@ $w--;
             <tr>
                 <td align="right" valign="bottom">
                     <?php echo $strAddDeleteColumn; ?>&nbsp;:
-                    <select size="1" name="Add_Col">
+                    <select aria-label="<?php echo pma_text('strAddDeleteColumn'); ?>" size="1" name="Add_Col">
                         <option value="-3">-3</option>
                         <option value="-2">-2</option>
                         <option value="-1">-1</option>
@@ -647,8 +647,7 @@ $w--;
             <tr align="center" valign="top">
                 <td>
                     <input type="submit" name="modify" value="<?php echo $strUpdateQuery; ?>" />
-                    <input type="hidden" name="server" value="<?php echo $server; ?>" />
-                    <input type="hidden" name="lang" value="<?php echo $lang; ?>" />
+                    <?php echo pma_hidden_inputs(array('server' => $server, 'lang' => $lang)); ?>
                 </td>
             </tr>
             <!-- Executes a query -->
@@ -662,7 +661,7 @@ $w--;
         <td>
             <!-- Displays the current query -->
             <?php echo $strQueryOnDb; ?><b><?php echo htmlspecialchars($db); ?></b>&nbsp;:<br />
-<textarea cols="30" rows="7" name="sql_query">
+<textarea aria-label="<?php echo pma_text('strSQLQuery'); ?>" cols="30" rows="7" name="sql_query">
 <?php 
 // 1. SELECT
 $last_select = 0;

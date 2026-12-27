@@ -31,7 +31,7 @@ $lang_path = 'lang/';
  *    - the '|' character (it means 'OR');
  *    - the full language name.
  * 3. The second values associated to the key is the name of the file to load
- *    without the 'inc.php3' extension. 
+ *    without the 'inc.php3' extension.
  *
  * Beware that the sorting order (first values associated to keys by
  * alphabetical reverse order in the array) is important: 'zh-tw' (chinese
@@ -106,18 +106,20 @@ if (!defined('__PMA_LANG_DETECT__')) {
 /**
  * Get some global variables if 'register_globals' is set to 'off'
  */
-if (!empty($HTTP_SERVER_VARS['HTTP_ACCEPT_LANGUAGE']))
+if (!empty($HTTP_SERVER_VARS['HTTP_ACCEPT_LANGUAGE'])) {
     $HTTP_ACCEPT_LANGUAGE = $HTTP_SERVER_VARS['HTTP_ACCEPT_LANGUAGE'];
-if (!empty($HTTP_SERVER_VARS['HTTP_USER_AGENT']))
+}
+if (!empty($HTTP_SERVER_VARS['HTTP_USER_AGENT'])) {
     $HTTP_USER_AGENT = $HTTP_SERVER_VARS['HTTP_USER_AGENT'];
+}
 if (!isset($lang)) {
     if (isset($HTTP_GET_VARS) && !empty($HTTP_GET_VARS['lang'])) {
         $lang = $HTTP_GET_VARS['lang'];
     }
-    else if (isset($HTTP_POST_VARS) && !empty($HTTP_POST_VARS['lang'])) {
+    elseif (isset($HTTP_POST_VARS) && !empty($HTTP_POST_VARS['lang'])) {
         $lang = $HTTP_POST_VARS['lang'];
     }
-    else if (isset($HTTP_COOKIE_VARS) && !empty($HTTP_COOKIE_VARS['lang'])) {
+    elseif (isset($HTTP_COOKIE_VARS) && !empty($HTTP_COOKIE_VARS['lang'])) {
         $lang = $HTTP_COOKIE_VARS['lang'];
     }
 }
@@ -127,7 +129,7 @@ if (!isset($lang)) {
  * Do the work!
  */
 // Lang forced
-if (!empty($cfgLang)) { 
+if (!empty($cfgLang)) {
     $lang = $cfgLang;
 }
 
@@ -143,7 +145,7 @@ if (empty($lang) && !empty($HTTP_ACCEPT_LANGUAGE)) {
     $accepted    = explode(',', $HTTP_ACCEPT_LANGUAGE);
     $acceptedCnt = count($accepted);
     reset($accepted);
-    for ($i = 0; $i < $acceptedCnt && empty($lang); $i++) { 
+    for ($i = 0; $i < $acceptedCnt && empty($lang); $i++) {
       pmaLangDetect($accepted[$i], 1);
     }
 }

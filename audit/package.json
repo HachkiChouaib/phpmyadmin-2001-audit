@@ -1,0 +1,14 @@
+{
+  "name": "audit-sonarqube",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Scans Avant et Apres de phpMyAdmin 2.2.0 et export des resultats",
+  "type": "module",
+  "scripts": {
+    "scan": "node scan.mjs"
+  },
+  "dependencies": {
+    "@sonar/scan": "^4.3.0",
+    "jszip": "^3.10.1"
+  }
+}

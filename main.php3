@@ -18,7 +18,7 @@ require('./header.inc.php3');
 if (isset($message)) {
     show_message($message);
 }
-else if (!empty($reload) && $reload == 'true') {
+elseif (!empty($reload) && $reload == 'true') {
     // Reloads the navigation frame via JavaScript if required
     echo "\n";
     ?>
@@ -42,7 +42,7 @@ echo "\n";
 // Don't display server info if $server == 0 (no server selected)
 if ($server > 0) {
     $local_query = 'SELECT Version() as version';
-    $res_version = mysql_query($local_query) or mysql_die('', $local_query, FALSE, FALSE);
+    $res_version = mysql_query($local_query) or mysql_die('', $local_query, false, false);
     $row_version = mysql_fetch_array($res_version);
     echo '<p><b>MySQL ' . $row_version['version'] . ' ' . $strRunning . ' ' . $cfgServer['host'];
     if (!empty($cfgServer['port'])) {
@@ -59,7 +59,7 @@ if ($server > 0) {
  * Reload mysql (flush privileges)
  */
 if (($server > 0) && isset($mode) && ($mode == 'reload')) {
-    $result = mysql_query('FLUSH PRIVILEGES') or mysql_die('', 'FLUSH PRIVILEGES', FALSE);
+    $result = mysql_query('FLUSH PRIVILEGES') or mysql_die('', 'FLUSH PRIVILEGES', false);
     echo '<p><b>';
     if ($result != 0) {
       echo $strMySQLReloaded;
@@ -71,7 +71,7 @@ if (($server > 0) && isset($mode) && ($mode == 'reload')) {
 
 
 /**
- * Displays the MySQL servers choice form 
+ * Displays the MySQL servers choice form
  */
 if ($server == 0 || count($cfgServers) > 1) {
     ?>
@@ -83,7 +83,7 @@ if ($server == 0 || count($cfgServers) > 1) {
 <tr>
     <td>
         <form action="index.php3" target="_top">
-            <select name="server">
+            <select aria-label="<?php echo pma_text('strServerChoice'); ?>" name="server">
     <?php
     echo "\n";
     reset($cfgServers);
@@ -111,7 +111,7 @@ if ($server == 0 || count($cfgServers) > 1) {
     } // end while
     ?>
             </select>
-            <input type="hidden" name="lang" value="<?php echo $lang; ?>" />
+            <?php echo pma_hidden_inputs(array('lang' => $lang)); ?>
             <input type="submit" value="<?php echo $strGo; ?>" />
         </form>
     </td>
@@ -123,12 +123,12 @@ if ($server == 0 || count($cfgServers) > 1) {
 ?>
 
 <!-- MySQL and phpMyAdmin related links -->
-<table>
+<table role="presentation">
 <tr>
 
 <?php
 /**
- * Displays the mysql server related links 
+ * Displays the mysql server related links
  */
 if ($server > 0
     && empty($cfgServer['only_db']))
@@ -142,7 +142,7 @@ if ($server > 0
         </tr>
     <?php
     echo "\n";
-    
+
     $common_url_query = 'lang=' . $lang . '&server=' . $server;
 
     // 1. With authentication
@@ -160,17 +160,17 @@ if ($server > 0
                              $cfgServer['stduser'],
                              $cfgServer['stdpass']
                          );
-        if ($stdlink == FALSE) {
+        if ($stdlink == false) {
             $local_query = $connect_func . '('
                          . $cfgServer['host'] . $server_port . $server_socket . ', '
                          . $cfgServer['stduser'] . ', '
                          . $cfgServer['stdpass'] . ')';
-            mysql_die('', $local_query, FALSE, FALSE);
+            mysql_die('', $local_query, false, false);
         }
 
         // Does user have global Create priv?
         $local_query  = 'SELECT * FROM mysql.user WHERE User = \'' . sql_addslashes($cfgServer['user']) . '\'';
-        $rs_usr       = mysql_query($local_query, $stdlink) or mysql_die('', $local_query, FALSE);
+        $rs_usr       = mysql_query($local_query, $stdlink) or mysql_die('', $local_query, false);
         $result_usr   = mysql_fetch_array($rs_usr);
         $create       = ($result_usr['Create_priv'] == 'Y');
         $db_to_create = '';
@@ -185,20 +185,20 @@ if ($server > 0
                                  $cfgServer['user'],
                                  $cfgServer['password']
                              );
-            if ($userlink == FALSE) {
+            if ($userlink == false) {
                 $local_query = 'mysql_connect('
                              . $cfgServer['host'] . $server_port . $server_socket . ', '
                              . $cfgServer['user'] . ', '
                              . $cfgServer['password'] . ')';
-                mysql_die('', $local_query, FALSE, FALSE);
+                mysql_die('', $local_query, false, false);
             }
 
             $local_query = 'SELECT Db FROM mysql.db WHERE User = \'' . sql_addslashes($cfgServer['user']) . '\'';
-            $rs_usr      = mysql_query($local_query, $stdlink) or mysql_die('', $local_query, FALSE);
+            $rs_usr      = mysql_query($local_query, $stdlink) or mysql_die('', $local_query, false);
             while ($row = mysql_fetch_array($rs_usr)) {
                 if (!mysql_select_db($row['Db'], $userlink)) {
                     $db_to_create = $row['Db'];
-                    $create       = TRUE;
+                    $create       = true;
                     break;
                 }
             }
@@ -213,10 +213,9 @@ if ($server > 0
             <td>
             <form method="post" action="db_create.php3">
                 <?php echo $strCreateNewDatabase . '&nbsp;' . show_docu('manual_Reference.html#CREATE_DATABASE'); ?><br />
-                <input type="hidden" name="server" value="<?php echo $server; ?>" />
-                <input type="hidden" name="lang" value="<?php echo $lang; ?>" />
+                <?php echo pma_hidden_inputs(array('server' => $server, 'lang' => $lang)); ?>
                 <input type="hidden" name="reload" value="true" />
-                <input type="text" name="db" value="<?php echo $db_to_create; ?>" />
+                <input aria-label="<?php echo pma_text('strDatabase'); ?>" type="text" name="db" value="<?php echo htmlspecialchars($db_to_create); ?>" />
                 <input type="submit" value="<?php echo $strCreate; ?>" />
             </form>
             </td>
@@ -320,10 +319,9 @@ if ($server > 0
             <td>
             <form method="post" action="db_create.php3">
                 <?php echo $strCreateNewDatabase . ' &nbsp;' . show_docu('manual_Reference.html#CREATE_DATABASE'); ?><br />
-                <input type="hidden" name="server" value="<?php echo $server; ?>" />
-                <input type="hidden" name="lang" value="<?php echo $lang; ?>" />
+                <?php echo pma_hidden_inputs(array('server' => $server, 'lang' => $lang)); ?>
                 <input type="hidden" name="reload" value="true" />
-                <input type="text" name="db" />
+                <input aria-label="<?php echo pma_text('strDatabase'); ?>" type="text" name="db" />
                 <input type="submit" value="<?php echo $strCreate; ?>" />
             </form>
             </td>
@@ -401,7 +399,7 @@ if ($server > 0
 
 
 /**
- * Displays the phpMyAdmin related links 
+ * Displays the phpMyAdmin related links
  */
 ?>
 
@@ -421,21 +419,21 @@ if (empty($cfgLang)) {
             <td valign="baseline"><img src="images/item.gif" width="7" height="7" alt="item" /></td>
             <td>
                 <form method="post" action="index.php3" target="_top">
-                    <input type="hidden" name="server" value="<?php echo $server; ?>" />
+                    <?php echo pma_hidden_inputs(array('server' => $server)); ?>
                     Language:
-                    <select name="lang" onchange="this.form.submit();">
+                    <select aria-label="Language" name="lang" onchange="this.form.submit();">
     <?php
     echo "\n";
 
     /**
      * Sorts available languages by their true names
      *
-     * @param	array	the array to be sorted
-     * @param	mixed	a required parameter
+     * @param    array    the array to be sorted
+     * @param    mixed    a required parameter
      *
-     * @return	the sorted array
+     * @return    the sorted array
      *
-     * @access	private
+     * @access    private
      */
     function pmaComp(&$a, $b)
     {
@@ -473,6 +471,9 @@ echo "\n";
             </td>
         </tr>
 
+        <?php
+        if (!empty($cfgShowPhpInfo)) {
+            ?>
         <!-- PHP Information -->
         <tr>
             <td valign="baseline"><img src="images/item.gif" width="7" height="7" alt="item" /></td>
@@ -480,6 +481,9 @@ echo "\n";
                 <a href="phpinfo.php3" target="_new"><?php echo $strShowPHPInfo; ?></a>
             </td>
         </tr>
+            <?php
+        }
+        ?>
 
         <!-- phpMyAdmin related urls -->
         <tr>

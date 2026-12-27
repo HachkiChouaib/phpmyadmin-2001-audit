@@ -1,7 +1,7 @@
 <?php
 /* $Id$ */
 
-/** 
+/**
  * Gets the variables sent to this script, retains the db name that may have
  * been defined as startup option and include a core library
  */
@@ -32,7 +32,7 @@ if ($server > 0) {
     }
     if ($num_dbs && empty($true_dblist)) {
         $dblist = array();
-    } else if ($num_dbs) {
+    } elseif ($num_dbs) {
         for ($i = 0; $i < $num_dbs; $i++) {
             if (isset($true_dblist[$dblist[$i]])) {
                 $dblist_valid[] = $dblist[$i];
@@ -72,7 +72,7 @@ header('Content-Type: text/html; charset=' . $charset);
  */
 ?>
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "DTD/xhtml1-transitional.dtd">
-<html>
+<html lang="<?php echo substr($lang, 0, 2); ?>">
 
 <head>
     <title>phpMyAdmin</title>
@@ -88,7 +88,7 @@ header('Content-Type: text/html; charset=' . $charset);
 <h2><?php echo $strGenTime . ': ' . date('F j, Y, H:i'); ?></h2>
 
 
-<table border="0" cellspacing="0" cellpadding="0">
+<table role="presentation" border="0" cellspacing="0" cellpadding="0">
 <tr>
     <td valign="top" align="left">
 
@@ -143,7 +143,7 @@ if ($num_dbs > 1) {
              while ($row = mysql_fetch_array($result)) {
                 $tot_data += $row['Data_length'];
                 $tot_idx  += $row['Index_length'];
-            } 
+            }
            $tot_all            = $tot_data + $tot_idx;
            $big_tot_all        += $tot_all;
            $big_tot_idx        += $tot_idx;

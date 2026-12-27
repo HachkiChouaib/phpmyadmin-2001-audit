@@ -32,16 +32,16 @@ if (!defined('PHP_INT_VERSION')) {
         define('PHP_INT_VERSION', (int)sprintf('%d%02d%02d', $match[1], $match[2], $match[3]));
         unset($match);
     } else {
-        define('PHP_INT_VERSION', FALSE);
+        define('PHP_INT_VERSION', false);
     }
 }
 
 // Whether the os php is running on is windows or not
 if (!defined('PMA_WINDOWS')) {
     if (defined('PHP_OS') && eregi('win', PHP_OS)) {
-        define('PMA_WINDOWS', TRUE);
+        define('PMA_WINDOWS', true);
     } else {
-        define('PMA_WINDOWS', FALSE);
+        define('PMA_WINDOWS', false);
     }
 }
 
@@ -49,12 +49,12 @@ if (!defined('PMA_WINDOWS')) {
 if (!defined('MYSQL_MAJOR_VERSION') && isset($link)) {
     if (!empty($server)) {
         $result = mysql_query('SELECT VERSION() AS version');
-        if ($result != FALSE && @mysql_num_rows($result) > 0) {
+        if ($result != false && @mysql_num_rows($result) > 0) {
             $row   = mysql_fetch_array($result);
             $match = explode('.', $row['version']);
         } else {
             $result = @mysql_query('SHOW VARIABLES LIKE \'version\'');
-            if ($result != FALSE && @mysql_num_rows($result) > 0){
+            if ($result != false && @mysql_num_rows($result) > 0){
                 $row   = mysql_fetch_row($result);
                 $match = explode('.', $row[1]);
             }

@@ -101,7 +101,7 @@ function nsArrangeList() {
 function nsShowAll() {
   var theLayers = document.layers;
   var layersCnt = theLayers.length;
-  for (i = firstInd; i < layersCnt; i++) {
+  for (var i = firstInd; i < layersCnt; i++) {
     theLayers[i].visibility = 'show';
   }
 } // end of the 'nsShowAll()' function

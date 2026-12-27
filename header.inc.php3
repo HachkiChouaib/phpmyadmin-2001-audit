@@ -3,7 +3,7 @@
 
 
 /**
- * Gets a core script and starts output buffering work 
+ * Gets a core script and starts output buffering work
  */
 require('./lib.inc.php3');
 require('./ob_lib.inc.php3');
@@ -34,7 +34,7 @@ header('Content-Type: text/html; charset=' . $charset);
  */
 ?>
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "DTD/xhtml1-transitional.dtd">
-<html>
+<html lang="<?php echo substr($lang, 0, 2); ?>">
 
 <head>
 <title>phpMyAdmin</title>

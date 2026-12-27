@@ -7,6 +7,7 @@
  */
 require('./grab_globals.inc.php3');
 require('./header.inc.php3');
+include('./tbl_fields.lib.php3');
 
 
 /**
@@ -36,28 +37,8 @@ if (isset($submit)) {
     if (!isset($query)) {
         $query = '';
     }
-    $query .= ' ' . backquote($field_orig[0]) . ' ' . backquote($field_name[0]) . ' ' . $field_type[0];
-    // Some field types shouldn't have lengths
-    if ($field_length[0] != ''
-        && !eregi('^(DATE|DATETIME|TIME|TINYBLOB|TINYTEXT|BLOB|TEXT|MEDIUMBLOB|MEDIUMTEXT|LONGBLOB|LONGTEXT)$', $field_type[0])) {
-        $query .= '(' . $field_length[0] . ')';
-    }
-    if ($field_attribute[0] != '') {
-        $query .= ' ' . $field_attribute[0];
-    }
-    if ($field_default[0] != '') {
-        if (strtoupper($field_default[0]) == 'NULL') {
-            $query .= ' DEFAULT NULL';
-        } else {
-            $query .= ' DEFAULT \'' . sql_addslashes($field_default[0]) . '\'';
-        }
-    }
-    if ($field_null[0] != '') {
-        $query .= ' ' . $field_null[0];
-    }
-    if ($field_extra[0] != '') {
-        $query .= ' ' . $field_extra[0];
-    }
+    $query .= ' ' . backquote($field_orig[0]) . ' ' . backquote($field_name[0])
+            . pma_field_definition($field_type[0], $field_length[0], $field_attribute[0], $field_default[0], $field_null[0], $field_extra[0]);
 
    // Optimization fix - 2 May 2001 - Robbat2
    $sql_query = 'ALTER TABLE ' . backquote($db) . '.' . backquote($table) . ' CHANGE ' . $query;
@@ -73,9 +54,9 @@ if (isset($submit)) {
  */
 else {
     if (get_magic_quotes_gpc()) {
-        $field = sql_addslashes(stripslashes($field), TRUE);
+        $field = sql_addslashes(stripslashes($field), true);
     } else {
-        $field = sql_addslashes($field, TRUE);
+        $field = sql_addslashes($field, true);
     }
     $local_query = 'SHOW FIELDS FROM ' . backquote($db) . '.' . backquote($table) . " LIKE '$field'";
     $result      = mysql_query($local_query) or mysql_die('', $local_query);

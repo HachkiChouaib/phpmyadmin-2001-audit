@@ -4,20 +4,17 @@
 
 ?>
 <form method="post" action="<?php echo $action; ?>">
-    <input type="hidden" name="server" value="<?php echo $server; ?>" />
-    <input type="hidden" name="lang" value="<?php echo $lang; ?>" />
-    <input type="hidden" name="db" value="<?php echo $db; ?>" />
-    <input type="hidden" name="table" value="<?php echo $table; ?>" />
+    <?php echo pma_hidden_inputs(array('server' => $server, 'lang' => $lang, 'db' => $db, 'table' => $table)); ?>
 <?php
 if ($action == 'tbl_create.php3') {
     ?>
     <input type="hidden" name="reload" value="true" />
     <?php
 }
-else if ($action == 'tbl_addfield.php3') {
+elseif ($action == 'tbl_addfield.php3') {
     echo "\n";
     ?>
-    <input type="hidden" name="after_field" value="<?php echo $after_field; ?>" />
+    <?php echo pma_hidden_inputs(array('after_field' => $after_field)); ?>
     <?php
 }
 echo "\n";
@@ -67,17 +64,17 @@ for ($i = 0 ; $i < $num_fields; $i++) {
     }
     echo "\n";
     ?>
-            <input type="text" name="field_name[]" size="10" value="<?php if (isset($row) && isset($row['Field'])) echo str_replace('"', '&quot;', $row['Field']); ?>" />
+            <input aria-label="<?php echo pma_text('strField'); ?>" type="text" name="field_name[]" size="10" value="<?php if (isset($row) && isset($row['Field'])) echo str_replace('"', '&quot;', $row['Field']); ?>" />
         </td>
         <td>
-            <select name="field_type[]">
+            <select aria-label="<?php echo pma_text('strType'); ?>" name="field_type[]">
     <?php
     echo "\n";
     if (empty($row['Type'])) {
         $row['Type'] = '';
         $type        = '';
     }
-    else if (get_magic_quotes_gpc()) {
+    elseif (get_magic_quotes_gpc()) {
         $type        = stripslashes($row['Type']);
     }
     else {
@@ -117,10 +114,10 @@ for ($i = 0 ; $i < $num_fields; $i++) {
     }
     echo "\n";
     ?>
-            <input type="text" name="field_length[]" size="8" value="<?php echo str_replace('"', '&quot;', $length); ?>" />
+            <input aria-label="<?php echo pma_text('strLengthSet'); ?>" type="text" name="field_length[]" size="8" value="<?php echo str_replace('"', '&quot;', $length); ?>" />
         </td>
         <td>
-            <select name="field_attribute[]">
+            <select aria-label="<?php echo pma_text('strAttr'); ?>" name="field_attribute[]">
     <?php
     echo "\n";
     $binary           = eregi('BINARY', $row['Type'], $test_attribute1);
@@ -147,7 +144,7 @@ for ($i = 0 ; $i < $num_fields; $i++) {
             </select>
         </td>
         <td>
-            <select name="field_null[]">
+            <select aria-label="<?php echo pma_text('strNull'); ?>" name="field_null[]">
     <?php
     if (!isset($row) || empty($row['Null'])) {
         echo "\n";
@@ -183,10 +180,10 @@ for ($i = 0 ; $i < $num_fields; $i++) {
     }
     echo "\n";
     ?>
-            <input type="text" name="field_default[]" size="8" value="<?php if(isset($row) && isset($row['Default'])) echo str_replace('"', '&quot;', $row['Default']); ?>" />
+            <input aria-label="<?php echo pma_text('strDefault'); ?>" type="text" name="field_default[]" size="8" value="<?php if(isset($row) && isset($row['Default'])) echo str_replace('"', '&quot;', $row['Default']); ?>" />
         </td>
         <td>
-            <select name="field_extra[]">
+            <select aria-label="<?php echo pma_text('strExtra'); ?>" name="field_extra[]">
     <?php
     if(!isset($row) || empty($row['Extra'])) {
         echo "\n";
@@ -226,13 +223,13 @@ for ($i = 0 ; $i < $num_fields; $i++) {
             echo "\n";
             ?>
         <td align="center">
-            <input type="checkbox" name="field_primary[]" value="<?php echo $i; ?>"<?php echo $checked_primary; ?> />
+            <input aria-label="<?php echo pma_text('strPrimary'); ?>" type="checkbox" name="field_primary[]" value="<?php echo $i; ?>"<?php echo $checked_primary; ?> />
         </td>
         <td align="center">
-            <input type="checkbox" name="field_index[]" value="<?php echo $i; ?>"<?php echo $checked_index; ?> />
+            <input aria-label="<?php echo pma_text('strIndex'); ?>" type="checkbox" name="field_index[]" value="<?php echo $i; ?>"<?php echo $checked_index; ?> />
         </td>
         <td align="center">
-            <input type="checkbox" name="field_unique[]" value="<?php echo $i; ?>"<?php echo $checked_unique; ?> />
+            <input aria-label="<?php echo pma_text('strUnique'); ?>" type="checkbox" name="field_unique[]" value="<?php echo $i; ?>"<?php echo $checked_unique; ?> />
         </td>
             <?php
         } // end if (empty($num_indexes))
@@ -251,7 +248,7 @@ for ($i = 0 ; $i < $num_fields; $i++) {
 if ($action == 'tbl_create.php3' && MYSQL_INT_VERSION >= 32300) {
     echo "\n";
     ?>
-    <table>
+    <table role="presentation">
     <tr valign="top">
         <td><?php echo $strTableComments; ?>&nbsp;:</td>
     <?php
@@ -267,7 +264,7 @@ if ($action == 'tbl_create.php3' && MYSQL_INT_VERSION >= 32300) {
     </tr>
     <tr>
         <td>
-            <input type="text" name="comment" size="40" maxlength="80" />
+            <input aria-label="<?php echo pma_text('strTableComments'); ?>" type="text" name="comment" size="40" maxlength="80" />
         </td>
     <?php
     // BEGIN - Table Type - 2 May 2001 - Robbat2
@@ -276,28 +273,28 @@ if ($action == 'tbl_create.php3' && MYSQL_INT_VERSION >= 32300) {
         // find mysql capability - staybyte - 11. June 2001
         $query = 'SHOW VARIABLES LIKE \'have_%\'';
         $result = mysql_query($query);
-        if ($result != FALSE && mysql_num_rows($result) > 0) {
+        if ($result != false && mysql_num_rows($result) > 0) {
             while ($tmp = mysql_fetch_array($result)) {
                 if (isset($tmp['Variable_name'])) {
                     switch ($tmp['Variable_name']) {
                         case 'have_bdb':
                             if (isset($tmp['Variable_name']) && $tmp['Value'] == 'YES') {
-                                $tbl_bdb    = TRUE;
+                                $tbl_bdb    = true;
                             }
                             break;
                         case 'have_gemini':
                             if (isset($tmp['Variable_name']) && $tmp['Value'] == 'YES') {
-                                $tbl_gemini = TRUE;
+                                $tbl_gemini = true;
                             }
                             break;
                         case 'have_innodb':
                             if (isset($tmp['Variable_name']) && $tmp['Value'] == 'YES') {
-                                $tbl_innodb = TRUE;
+                                $tbl_innodb = true;
                             }
                             break;
                         case 'have_isam':
                             if (isset($tmp['Variable_name']) && $tmp['Value'] == 'YES') {
-                                $tbl_isam   = TRUE;
+                                $tbl_isam   = true;
                             }
                             break;
                     } // end switch
@@ -308,7 +305,7 @@ if ($action == 'tbl_create.php3' && MYSQL_INT_VERSION >= 32300) {
         ?>
         <td width="25">&nbsp;</td>
         <td>
-            <select name="tbl_type">
+            <select aria-label="<?php echo pma_text('strTableType'); ?>" name="tbl_type">
                 <option value="Default"><?php echo $strDefault; ?></option>
                 <option value="MYISAM">MyISAM</option>
                 <option value="HEAP">Heap</option>
@@ -335,7 +332,7 @@ echo "\n";
 <input type="submit" name="submit" value="<?php echo $strSave; ?>" />
 </form>
 
-<table>
+<table role="presentation">
 <tr>
     <td valign="top">*&nbsp;</td>
     <td>
@@ -345,4 +342,4 @@ echo "\n";
 </table>
 <br />
 
-<center><?php echo show_docu('manual_Reference.html#CREATE_TABLE'); ?></center>
+<div style="text-align: center"><?php echo show_docu('manual_Reference.html#CREATE_TABLE'); ?></div>

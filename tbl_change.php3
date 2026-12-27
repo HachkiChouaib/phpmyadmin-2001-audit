@@ -41,13 +41,9 @@ else
 
 <!-- Change table properties form -->
 <form method="post" action="tbl_replace.php3">
-    <input type="hidden" name="server" value="<?php echo $server; ?>" />
-    <input type="hidden" name="lang" value="<?php echo $lang; ?>" />
-    <input type="hidden" name="db" value="<?php echo $db; ?>" />
-    <input type="hidden" name="table" value="<?php echo $table; ?>" />
-    <input type="hidden" name="goto" value="<?php echo $goto; ?>" />
+    <?php echo pma_hidden_inputs(array('server' => $server, 'lang' => $lang, 'db' => $db, 'table' => $table, 'goto' => $goto)); ?>
     <input type="hidden" name="sql_query" value="<?php echo isset($sql_query) ? urlencode($sql_query) : ''; ?>" />
-    <input type="hidden" name="pos" value="<?php echo isset($pos) ? $pos : 0; ?>" />
+    <?php echo pma_hidden_inputs(array('pos' => isset($pos) ? $pos : 0)); ?>
 <?php
 if (isset($primary_key)) {
     ?>
@@ -129,18 +125,16 @@ for ($i = 0; $i < $fields_cnt; $i++) {
     //       stored or retrieved" so it does not mean that the contents is
     //       binary
 
-    //if ((strstr($row_table_def['Type'], 'blob') || strstr($row_table_def['Type'], 'binary'))
-    //    && !empty($data)) {
     if (strstr($row_table_def['True_Type'], 'blob')
         && !empty($data)
-        && $cfgProtectBlob == TRUE) {
+        && $cfgProtectBlob == true) {
         echo '        <td align="center">' . $strBinary . '</td>' . "\n";
-    } else if (strstr($row_table_def['True_Type'], 'enum') || strstr($row_table_def['True_Type'], 'set')) {
+    } elseif (strstr($row_table_def['True_Type'], 'enum') || strstr($row_table_def['True_Type'], 'set')) {
         echo '        <td align="center">--</td>' . "\n";
     } else {
         ?>
         <td>
-            <select name="funcs[<?php echo urlencode($field); ?>]">
+            <select aria-label="<?php echo pma_text('strFunction', $field); ?>" name="funcs[<?php echo urlencode($field); ?>]">
                 <option></option>
         <?php
         echo "\n";
@@ -173,7 +167,7 @@ for ($i = 0; $i < $fields_cnt; $i++) {
         ?>
         <td>
             <?php echo $backup_field . "\n"; ?>
-            <textarea name="fields[<?php echo urlencode($field); ?>]" rows="<?php echo $cfgTextareaRows; ?>" cols="<?php echo $cfgTextareaCols; ?>"><?php if (!empty($special_chars)) echo $special_chars; ?></textarea>
+            <textarea aria-label="<?php echo pma_text('strValue', $field); ?>" name="fields[<?php echo urlencode($field); ?>]" rows="<?php echo $cfgTextareaRows; ?>" cols="<?php echo $cfgTextareaCols; ?>"><?php if (!empty($special_chars)) echo $special_chars; ?></textarea>
         </td>
         <?php
         echo "\n";
@@ -181,7 +175,7 @@ for ($i = 0; $i < $fields_cnt; $i++) {
             echo '        <td>' . $strTextAreaLength . '</td>' . "\n";
         }
     }
-    else if (strstr($row_table_def['True_Type'], 'enum')) {
+    elseif (strstr($row_table_def['True_Type'], 'enum')) {
         $enum        = str_replace('enum(', '', $row_table_def['Type']);
         $enum        = ereg_replace('\\)$', '', $enum);
         $enum        = explode('\',\'', substr($enum, 1, -1));
@@ -197,7 +191,7 @@ for ($i = 0; $i < $fields_cnt; $i++) {
         if (strlen($row_table_def['Type']) > 20) {
             echo "\n";
             ?>
-            <select name="field_<?php echo md5($field); ?>[]">
+            <select aria-label="<?php echo pma_text('strValue', $field); ?>" name="field_<?php echo bin2hex($field); ?>[]">
                 <option value=""></option>
             <?php
             echo "\n";
@@ -218,7 +212,7 @@ for ($i = 0; $i < $fields_cnt; $i++) {
                 }
                 echo '>' . htmlspecialchars($enum_atom) . '</option>' . "\n";
             } // end for
-             
+
             if ($row_table_def['Null'] == 'YES') {
                 echo '                ';
                 echo '<option value="null"';
@@ -237,7 +231,7 @@ for ($i = 0; $i < $fields_cnt; $i++) {
                 // Removes automatic MySQL escape format
                 $enum_atom = str_replace('\'\'', '\'', str_replace('\\\\', '\\', $enum[$j]));
                 echo '            ';
-                echo '<input type="radio" name="field_' . md5($field) . '[]" value="' . urlencode($enum_atom) . '"';
+                echo '<input type="radio" name="field_' . bin2hex($field) . '[]" value="' . urlencode($enum_atom) . '"';
                 if ($data == $enum_atom
                     || ($data == '' && (!isset($primary_key) || $row_table_def['Null'] != 'YES')
                         && isset($row_table_def['Default']) && $enum_atom == $row_table_def['Default'])) {
@@ -253,7 +247,7 @@ for ($i = 0; $i < $fields_cnt; $i++) {
 
             if ($row_table_def['Null'] == 'YES') {
                 echo '            ';
-                echo '<input type="radio" name="field_' . md5($field) . '[]" value="null"';
+                echo '<input type="radio" name="field_' . bin2hex($field) . '[]" value="null"';
                 if ($seenchecked == 0) {
                     echo ' checked="checked"';
                 }
@@ -267,7 +261,7 @@ for ($i = 0; $i < $fields_cnt; $i++) {
         <?php
         echo "\n";
     }
-    else if (strstr($row_table_def['Type'], 'set')) {
+    elseif (strstr($row_table_def['Type'], 'set')) {
         $set = str_replace('set(', '', $row_table_def['Type']);
         $set = ereg_replace('\)$', '', $set);
         $set = explode(',', $set);
@@ -283,7 +277,7 @@ for ($i = 0; $i < $fields_cnt; $i++) {
         <td>
             <?php echo $backup_field . "\n"; ?>
             <input type="hidden" name="fields[<?php echo urlencode($field); ?>]" value="$set$" />
-            <select name="field_<?php echo md5($field); ?>[]" size="<?php echo $size; ?>" multiple="multiple">
+            <select aria-label="<?php echo pma_text('strValue', $field); ?>" name="field_<?php echo bin2hex($field); ?>[]" size="<?php echo $size; ?>" multiple="multiple">
         <?php
         echo "\n";
         $countset = count($set);
@@ -305,8 +299,8 @@ for ($i = 0; $i < $fields_cnt; $i++) {
     }
     // Change by Bernard M. Piller <bernard@bmpsystems.com>
     // We don't want binary data destroyed
-    else if (strstr($row_table_def['Type'], 'blob') && !empty($data)) {
-        if ($cfgProtectBlob == TRUE) {
+    elseif (strstr($row_table_def['Type'], 'blob') && !empty($data)) {
+        if ($cfgProtectBlob == true) {
             echo "\n";
             ?>
         <td align="center">
@@ -318,7 +312,7 @@ for ($i = 0; $i < $fields_cnt; $i++) {
             ?>
         <td>
             <?php echo $backup_field . "\n"; ?>
-            <textarea name="fields[<?php echo urlencode($field); ?>]" rows="<?php echo $cfgTextareaRows; ?>" cols="<?php echo $cfgTextareaCols; ?>"><?php if (!empty($special_chars)) echo $special_chars; ?></textarea>
+            <textarea aria-label="<?php echo pma_text('strValue', $field); ?>" name="fields[<?php echo urlencode($field); ?>]" rows="<?php echo $cfgTextareaRows; ?>" cols="<?php echo $cfgTextareaCols; ?>"><?php if (!empty($special_chars)) echo $special_chars; ?></textarea>
         </td>
             <?php
         } // end if...else
@@ -330,7 +324,7 @@ for ($i = 0; $i < $fields_cnt; $i++) {
         ?>
         <td>
             <?php echo $backup_field . "\n"; ?>
-            <input type="text" name="fields[<?php echo urlencode($field); ?>]" value="<?php echo $special_chars; ?>" size="<?php echo $fieldsize; ?>" maxlength="<?php echo $maxlength; ?>" />
+            <input aria-label="<?php echo pma_text('strValue', $field); ?>" type="text" name="fields[<?php echo urlencode($field); ?>]" value="<?php echo $special_chars; ?>" size="<?php echo $fieldsize; ?>" maxlength="<?php echo $maxlength; ?>" />
         </td>
         <?php
     }

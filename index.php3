@@ -14,7 +14,7 @@ if (empty($HTTP_HOST)) {
     if (!empty($HTTP_ENV_VARS) && isset($HTTP_ENV_VARS['HTTP_HOST'])) {
         $HTTP_HOST = $HTTP_ENV_VARS['HTTP_HOST'];
     }
-    else if (@getenv('HTTP_HOST')) {
+    elseif (@getenv('HTTP_HOST')) {
         $HTTP_HOST = getenv('HTTP_HOST');
     }
     else {
@@ -31,9 +31,9 @@ $url_query = 'lang=' . $lang
            . (empty($db) ? '' : '&db=' . urlencode($db));
 ?>
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Frameset//EN" "DTD/xhtml1-frameset.dtd">
-<html>
+<html lang="<?php echo substr($lang, 0, 2); ?>">
 <head>
-<title>phpMyAdmin <?php echo PHPMYADMIN_VERSION; ?> - <?php echo $HTTP_HOST; ?></title>
+<title>phpMyAdmin <?php echo PHPMYADMIN_VERSION; ?> - <?php echo htmlspecialchars($HTTP_HOST); ?></title>
 </head>
 
 <frameset cols="<?php echo $cfgLeftWidth; ?>,*"  rows="*" border="0" frameborder="0">

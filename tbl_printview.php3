@@ -24,7 +24,7 @@ mysql_select_db($db);
  * Displays the comments of the table is MySQL >= 3.23
  */
 if (MYSQL_INT_VERSION >= 32300) {
-    $local_query = 'SHOW TABLE STATUS LIKE \'' . sql_addslashes($table, TRUE) . '\'';
+    $local_query = 'SHOW TABLE STATUS LIKE \'' . sql_addslashes($table, true) . '\'';
     $result      = mysql_query($local_query) or mysql_die('', $local_query);
     $row         = mysql_fetch_array($result);
     if (!empty($row['Comment'])) {

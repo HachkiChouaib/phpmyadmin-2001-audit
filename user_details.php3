@@ -5,6 +5,26 @@
 require('./grab_globals.inc.php3');
 require('./lib.inc.php3');
 
+/**
+ * Builds the condition that selects a MySQL account, with escaped values
+ *
+ * @param   string   the host of the account
+ * @param   string   the name of the account
+ *
+ * @return  string   the WHERE clause
+ */
+function pma_account_condition($host, $user)
+{
+    if (get_magic_quotes_gpc()) {
+        $host = stripslashes($host);
+        $user = stripslashes($user);
+    }
+
+    return ' WHERE host = \'' . sql_addslashes($host) . '\''
+         . ' AND user = \'' . sql_addslashes($user) . '\'';
+} // end of the 'pma_account_condition()' function
+
+
 function check_operations()
 {
     global $server, $lang;
@@ -107,8 +127,8 @@ function normal_operations()
     <li><a href="<?php echo "$self?server=$server&lang=$lang&db=mysql&table=user&mode=reload"; ?>"><?php echo $strReloadMySQL; ?></a> <?php print show_docu("manual_Reference.html#FLUSH"); ?></li>
 
     <li><form name=userForm1 method="POST" action="<?php echo $self; ?>"><?php echo $strCheckDbPriv; ?>
-    <table width="100%"><tr>
-    <td><?php echo $strDatabase; ?>:&nbsp;<select name="db">
+    <table role="presentation" width="100%"><tr>
+    <td><?php echo $strDatabase; ?>:&nbsp;<select aria-label="<?php echo pma_text('strDatabase'); ?>" name="db">
 <?php
     $result = mysql_query("SHOW DATABASES");
     if (@mysql_num_rows($result))
@@ -117,35 +137,34 @@ function normal_operations()
 ?>
     </select></td>
     </tr></table>
-    <input type="hidden" name="server" value="<?php echo $server; ?>">
-    <input type="hidden" name="lang" value="<?php echo $lang; ?>">
+    <?php echo pma_hidden_inputs(array('server' => $server, 'lang' => $lang)); ?>
     <input type="hidden" name="check" value="1">
     <input type="submit" value="<?php echo $strGo; ?>">
     </form>
     </li>
 
     <li><form name=userForm2 onsubmit ="return false"><?php echo $strAddUser; ?>
-    <table>
+    <table role="presentation">
     <tr>
-    <td><input type="radio" name="anyhost">
-    <?php echo $strHost; ?>: <input type="text" name="host" size=10 onchange="anyhost[0].checked = true"></td>
-    <td>&nbsp;</td><td><input type="radio" name="anyhost" checked><?php echo $strAnyHost; ?></td>
+    <td><input aria-label="<?php echo pma_text('strAnyHost'); ?>" type="radio" name="anyhost">
+    <?php echo $strHost; ?>: <input aria-label="<?php echo pma_text('strHost'); ?>" type="text" name="host" size=10 onchange="anyhost[0].checked = true"></td>
+    <td>&nbsp;</td><td><input aria-label="<?php echo pma_text('strHost'); ?>" type="radio" name="anyhost" checked><?php echo $strAnyHost; ?></td>
     </tr>
     </table>
-    <table>
+    <table role="presentation">
     <tr>
-    <td><input type="radio" name="anyuser" checked>
-    <?php echo $strUserName; ?>: <input type="text" name="user" size=10 onchange="anyuser[0].checked = true"></td>
-    <td>&nbsp;</td><td><input type="radio" name="anyuser"><?php echo $strAnyUser; ?></td>
+    <td><input aria-label="<?php echo pma_text('strAnyUser'); ?>" type="radio" name="anyuser" checked>
+    <?php echo $strUserName; ?>: <input aria-label="<?php echo pma_text('strUserName'); ?>" type="text" name="user" size=10 onchange="anyuser[0].checked = true"></td>
+    <td>&nbsp;</td><td><input aria-label="<?php echo pma_text('strUserName'); ?>" type="radio" name="anyuser"><?php echo $strAnyUser; ?></td>
     </tr>
     </table>
-    <table>
+    <table role="presentation">
     <tr>
-    <td><input type="radio" name="nopass" checked>
-    <?php echo $strPassword; ?>: <input type="password" name="pw" size=10 onchange="nopass[0].checked = true"></td>
-    <td><?php echo $strReType; ?>: <input type="password" name="pw2" size=10 onchange="nopass[0].checked = true"></td>
+    <td><input aria-label="<?php echo pma_text('strNoPassword'); ?>" type="radio" name="nopass" checked>
+    <?php echo $strPassword; ?>: <input aria-label="<?php echo pma_text('strPassword'); ?>" type="password" name="pw" size=10 onchange="nopass[0].checked = true"></td>
+    <td><?php echo $strReType; ?>: <input aria-label="<?php echo pma_text('strReType'); ?>" type="password" name="pw2" size=10 onchange="nopass[0].checked = true"></td>
     <td>&nbsp;</td>
-    <td><input type="radio" name="nopass"><?php echo $strNoPassword; ?></td></tr>
+    <td><input aria-label="<?php echo pma_text('strPassword'); ?>" type="radio" name="nopass"><?php echo $strNoPassword; ?></td></tr>
     <tr><td><br><?php echo $strPrivileges; ?>:<br></td></tr>
     </table>
     <?php table_privileges("userForm2") ?>
@@ -267,11 +286,11 @@ function grant_operations()
     <li><a href="<?php echo "$self?server=$server&lang=$lang&db=mysql&table=user"; ?>"><?php echo $strBack; ?></a></li>
 
     <li><form name=userForm3 onsubmit ="return false"><?php echo $strAddPriv; ?>
-    <table width="100%"><tr>
-    <td><input type="radio" name="anydb"<?php echo ($dbgrant) ? "": " checked"; ?>><?php echo $strAnyDatabase; ?></td>
+    <table role="presentation" width="100%"><tr>
+    <td><input aria-label="<?php echo pma_text('strAnyDatabase'); ?>" type="radio" name="anydb"<?php echo ($dbgrant) ? "": " checked"; ?>><?php echo $strAnyDatabase; ?></td>
     <td>&nbsp;</td>
-    <td><input type="radio" name="anydb"<?php echo ($dbgrant) ? " checked":""; ?>><?php echo $strDatabase; ?>:&nbsp;
-    <select name="database" onchange="change(userForm3.database, 'dbgrant')">
+    <td><input aria-label="<?php echo pma_text('strDatabase'); ?>" type="radio" name="anydb"<?php echo ($dbgrant) ? " checked":""; ?>><?php echo $strDatabase; ?>:&nbsp;
+    <select aria-label="<?php echo pma_text('strDatabase'); ?>" name="database" onchange="change(userForm3.database, 'dbgrant')">
 <?php
     if (!isset($dbgrant)) echo "<option selected></option>";
     $result = mysql_query("SHOW DATABASES");
@@ -284,11 +303,11 @@ function grant_operations()
     </select></td>
     </tr></table>
 
-    <table width="100%"><tr>
-    <td><input type="radio" name="anytable"<?php echo ($tablegrant) ? "":" checked"; ?>><?php echo $strAnyTable; ?></td>
+    <table role="presentation" width="100%"><tr>
+    <td><input aria-label="<?php echo pma_text('strAnyTable'); ?>" type="radio" name="anytable"<?php echo ($tablegrant) ? "":" checked"; ?>><?php echo $strAnyTable; ?></td>
     <td>&nbsp;</td>
-    <td><input type="radio" name="anytable"<?php echo ($tablegrant) ? " checked":""; ?>><?php echo $strTable; ?>:&nbsp;
-    <select name="table" onchange="change(userForm3.table, 'tablegrant')"
+    <td><input aria-label="<?php echo pma_text('strTable'); ?>" type="radio" name="anytable"<?php echo ($tablegrant) ? " checked":""; ?>><?php echo $strTable; ?>:&nbsp;
+    <select aria-label="<?php echo pma_text('strTable'); ?>" name="table" onchange="change(userForm3.table, 'tablegrant')"
     >
 <?php
     if (isset($dbgrant)) {
@@ -304,17 +323,17 @@ function grant_operations()
     </select></td>
     </tr></table>
 
-    <table width="100%"><tr>
-    <td VALIGN=TOP><input type="radio" name="anycolumn" checked><?php echo $strAnyColumn; ?></td>
+    <table role="presentation" width="100%"><tr>
+    <td VALIGN=TOP><input aria-label="<?php echo pma_text('strAnyColumn'); ?>" type="radio" name="anycolumn" checked><?php echo $strAnyColumn; ?></td>
     <td>&nbsp;</td>
-    <td VALIGN=TOP><input type="radio" name="anycolumn"><?php echo $strColumn; ?>:</td>
+    <td VALIGN=TOP><input aria-label="<?php echo pma_text('strColumn'); ?>" type="radio" name="anycolumn"><?php echo $strColumn; ?>:</td>
     <td>
-    <select name="column" onchange="anycolumn[1].checked = true" multiple>
+    <select aria-label="<?php echo pma_text('strColumn'); ?>" name="column" onchange="anycolumn[1].checked = true" multiple>
 <?php
 
     if (isset($dbgrant) && isset($tablegrant)) {
        $result = mysql_query("SHOW COLUMNS FROM ".backquote($dbgrant)."." .
-	backquote($tablegrant));
+    backquote($tablegrant));
        if (@mysql_num_rows($result))
            while ($row = mysql_fetch_row($result))
                echo "<option>" . $row[0] . "</option>\n";
@@ -324,7 +343,7 @@ function grant_operations()
     </td>
     </tr></table>
 
-    <table><tr><td><br><?php echo $strPrivileges; ?>:<br></td></tr></table>
+    <table role="presentation"><tr><td><br><?php echo $strPrivileges; ?>:<br></td></tr></table>
     <?php table_privileges("userForm3") ?>
     <input type="button" value="<?php echo $strGo; ?>" onclick="addGrant(userForm3)"></p>
     </form>
@@ -334,7 +353,7 @@ function grant_operations()
     <?php
 }
 
-function table_grants_header($dbcheck = FALSE) {
+function table_grants_header($dbcheck = false) {
     global $cfgBorder;
 
     global $strAction;
@@ -363,7 +382,7 @@ function table_grants_tail() {
 }
 
 
-function table_grants($host, $user, $dbcheck = FALSE)
+function table_grants($host, $user, $dbcheck = false)
 {
     global $cfgBgcolorOne, $cfgBgcolorTwo;
     global $server, $lang, $db, $table;
@@ -395,7 +414,7 @@ function table_grants($host, $user, $dbcheck = FALSE)
             $table = "&nbsp";
             $column = "&nbsp";
             $priv = "";
-            $grantopt = FALSE;
+            $grantopt = false;
         }
 
         if ($priv == "USAGE") $priv = "";
@@ -408,7 +427,7 @@ function table_grants($host, $user, $dbcheck = FALSE)
         if ((trim($priv) == "") && !$grantopt) continue;
 
         if (!$dbcheck && !isset($show_header)) {
-            $show_header = TRUE;
+            $show_header = true;
             table_grants_header();
         }
 
@@ -483,7 +502,7 @@ function table_grants($host, $user, $dbcheck = FALSE)
     return $rows;
 }
 
-function table_privileges($form, $row = FALSE)
+function table_privileges($form, $row = false)
 {
     global $strDelete;
     global $strCheckAll, $strUncheckAll;
@@ -549,10 +568,10 @@ function table_privileges($form, $row = FALSE)
     }
     //-->
     </script>
-    <table>
+    <table role="presentation">
     <?php
     $list_priv = array("Select", "Insert", "Update", "Delete", "Create", "Drop", "Reload",
-		       "Shutdown", "Process", "File", "Grant", "References", "Index", "Alter");
+               "Shutdown", "Process", "File", "Grant", "References", "Index", "Alter");
 
     $item = 0;
     while ((list(,$priv) = each($list_priv)) && ++$item) {
@@ -569,7 +588,7 @@ function table_privileges($form, $row = FALSE)
 
     ?>
     </table>
-    <table>
+    <table role="presentation">
     <tr><td><a href="javascript:checkForm(document.<?php echo $form; ?>, true)"><?php echo $strCheckAll; ?></a></td>
     <td>&nbsp;</td><td><a href="javascript:checkForm(document.<?php echo $form; ?>, false)"><?php echo $strUncheckAll; ?></a></td></tr>
     </table>
@@ -588,7 +607,8 @@ function edit_operations($host, $user)
     global $strDeletePassword, $strUpdatePassword, $strEditPrivileges;
     global $strPassword, $strReType;
 
-    $result = mysql_query("SELECT * FROM mysql.user WHERE user = '$user' and host = '$host'");
+    $query  = 'SELECT * FROM mysql.user' . pma_account_condition($host, $user);
+    $result = mysql_query($query);
     $rows = @mysql_num_rows($result);
 
     # Errors
@@ -653,10 +673,10 @@ function edit_operations($host, $user)
     <?php } ?>
 
     <li><form name=passForm onsubmit ="return false"><?php echo $strUpdatePassword; ?>
-    <table>
-    <tr><td><?php echo $strPassword; ?>: <input type="password" name="pw" size=10></td>
+    <table role="presentation">
+    <tr><td><?php echo $strPassword; ?>: <input aria-label="<?php echo pma_text('strPassword'); ?>" type="password" name="pw" size=10></td>
     <td>&nbsp;</td>
-    <td><?php echo $strReType; ?>: <input type="password" name="pw2" size=10></td></tr>
+    <td><?php echo $strReType; ?>: <input aria-label="<?php echo pma_text('strReType'); ?>" type="password" name="pw2" size=10></td></tr>
     </table>
     <input type="button" value="<?php echo $strGo; ?>" onclick="changePassword(document.passForm)"></p>
     </form></li>
@@ -678,7 +698,7 @@ function edit_operations($host, $user)
  * @return  boolean  true as soon as the current user is super-user, no return
  *                   else
  *
- * @access	private
+ * @access    private
  */
 function check_rights()
 {
@@ -686,12 +706,12 @@ function check_rights()
     if (mysql_error()) {
         mysql_die($GLOBALS['strNoRights']);
     }
-    
+
     return true;
 } // end of the 'check_rights()' function
 
 
-function table_users($host = FALSE, $user = FALSE)
+function table_users($host = false, $user = false)
 {
     global $cfgBorder, $cfgBgcolorOne, $cfgBgcolorTwo;
     global $server, $lang, $db, $table;
@@ -785,7 +805,7 @@ function table_users($host = FALSE, $user = FALSE)
     }
 
     echo "</table>\n<hr>";
-	return $rows;
+    return $rows;
 }
 
 
@@ -859,13 +879,18 @@ if (($server > 0) && isset($mode) && ($mode == "reload"))
 if (isset($delete) && $delete && isset($delete_host) && isset($delete_user)) {
 
    # Delete Grants First!
-   mysql_query("DELETE FROM mysql.columns_priv WHERE host = '$delete_host' and user = '$delete_user'");
-   mysql_query("DELETE FROM mysql.db WHERE host = '$delete_host' and user = '$delete_user'");
-   mysql_query("DELETE FROM mysql.tables_priv WHERE host = '$delete_host' and user = '$delete_user'");
+   $account_condition = pma_account_condition($delete_host, $delete_user);
+   $query = 'DELETE FROM mysql.columns_priv' . $account_condition;
+   mysql_query($query);
+   $query = 'DELETE FROM mysql.db' . $account_condition;
+   mysql_query($query);
+   $query = 'DELETE FROM mysql.tables_priv' . $account_condition;
+   mysql_query($query);
 
-   $result = mysql_query("DELETE FROM mysql.user WHERE host = '$delete_host' and user = '$delete_user'");
+   $query  = 'DELETE FROM mysql.user' . $account_condition;
+   $result = mysql_query($query);
    if ($result != 0) {
-      echo "<b>$strDeleteUserMessage <font color=#002E80>$delete_user@$delete_host</font><br>$strRememberReload</b>";
+      echo "<b>$strDeleteUserMessage <font color=#002E80>" . htmlspecialchars("$delete_user@$delete_host") . "</font><br>$strRememberReload</b>";
    } else {
       echo "<b>$strDeleteFailed</b>";
    }
@@ -884,8 +909,8 @@ if (isset($edit) && $edit) { # Edit an user
   check_operations();
 
 } else {            # Users actions
-  if (!isset($host)) $host = FALSE;
-  if (!isset($user)) $user = FALSE;
+  if (!isset($host)) $host = false;
+  if (!isset($user)) $user = false;
   table_users($host, $user) || mysql_die($strNoUsersFound);
   normal_operations();
 }

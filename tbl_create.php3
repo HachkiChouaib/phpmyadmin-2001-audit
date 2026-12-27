@@ -7,6 +7,7 @@
  */
 require('./grab_globals.inc.php3');
 require('./header.inc.php3');
+include('./tbl_fields.lib.php3');
 
 
 /**
@@ -28,92 +29,23 @@ if (isset($submit)) {
         if (empty($field_name[$i])) {
             continue;
         }
-        $query .= backquote($field_name[$i]) . ' ' . $field_type[$i];
-        if ($field_length[$i] != '') {
-            if (get_magic_quotes_gpc()) {
-                $query .= '(' . stripslashes($field_length[$i]) . ')';
-            } else {
-                $query .= '(' . $field_length[$i] . ')';
-            }
-        }
-        if ($field_attribute[$i] != '') {
-            $query .= ' ' . $field_attribute[$i];
-        }
-        if ($field_default[$i] != '') {
-            if (strtoupper($field_default[$i]) == 'NULL') {
-                $query .= ' DEFAULT NULL';
-            } else if (get_magic_quotes_gpc()) {
-                $query .= ' DEFAULT \'' . sql_addslashes(stripslashes($field_default[$i])) . '\'';
-            } else {
-                $query .= ' DEFAULT \'' . sql_addslashes($field_default[$i]) . '\'';
-            }
-        }
-        if ($field_null[$i] != '') {
-            $query .= ' ' . $field_null[$i];
-        }
-        if ($field_extra[$i] != '') {
-            $query .= ' ' . $field_extra[$i] . ', ';
-        } else {
-            $query .= ', ';
-        }
+        $query .= backquote($field_name[$i]) . pma_submitted_definition($i) . ', ';
     } // end for
     $query = ereg_replace(', $', '', $query);
 
-    // Builds the primary keys statements
-    if (!isset($primary)) {
-        $primary = '';
-    }
-    if (!isset($field_primary)) {
-        $field_primary = array();
-    }
-    for ($i = 0; $i < count($field_primary); $i++) {
-        $j = $field_primary[$i];
-        if (!empty($field_name[$j])) {
-            $primary .= backquote($field_name[$j]) . ', ';
+    // Builds the keys statements
+    $keys = array(
+        'PRIMARY KEY' => isset($field_primary) ? $field_primary : array(),
+        'INDEX'       => isset($field_index) ? $field_index : array(),
+        'UNIQUE'      => isset($field_unique) ? $field_unique : array()
+    );
+    $query_keys = '';
+    while (list($key_type, $positions) = each($keys)) {
+        $key_fields = pma_key_fields($positions, $field_name);
+        if ($key_fields != '') {
+            $query_keys .= ', ' . $key_type . ' (' . $key_fields . ')';
         }
-    } // end for
-    $primary = ereg_replace(', $', '', $primary);
-    if (!empty($primary)) {
-        $primary = ', PRIMARY KEY (' . $primary . ')';
-    }
-
-    // Builds the indexes statements
-    if (!isset($index)) {
-        $index = '';
-    }
-    if (!isset($field_index)) {
-        $field_index = array();
-    }
-    for ($i = 0;$i < count($field_index); $i++) {
-        $j = $field_index[$i];
-        if (!empty($field_name[$j])) {
-           $index .= backquote($field_name[$j]) . ', ';
-        }
-    } // end for
-    $index = ereg_replace(', $', '', $index);
-    if (!empty($index)) {
-        $index = ', INDEX (' . $index . ')';
-    }
-
-    // Builds the uniques statements
-    if (!isset($unique)) {
-        $unique = '';
-    }
-    if (!isset($field_unique)) {
-        $field_unique = array();
-    }
-    for ($i = 0; $i < count($field_unique); $i++) {
-        $j = $field_unique[$i];
-        if (!empty($field_name[$j])) {
-           $unique .= backquote($field_name[$j]) . ', ';
-        }
-    } // end for
-    $unique = ereg_replace(', $', '', $unique);
-    if (!empty($unique)) {
-        $unique = ', UNIQUE (' . $unique . ')';
-    }
-    $query_keys = $primary . $index . $unique;
-    $query_keys = ereg_replace(', $', '', $query_keys);
+    } // end while
 
     // Builds the 'create table' statement
     $sql_query = 'CREATE TABLE ' . backquote($table) . ' ('
@@ -147,7 +79,7 @@ else {
         mysql_die($strTableEmpty);
     }
     // No valid number of fields
-    else if (empty($num_fields) || !is_int($num_fields)) {
+    elseif (empty($num_fields) || !is_int($num_fields)) {
         mysql_die($strFieldsEmpty);
     }
     // Table name and number of fields are valid -> show the form

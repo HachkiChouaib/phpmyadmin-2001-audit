@@ -32,7 +32,7 @@ if (!defined('__LIB_INC__')){
      * - db connection
      * - second load of the define.lib.php3 library to get the MySQL release
      *   number)
-     * - other functions, respecting dependencies 
+     * - other functions, respecting dependencies
      */
 
 
@@ -46,7 +46,7 @@ if (!defined('__LIB_INC__')){
         $pos            = 0;
     }
     if (!isset($cfgProtectBlob)) {
-        $cfgProtectBlob = FALSE;
+        $cfgProtectBlob = false;
     }
 
 
@@ -61,7 +61,7 @@ if (!defined('__LIB_INC__')){
         header('WWW-authenticate: basic realm="phpMyAdmin on ' . $GLOBALS['cfgServer']['host'] . '"');
         ?>
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "DTD/xhtml1-transitional.dtd">
-<html>
+<html lang="<?php echo substr($GLOBALS['lang'], 0, 2); ?>">
 
 <head>
 <title><?php echo $GLOBALS['strAccessDenied']; ?></title>
@@ -69,9 +69,9 @@ if (!defined('__LIB_INC__')){
 
 <body bgcolor="#FFFFFF">
 <br /><br />
-<center>
+<div style="text-align: center">
     <h1><?php echo $GLOBALS['strWrongUser']; ?></h1>
-</center>
+</div>
 </body>
 
 </html>
@@ -79,6 +79,29 @@ if (!defined('__LIB_INC__')){
         echo "\n";
         exit();
     } // end of the 'auth()' function
+
+
+    /**
+     * Add slashes before "'" and "\" characters so a value containing them can
+     * be used in a sql comparison.
+     *
+     * @param   string   the string to slash
+     * @param   boolean  whether the string will be used in a 'LIKE' clause
+     *                   (it then requires two more escaped sequences) or not
+     *
+     * @return  string   the slashed string
+     */
+    function sql_addslashes($a_string = '', $is_like = false)
+    {
+        if ($is_like) {
+            $a_string = str_replace('\\', '\\\\\\\\', $a_string);
+        } else {
+            $a_string = str_replace('\\', '\\\\', $a_string);
+        }
+        $a_string = str_replace('\'', '\\\'', $a_string);
+
+        return $a_string;
+    } // end of the 'sql_addslashes()' function
 
 
     /**
@@ -136,7 +159,7 @@ if (!defined('__LIB_INC__')){
      * @param   boolean  whether to show a "back" link or not
      */
     function mysql_die($error_message = '', $the_query = '',
-                       $is_modify_link = TRUE, $is_back_link = TRUE)
+                       $is_modify_link = true, $is_back_link = true)
     {
         if (!$error_message) {
             $error_message = mysql_error();
@@ -198,7 +221,7 @@ if (!defined('__LIB_INC__')){
             unset($cfgServers[$key]);
         }
     }
- 
+
     if (empty($server) || !isset($cfgServers[$server]) || !is_array($cfgServers[$server])) {
         $server = $cfgServerDefault;
     }
@@ -219,7 +242,7 @@ if (!defined('__LIB_INC__')){
     /**
      * Otherwise, set up $cfgServer and do the usual login stuff.
      */
-    else if (isset($cfgServers[$server])) {
+    elseif (isset($cfgServers[$server])) {
         $cfgServer = $cfgServers[$server];
 
         // Check how the config says to connect to the server
@@ -250,13 +273,13 @@ if (!defined('__LIB_INC__')){
                 if (!empty($HTTP_SERVER_VARS) && isset($HTTP_SERVER_VARS['PHP_AUTH_USER'])) {
                     $PHP_AUTH_USER = $HTTP_SERVER_VARS['PHP_AUTH_USER'];
                 }
-                else if (isset($REMOTE_USER)) {
+                elseif (isset($REMOTE_USER)) {
                     $PHP_AUTH_USER = $REMOTE_USER;
                 }
-                else if (!empty($HTTP_ENV_VARS) && isset($HTTP_ENV_VARS['REMOTE_USER'])) {
+                elseif (!empty($HTTP_ENV_VARS) && isset($HTTP_ENV_VARS['REMOTE_USER'])) {
                     $PHP_AUTH_USER = $HTTP_ENV_VARS['REMOTE_USER'];
                 }
-                else if (@getenv('REMOTE_USER')) {
+                elseif (@getenv('REMOTE_USER')) {
                     $PHP_AUTH_USER = getenv('REMOTE_USER');
                 }
             }
@@ -266,13 +289,13 @@ if (!defined('__LIB_INC__')){
                 if (!empty($HTTP_SERVER_VARS) && isset($HTTP_SERVER_VARS['PHP_AUTH_PW'])) {
                     $PHP_AUTH_PW = $HTTP_SERVER_VARS['PHP_AUTH_PW'];
                 }
-                else if (isset($REMOTE_PASSWORD)) {
+                elseif (isset($REMOTE_PASSWORD)) {
                     $PHP_AUTH_PW = $REMOTE_PASSWORD;
                 }
-                else if (!empty($HTTP_ENV_VARS) && isset($HTTP_ENV_VARS['REMOTE_PASSWORD'])) {
+                elseif (!empty($HTTP_ENV_VARS) && isset($HTTP_ENV_VARS['REMOTE_PASSWORD'])) {
                     $PHP_AUTH_PW = $HTTP_ENV_VARS['REMOTE_PASSWORD'];
                 }
-                else if (@getenv('REMOTE_PASSWORD')) {
+                elseif (@getenv('REMOTE_PASSWORD')) {
                     $PHP_AUTH_PW = getenv('REMOTE_PASSWORD');
                 }
             }
@@ -285,18 +308,18 @@ if (!defined('__LIB_INC__')){
             // First load -> checks if authentication is required
             if (!isset($old_usr)) {
                 if (empty($PHP_AUTH_USER)) {
-                    $do_auth = TRUE;
+                    $do_auth = true;
                 } else {
-                    $do_auth = FALSE;
+                    $do_auth = false;
                 }
             }
             // Else ensure the username is not the same
             else {
                 // force user to enter a different username
                 if (isset($PHP_AUTH_USER) && $old_usr == $PHP_AUTH_USER) {
-                    $do_auth = TRUE;
+                    $do_auth = true;
                 } else {
-                    $do_auth = FALSE;
+                    $do_auth = false;
                 }
             }
 
@@ -310,10 +333,10 @@ if (!defined('__LIB_INC__')){
                                      $cfgServer['stduser'],
                                      $cfgServer['stdpass']
                                  );
-                if ($dbh == FALSE) {
+                if ($dbh == false) {
                     if (mysql_error()) {
                         $conn_error = mysql_error();
-                    } else if (isset($php_errormsg)) {
+                    } elseif (isset($php_errormsg)) {
                         $conn_error = $php_errormsg;
                     } else {
                         $conn_error = 'Cannot connect: invalid settings.';
@@ -325,19 +348,21 @@ if (!defined('__LIB_INC__')){
                                     . $cfgServer['host'] . $server_port . $server_socket . ', '
                                     . $cfgServer['stduser'] . ', '
                                     . $cfgServer['stdpass'] . ')';
-                    mysql_die($conn_error, $local_query, FALSE, FALSE);
-                } else if (PHP_INT_VERSION >= 40000) {
+                    mysql_die($conn_error, $local_query, false, false);
+                } elseif (PHP_INT_VERSION >= 40000) {
                     @ini_set('track_errors', $bkp_track_err);
                 }
 
-                $PHP_AUTH_USER = str_replace('\'', '\\\'', $PHP_AUTH_USER);
-                $PHP_AUTH_PW   = str_replace('\'', '\\\'', $PHP_AUTH_PW);
+                // Escapes both quotes and backslashes; the raw values are kept
+                // for the connection itself
+                $auth_user  = addslashes($PHP_AUTH_USER);
+                $auth_pw    = addslashes($PHP_AUTH_PW);
                 $auth_query = 'SELECT User, Password, Select_priv '
                             . 'FROM mysql.user '
                             . 'WHERE '
-                            .    'User = \'' . $PHP_AUTH_USER . '\' '
-                            .    'AND Password = PASSWORD(\'' . $PHP_AUTH_PW . '\')';
-                $rs         = mysql_query($auth_query, $dbh) or mysql_die('', $auth_query, FALSE, FALSE);
+                            .    'User = \'' . $auth_user . '\' '
+                            .    'AND Password = PASSWORD(\'' . $auth_pw . '\')';
+                $rs         = mysql_query($auth_query, $dbh) or mysql_die('', $auth_query, false, false);
 
                 // Invalid login -> relog
                 if (@mysql_numrows($rs) <= 0) {
@@ -359,11 +384,11 @@ if (!defined('__LIB_INC__')){
                     // This maintenance is to fix code to work correctly for
                     // regular expressions.
                     if ($row['Select_priv'] != 'Y') {
-                        $local_query = 'SELECT DISTINCT Db FROM mysql.db WHERE Select_priv = \'Y\' AND User = \'' . $PHP_AUTH_USER . '\'';
-                        $rs          = mysql_query($local_query) or mysql_die('', $local_query, FALSE, FALSE);
+                        $local_query = 'SELECT DISTINCT Db FROM mysql.db WHERE Select_priv = \'Y\' AND User = \'' . $auth_user . '\'';
+                        $rs          = mysql_query($local_query) or mysql_die('', $local_query, false, false);
                         if (@mysql_numrows($rs) <= 0) {
-                            $local_query = 'SELECT Db FROM mysql.tables_priv WHERE Table_priv LIKE \'%Select%\' AND User = \'' . $PHP_AUTH_USER . '\'';
-                            $rs          = mysql_query($local_query) or mysql_die('', $local_query, FALSE, FALSE);
+                            $local_query = 'SELECT Db FROM mysql.tables_priv WHERE Table_priv LIKE \'%Select%\' AND User = \'' . $auth_user . '\'';
+                            $rs          = mysql_query($local_query) or mysql_die('', $local_query, false, false);
                             if (@mysql_numrows($rs) <= 0) {
                                 auth();
                             } else {
@@ -422,10 +447,10 @@ if (!defined('__LIB_INC__')){
                              $cfgServer['user'],
                              $cfgServer['password']
                          );
-        if ($link == FALSE) {
+        if ($link == false) {
             if (mysql_error()) {
                 $conn_error = mysql_error();
-            } else if (isset($php_errormsg)) {
+            } elseif (isset($php_errormsg)) {
                 $conn_error = $php_errormsg;
             } else {
                 $conn_error = 'Cannot connect: invalid settings.';
@@ -437,8 +462,8 @@ if (!defined('__LIB_INC__')){
                             . $cfgServer['host'] . $server_port . $server_socket . ', '
                             . $cfgServer['user'] . ', '
                             . $cfgServer['password'] . ')';
-            mysql_die($conn_error, $local_query, FALSE, FALSE);
-        } else if (PHP_INT_VERSION >= 40000) {
+            mysql_die($conn_error, $local_query, false, false);
+        } elseif (PHP_INT_VERSION >= 40000) {
             @ini_set('track_errors', $bkp_track_err);
         }
     } // end server connecting
@@ -475,12 +500,12 @@ if (!defined('__LIB_INC__')){
      *                   current MySQL release is >= 3.23.6, the original one
      *                   else
      */
-    function backquote($a_name, $do_it = TRUE)
+    function backquote($a_name, $do_it = true)
     {
         if ($do_it
             && MYSQL_INT_VERSION >= 32306
             && !empty($a_name) && $a_name != '*') {
-            return '`' . $a_name . '`';
+            return '`' . str_replace('`', '``', $a_name) . '`';
         } else {
             return $a_name;
         }
@@ -488,26 +513,54 @@ if (!defined('__LIB_INC__')){
 
 
     /**
-     * Add slashes before "'" and "\" characters so a value containing them can
-     * be used in a sql comparison.
+     * Returns a translated message that can be used in an html attribute.
      *
-     * @param   string   the string to slash
-     * @param   boolean  whether the string will be used in a 'LIKE' clause
-     *                   (it then requires two more escaped sequences) or not
+     * @param   string   the name of the message ('strField'...)
+     * @param   string   a detail to add after it (field name...)
      *
-     * @return  string   the slashed string
+     * @return  string   the text
      */
-    function sql_addslashes($a_string = '', $is_like = FALSE)
+    function pma_text($name, $detail = '')
     {
-        if ($is_like) {
-            $a_string = str_replace('\\', '\\\\\\\\', $a_string);
-        } else {
-            $a_string = str_replace('\\', '\\\\', $a_string);
+        $text = str_replace('"', '&quot;', strip_tags($GLOBALS[$name]));
+
+        return ($detail == '') ? $text : $text . ' ' . htmlspecialchars($detail);
+    } // end of the 'pma_text()' function
+
+
+    /**
+     * Builds the hidden fields of a form, with escaped values.
+     *
+     * @param   array    the fields (name => value)
+     *
+     * @return  string   the html code
+     */
+    function pma_hidden_inputs($fields)
+    {
+        $html = '';
+        reset($fields);
+        while (list($name, $value) = each($fields)) {
+            $html .= '<input type="hidden" name="' . $name . '" value="' . htmlspecialchars($value) . '" />' . "\n";
         }
-        $a_string = str_replace('\'', '\\\'', $a_string);
-    
-        return $a_string;
-    } // end of the 'sql_addslashes()' function
+
+        return $html;
+    } // end of the 'pma_hidden_inputs()' function
+
+
+    /**
+     * Ensures the page to go back to is one of phpMyAdmin's pages.
+     *
+     * @param   string   the requested page, with or without its query string
+     * @param   string   the page to use if the requested one is not allowed
+     *
+     * @return  string   the page to use
+     */
+    function pma_safe_goto($goto, $default = 'main.php3')
+    {
+        $allowed = '^(main|db_details|tbl_properties|sql|user_details)\\.php3(\\?[^[:cntrl:]]*)?$';
+
+        return (ereg($allowed, $goto)) ? $goto : $default;
+    } // end of the 'pma_safe_goto()' function
 
 
     /**
@@ -519,7 +572,7 @@ if (!defined('__LIB_INC__')){
     function which_crlf()
     {
         $the_crlf = "\n";
-        
+
         // Gets the 'HTTP_USER_AGENT' variable
         if (!isset($GLOBALS['HTTP_USER_AGENT'])) {
             if (!empty($GLOBALS['HTTP_SERVER_VARS']) && isset($GLOBALS['HTTP_SERVER_VARS']['HTTP_USER_AGENT'])) {
@@ -528,7 +581,7 @@ if (!defined('__LIB_INC__')){
                 $GLOBALS['HTTP_USER_AGENT'] = @getenv('HTTP_USER_AGENT');
             }
         } // end if
-        
+
         // Searches for the word 'win'
         if (!empty($GLOBALS['HTTP_USER_AGENT'])
             && ereg('[^(]*\((.*)\)[^)]*', $GLOBALS['HTTP_USER_AGENT'], $regs)) {
@@ -537,7 +590,7 @@ if (!defined('__LIB_INC__')){
             }
         } // end if
 
-    
+
         return $the_crlf;
     } // end of the 'which_crlf()' function
 
@@ -554,7 +607,7 @@ if (!defined('__LIB_INC__')){
      *
      * @return  mixed    the number of records if retain is required, true else
      */
-    function count_records($db, $table, $ret = FALSE)
+    function count_records($db, $table, $ret = false)
     {
         $result = mysql_query('select count(*) as num from ' . backquote($db) . '.' . backquote($table));
         $num    = mysql_result($result,0,"num");
@@ -562,7 +615,7 @@ if (!defined('__LIB_INC__')){
             return $num;
         } else {
             echo number_format($num, 0, $GLOBALS['number_decimal_separator'], $GLOBALS['number_thousands_separator']);
-            return TRUE;
+            return true;
         }
     } // end of the 'count_records()' function
 
@@ -592,14 +645,14 @@ window.parent.frames['nav'].location.replace('<?php echo $reload_url; ?>');
         echo "\n";
         ?>
 <div align="left">
-    <table border="<?php echo $GLOBALS['cfgBorder']; ?>">
+    <table role="presentation" border="<?php echo $GLOBALS['cfgBorder']; ?>">
     <tr>
         <td bgcolor="<?php echo $GLOBALS['cfgThBgcolor']; ?>">
             <b><?php echo stripslashes($message); ?></b><br />
         </td>
     </tr>
         <?php
-        if ($GLOBALS['cfgShowSQL'] == TRUE && !empty($GLOBALS['sql_query'])) {
+        if ($GLOBALS['cfgShowSQL'] == true && !empty($GLOBALS['sql_query'])) {
             echo "\n";
             ?>
     <tr>
@@ -627,13 +680,6 @@ window.parent.frames['nav'].location.replace('<?php echo $reload_url; ?>');
             if (!empty($GLOBALS['sql_limit_to_append'])) {
                 echo $GLOBALS['sql_limit_to_append'];
             }
-            // loic1 : this was far to be optimal
-            // $is_append_limit = (isset($GLOBALS['pos'])
-            //                     && (eregi('^SELECT', $GLOBALS['sql_query']) && !eregi('^SELECT COUNT\((.*\.+)?\*\) FROM ', $GLOBALS['sql_query']))
-            //                     && !eregi('LIMIT[ 0-9,]+$', $GLOBALS['sql_query']));
-            // if ($is_append_limit) {
-            //     echo ' LIMIT ' . $GLOBALS['pos'] . ', ' . $GLOBALS['cfgMaxRows'];
-            // }
             echo "\n";
             ?>
         </td>
@@ -686,11 +732,11 @@ window.parent.frames['nav'].location.replace('<?php echo $reload_url; ?>');
             $value = round($value/(1073741824/$dh))/$dh;
             $unit  = $GLOBALS['byteUnits'][3];
         }
-        else if ($value >= $li*1000) {
+        elseif ($value >= $li*1000) {
             $value = round($value/(1048576/$dh))/$dh;
             $unit  = $GLOBALS['byteUnits'][2];
         }
-        else if ($value >= $li) {
+        elseif ($value >= $li) {
             $value = round($value/(1024/$dh))/$dh;
             $unit  = $GLOBALS['byteUnits'][1];
         }
@@ -706,6 +752,25 @@ window.parent.frames['nav'].location.replace('<?php echo $reload_url; ?>');
 
 
     /* ----- Functions used to display records returned by a sql query ----- */
+
+    /**
+     * Displays a cell of the navigation bar made of a single button
+     *
+     * @param   array    the hidden fields of the form (name => value)
+     * @param   string   the label of the button
+     */
+    function show_navigation_button($fields, $label)
+    {
+        ?>
+    <td>
+        <form action="sql.php3" method="post">
+            <?php echo pma_hidden_inputs($fields); ?>
+            <input type="submit" name="navig" value="<?php echo $label; ?>" />
+        </form>
+    </td>
+        <?php
+    } // end of the 'show_navigation_button()' function
+
 
     /**
      * Displays a navigation bar to browse among the results of a sql query
@@ -732,52 +797,34 @@ window.parent.frames['nav'].location.replace('<?php echo $reload_url; ?>');
         global $lang, $server, $db, $table;
         global $sql_query, $pos, $goto, $dontlimitchars;
         global $sessionMaxRows, $SelectNumRows;
-        
+
+        $is_full_text = !empty($dontlimitchars);
+
         // $sql_query will be stripslashed in 'sql.php3' if the
         // 'magic_quotes_gpc' directive is set to 'on'
-        if (get_magic_quotes_gpc()) {
-            $encoded_sql_query = urlencode(addslashes($sql_query));
-        } else {
-            $encoded_sql_query = urlencode($sql_query);
-        }
+        $fields = array(
+            'lang'           => $lang,
+            'server'         => $server,
+            'db'             => $db,
+            'table'          => $table,
+            'sql_query'      => urlencode(get_magic_quotes_gpc() ? addslashes($sql_query) : $sql_query),
+            'goto'           => $goto,
+            'dontlimitchars' => $is_full_text ? 1 : 0
+        );
+        $form_fields              = $fields;
+        $fields['sessionMaxRows'] = $sessionMaxRows;
         ?>
 
 <!--  Beginning of table navigation bar -->
-<table border="0">
+<table role="presentation" border="0">
 <tr>
         <?php
         // Move to the beginning or to the previous page
         if ($pos > 0) {
-            ?>
-    <td>
-        <form action="sql.php3" method="post">
-            <input type="hidden" name="lang" value="<?php echo $lang; ?>" />
-            <input type="hidden" name="server" value="<?php echo $server; ?>" />
-            <input type="hidden" name="db" value="<?php echo $db; ?>" />
-            <input type="hidden" name="table" value="<?php echo $table; ?>" />
-            <input type="hidden" name="sql_query" value="<?php echo $encoded_sql_query; ?>" />
-            <input type="hidden" name="pos" value="0" />
-            <input type="hidden" name="sessionMaxRows" value="<?php echo $sessionMaxRows; ?>" />
-            <input type="hidden" name="goto" value="<?php echo $goto; ?>" />
-            <input type="hidden" name="dontlimitchars" value="<?php echo $dontlimitchars; ?>" />
-            <input type="submit" name="navig" value="<?php echo $GLOBALS['strPos1'] . ' &lt;&lt;'; ?>" />
-        </form>
-    </td>
-    <td>
-        <form action="sql.php3" method="post">
-            <input type="hidden" name="lang" value="<?php echo $lang; ?>" />
-            <input type="hidden" name="server" value="<?php echo $server; ?>" />
-            <input type="hidden" name="db" value="<?php echo $db; ?>" />
-            <input type="hidden" name="table" value="<?php echo $table; ?>" />
-            <input type="hidden" name="sql_query" value="<?php echo $encoded_sql_query; ?>" />
-            <input type="hidden" name="pos" value="<?php echo $pos_prev; ?>" />
-            <input type="hidden" name="sessionMaxRows" value="<?php echo $sessionMaxRows; ?>" />
-            <input type="hidden" name="goto" value="<?php echo $goto; ?>" />
-            <input type="hidden" name="dontlimitchars" value="<?php echo $dontlimitchars; ?>" />
-            <input type="submit" name="navig" value="<?php echo $GLOBALS['strPrevious'] . ' &lt;'; ?>" />
-        </form>
-    </td>
-            <?php
+            $fields['pos'] = 0;
+            show_navigation_button($fields, $GLOBALS['strPos1'] . ' &lt;&lt;');
+            $fields['pos'] = $pos_prev;
+            show_navigation_button($fields, $GLOBALS['strPrevious'] . ' &lt;');
         } // end move back
         echo "\n";
         ?>
@@ -787,17 +834,11 @@ window.parent.frames['nav'].location.replace('<?php echo $reload_url; ?>');
     <td>
         <form action="sql.php3" method="post"
             onsubmit="return (checkFormElementInRange(this, 'pos', 0, <?php echo $SelectNumRows-1; ?>) && checkFormElementInRange(this, 'sessionMaxRows'))">
-            <input type="hidden" name="lang" value="<?php echo $lang; ?>" />
-            <input type="hidden" name="server" value="<?php echo $server; ?>" />
-            <input type="hidden" name="db" value="<?php echo $db; ?>" />
-            <input type="hidden" name="table" value="<?php echo $table; ?>" />
-            <input type="hidden" name="sql_query" value="<?php echo $encoded_sql_query; ?>" />
-            <input type="hidden" name="goto" value="<?php echo $goto; ?>" />
-            <input type="hidden" name="dontlimitchars" value="<?php echo $dontlimitchars; ?>" />
+            <?php echo pma_hidden_inputs($form_fields); ?>
             <input type="submit" name="navig" value="<?php echo $GLOBALS['strShow']; ?>&nbsp;:" />
-            <input type="text" name="sessionMaxRows" size="3" value="<?php echo $sessionMaxRows; ?>" />
+            <input aria-label="<?php echo pma_text('strRows'); ?>" type="text" name="sessionMaxRows" size="3" value="<?php echo $sessionMaxRows; ?>" />
             <?php echo $GLOBALS['strRowsFrom'] . "\n"; ?>
-            <input type="text" name="pos" size="3" value="<?php echo (($pos_next >= $SelectNumRows) ? 0 : $pos_next); ?>" />
+            <input aria-label="<?php echo pma_text('strRowsFrom'); ?>" type="text" name="pos" size="3" value="<?php echo (($pos_next >= $SelectNumRows) ? 0 : $pos_next); ?>" />
         </form>
     </td>
     <td>
@@ -806,83 +847,22 @@ window.parent.frames['nav'].location.replace('<?php echo $reload_url; ?>');
         <?php
         // Move to the next page or to the last one
         if (($pos + $sessionMaxRows < $SelectNumRows) && mysql_num_rows($dt_result) >= $sessionMaxRows) {
-            ?>
-    <td>
-        <form action="sql.php3" method="post">
-            <input type="hidden" name="lang" value="<?php echo $lang; ?>" />
-            <input type="hidden" name="server" value="<?php echo $server; ?>" />
-            <input type="hidden" name="db" value="<?php echo $db; ?>" />
-            <input type="hidden" name="table" value="<?php echo $table; ?>" />
-            <input type="hidden" name="sql_query" value="<?php echo $encoded_sql_query; ?>" />
-            <input type="hidden" name="pos" value="<?php echo $pos_next; ?>" />
-            <input type="hidden" name="sessionMaxRows" value="<?php echo $sessionMaxRows; ?>" />
-            <input type="hidden" name="goto" value="<?php echo $goto; ?>" />
-            <input type="hidden" name="dontlimitchars" value="<?php echo $dontlimitchars; ?>" />
-            <input type="submit" name="navig" value="<?php echo '&gt; ' . $GLOBALS['strNext']; ?>" />
-        </form>
-    </td>
-    <td>
-        <form action="sql.php3" method="post"
-            onsubmit="return <?php echo (($pos + $sessionMaxRows < $SelectNumRows && mysql_num_rows($dt_result) >= $sessionMaxRows) ? 'true' : 'false'); ?>">
-            <input type="hidden" name="lang" value="<?php echo $lang; ?>" />
-            <input type="hidden" name="server" value="<?php echo $server; ?>" />
-            <input type="hidden" name="db" value="<?php echo $db; ?>" />
-            <input type="hidden" name="table" value="<?php echo $table; ?>" />
-            <input type="hidden" name="sql_query" value="<?php echo $encoded_sql_query; ?>" />
-            <input type="hidden" name="pos" value="<?php echo $SelectNumRows - $sessionMaxRows; ?>" />
-            <input type="hidden" name="sessionMaxRows" value="<?php echo $sessionMaxRows; ?>" />
-            <input type="hidden" name="goto" value="<?php echo $goto; ?>" />
-            <input type="hidden" name="dontlimitchars" value="<?php echo $dontlimitchars; ?>" />
-            <input type="submit" name="navig" value="<?php echo '&gt;&gt; ' . $GLOBALS['strEnd']; ?>" />
-        </form>
-    </td>
-            <?php
+            $fields['pos'] = $pos_next;
+            show_navigation_button($fields, '&gt; ' . $GLOBALS['strNext']);
+            $fields['pos'] = $SelectNumRows - $sessionMaxRows;
+            show_navigation_button($fields, '&gt;&gt; ' . $GLOBALS['strEnd']);
         } // end move toward
 
-        // cfgLimitChars stuff
-        if (!$dontlimitchars) {
-            echo "\n";
-            ?>
+        // Switches between partial and full texts
+        $fields['pos']            = $pos;
+        $fields['dontlimitchars'] = $is_full_text ? 0 : 1;
+        echo "\n";
+        ?>
     <td>
         &nbsp;&nbsp;&nbsp;
     </td>
-    <td>
-        <form action="sql.php3" method="post">
-            <input type="hidden" name="lang" value="<?php echo $lang; ?>" />
-            <input type="hidden" name="server" value="<?php echo $server; ?>" />
-            <input type="hidden" name="db" value="<?php echo $db; ?>" />
-            <input type="hidden" name="table" value="<?php echo $table; ?>" />
-            <input type="hidden" name="sql_query" value="<?php echo $encoded_sql_query; ?>" />
-            <input type="hidden" name="pos" value="<?php echo ($pos); ?>" />
-            <input type="hidden" name="sessionMaxRows" value="<?php echo $sessionMaxRows; ?>" />
-            <input type="hidden" name="goto" value="<?php echo $goto; ?>" />
-            <input type="hidden" name="dontlimitchars" value="1" />
-            <input type="submit" name="navig" value="<?php echo $GLOBALS['strFullText']; ?>" />
-        </form>
-    </td>
-            <?php
-        } else {
-            echo "\n";
-            ?>
-    <td>
-        &nbsp;&nbsp;&nbsp;
-    </td>
-    <td>
-        <form action="sql.php3" method="post">
-            <input type="hidden" name="lang" value="<?php echo $lang; ?>" />
-            <input type="hidden" name="server" value="<?php echo $server; ?>" />
-            <input type="hidden" name="db" value="<?php echo $db; ?>" />
-            <input type="hidden" name="table" value="<?php echo $table; ?>" />
-            <input type="hidden" name="sql_query" value="<?php echo $encoded_sql_query; ?>" />
-            <input type="hidden" name="pos" value="<?php echo ($pos); ?>" />
-            <input type="hidden" name="sessionMaxRows" value="<?php echo $sessionMaxRows; ?>" />
-            <input type="hidden" name="goto" value="<?php echo $goto; ?>" />
-            <input type="hidden" name="dontlimitchars" value="0" />
-            <input type="submit" name="navig" value="<?php echo $GLOBALS['strPartialText']; ?>" />
-        </form>
-    </td>
-            <?php
-        } // end cfgLimitChars toward
+        <?php
+        show_navigation_button($fields, $GLOBALS[$is_full_text ? 'strPartialText' : 'strFullText']);
         echo "\n";
         ?>
 </tr>
@@ -911,7 +891,7 @@ window.parent.frames['nav'].location.replace('<?php echo $reload_url; ?>');
      * @global  boolean  whether to limit the number of displayed charcaters of
      *                   text type fields or not
      */
-    function display_table($dt_result, $is_simple = FALSE)
+    function display_table($dt_result, $is_simple = false)
     {
         global $lang, $server, $db, $table;
         global $sql_query, $goto, $pos;
@@ -942,7 +922,7 @@ var errorMsg2 = '<?php echo(str_replace('\'', '\\\'', $GLOBALS['strNotValidNumbe
         if (isset($SelectNumRows) && $SelectNumRows != '') {
             $total = $SelectNumRows;
         }
-        else if (!$is_simple && !empty($table) && !empty($db)) {
+        elseif (!$is_simple && !empty($table) && !empty($db)) {
             $local_query = 'SELECT COUNT(*) as total FROM ' . backquote($db) . '.' . backquote($table);
             $result      = mysql_query($local_query) or mysql_die('', $local_query);
             $row         = mysql_fetch_array($result);
@@ -980,7 +960,7 @@ var errorMsg2 = '<?php echo(str_replace('\'', '\\\'', $GLOBALS['strNotValidNumbe
             $table = $field->table;
         }
         mysql_field_seek($dt_result, 0);
-        if (!$is_simple 
+        if (!$is_simple
             && (!isset($SelectNumRows) || $SelectNumRows > 1)) {
             show_table_navigation($pos_next, $pos_prev, $dt_result);
         } else {
@@ -1012,7 +992,7 @@ var errorMsg2 = '<?php echo(str_replace('\'', '\\\'', $GLOBALS['strNotValidNumbe
                         $unsorted_sql_query = trim($regs1[1] . ' ' . $regs2[5]);
                         $sql_order          = trim($regs2[1]);
                     }
-                    else if (eregi('((.*)) (LIMIT (.*)|PROCEDURE (.*)|FOR UPDATE|LOCK IN SHARE MODE)', $regs1[2], $regs3)) {
+                    elseif (eregi('((.*)) (LIMIT (.*)|PROCEDURE (.*)|FOR UPDATE|LOCK IN SHARE MODE)', $regs1[2], $regs3)) {
                         $unsorted_sql_query = trim($regs1[1] . ' ' . $regs3[3]);
                         $sql_order          = trim($regs3[1]) . ' ASC';
                     } else {
@@ -1024,7 +1004,7 @@ var errorMsg2 = '<?php echo(str_replace('\'', '\\\'', $GLOBALS['strNotValidNumbe
                 }
                 // 2. Checks if the current column is used to sort the result
                 if (empty($sql_order)) {
-                    $is_in_sort = FALSE;
+                    $is_in_sort = false;
                 } else {
                     $is_in_sort = eregi(' (`?)' . str_replace('\\', '\\\\', $field->name) . '(`?)[ ,$]', $sql_order);
                 }
@@ -1038,11 +1018,11 @@ var errorMsg2 = '<?php echo(str_replace('\'', '\\\'', $GLOBALS['strNotValidNumbe
                     $sort_order = ' ORDER BY ' . backquote($field->name) . ' ' . $cfgOrder;
                     $order_img  = '';
                 }
-                else if (substr($sql_order, -3) == 'ASC' && $is_in_sort) {
+                elseif (substr($sql_order, -3) == 'ASC' && $is_in_sort) {
                     $sort_order = ' ORDER BY ' . backquote($field->name) . ' DESC';
                     $order_img  = '&nbsp;<img src="./images/asc_order.gif" border="0" width="7" height="7" alt="ASC" />';
                 }
-                else if (substr($sql_order, -4) == 'DESC' && $is_in_sort) {
+                elseif (substr($sql_order, -4) == 'DESC' && $is_in_sort) {
                     $sort_order = ' ORDER BY ' . backquote($field->name) . ' ASC';
                     $order_img  = '&nbsp;<img src="./images/desc_order.gif" border="0" width="7" height="7" alt="DESC" />';
                 }
@@ -1099,7 +1079,7 @@ var errorMsg2 = '<?php echo(str_replace('\'', '\\\'', $GLOBALS['strNotValidNumbe
             $primary_key              = '';
             $uva_nonprimary_condition = '';
             $bgcolor                  = ($foo % 2) ? $GLOBALS['cfgBgcolorOne'] : $GLOBALS['cfgBgcolorTwo'];
-            
+
             ?>
 <tr bgcolor="<?php echo $bgcolor; ?>">
             <?php
@@ -1133,7 +1113,7 @@ var errorMsg2 = '<?php echo(str_replace('\'', '\\\'', $GLOBALS['strNotValidNumbe
                 $uva_condition = $uva_nonprimary_condition;
             }
             $uva_condition     = urlencode(ereg_replace(' ?AND$', '', $uva_condition));
-            
+
             $url_query  = 'lang=' . $lang
                         . '&server=' . $server
                         . '&db=' . urlencode($db)
@@ -1194,12 +1174,12 @@ var errorMsg2 = '<?php echo(str_replace('\'', '\\\'', $GLOBALS['strNotValidNumbe
                     } else {
                         echo '    <td align="right">&nbsp;</td>' . "\n";
                     }
-                } else if ($GLOBALS['cfgShowBlob'] == FALSE && eregi('BLOB', $primary->type)) {
+                } elseif ($GLOBALS['cfgShowBlob'] == false && eregi('BLOB', $primary->type)) {
                     // loic1 : mysql_fetch_fields returns BLOB in place of TEXT
                     // fields type, however TEXT fields must be displayed even
                     // if $cfgShowBlob is false -> get the true type of the
                     // fields.
-                    $local_query     = 'SHOW FIELDS FROM ' . backquote($db) . '.' . backquote($primary->table) . ' LIKE \'' . sql_addslashes($primary->name, TRUE) . '\'';
+                    $local_query     = 'SHOW FIELDS FROM ' . backquote($db) . '.' . backquote($primary->table) . ' LIKE \'' . sql_addslashes($primary->name, true) . '\'';
                     $result_type     = mysql_query($local_query) or mysql_die('', $local_query);
                     $true_field_type = mysql_fetch_array($result_type);
                     if (eregi('BLOB', $true_field_type['Type'])) {
@@ -1312,7 +1292,7 @@ var errorMsg2 = '<?php echo(str_replace('\'', '\\\'', $GLOBALS['strNotValidNumbe
                 mysql_query('SET SQL_QUOTE_SHOW_CREATE = 0');
             }
             $result = mysql_query('SHOW CREATE TABLE ' . backquote($db) . '.' . backquote($table));
-            if ($result != FALSE && mysql_num_rows($result) > 0) {
+            if ($result != false && mysql_num_rows($result) > 0) {
                 $tmpres        = mysql_fetch_array($result);
                 $schema_create .= str_replace("\n", $crlf, html_format($tmpres[1]));
             }
@@ -1320,7 +1300,7 @@ var errorMsg2 = '<?php echo(str_replace('\'', '\\\'', $GLOBALS['strNotValidNumbe
         } // end if MySQL >= 3.23.20
 
         // For MySQL < 3.23.20
-        $schema_create .= 'CREATE TABLE ' . html_format(backquote($table), $use_backquotes) . ' (' . $crlf;
+        $schema_create .= 'CREATE TABLE ' . html_format(backquote($table, $use_backquotes)) . ' (' . $crlf;
 
         $local_query   = 'SHOW FIELDS FROM ' . backquote($db) . '.' . backquote($table);
         $result        = mysql_query($local_query) or mysql_die('', $local_query);
@@ -1341,8 +1321,8 @@ var errorMsg2 = '<?php echo(str_replace('\'', '\\\'', $GLOBALS['strNotValidNumbe
 
         $local_query = 'SHOW KEYS FROM ' . backquote($db) . '.' . backquote($table);
         $result      = mysql_query($local_query) or mysql_die('', $local_query);
-        while ($row = mysql_fetch_array($result))
-        {
+        $index       = array();
+        while ($row = mysql_fetch_array($result)) {
             $kname    = $row['Key_name'];
             $comment  = (isset($row['Comment'])) ? $row['Comment'] : '';
             $sub_part = (isset($row['Sub_part'])) ? $row['Sub_part'] : '';
@@ -1351,7 +1331,7 @@ var errorMsg2 = '<?php echo(str_replace('\'', '\\\'', $GLOBALS['strNotValidNumbe
                 $kname = "UNIQUE|$kname";
             }
             if ($comment == 'FULLTEXT') {
-                $kname = 'FULLTEXT|$kname';
+                $kname = "FULLTEXT|$kname";
             }
             if (!isset($index[$kname])) {
                 $index[$kname] = array();
@@ -1363,29 +1343,23 @@ var errorMsg2 = '<?php echo(str_replace('\'', '\\\'', $GLOBALS['strNotValidNumbe
             }
         } // end while
 
-        while (list($x, $columns) = @each($index)) {
+        while (list($x, $columns) = each($index)) {
             $schema_create     .= ',' . $crlf;
             if ($x == 'PRIMARY') {
                 $schema_create .= '   PRIMARY KEY (';
-            } else if (substr($x, 0, 6) == 'UNIQUE') {
+            } elseif (substr($x, 0, 6) == 'UNIQUE') {
                 $schema_create .= '   UNIQUE ' . substr($x, 7) . ' (';
-            } else if (substr($x, 0, 8) == 'FULLTEXT') {
+            } elseif (substr($x, 0, 8) == 'FULLTEXT') {
                 $schema_create .= '   FULLTEXT ' . substr($x, 9) . ' (';
             } else {
                 $schema_create .= '   KEY ' . $x . ' (';
             }
-            $schema_create     .= implode($columns, ', ') . ')';
+            $schema_create     .= implode(', ', $columns) . ')';
         } // end while
 
         $schema_create .= $crlf . ')';
 
-        // ??? Why bother about get_magic_quotes_gpc() here ???
-        // if (get_magic_quotes_gpc()) {
-        //     return stripslashes($schema_create);
-        // } else {
-        //     return $schema_create;
-        // }
-          return $schema_create;
+        return $schema_create;
     } // end of the 'get_table_def()' function
 
 
@@ -1399,10 +1373,10 @@ var errorMsg2 = '<?php echo(str_replace('\'', '\\\'', $GLOBALS['strNotValidNumbe
      *
      * @param   string   the current database name
      * @param   string   the current table name
-     * @param   string   the 'limit' clause to use with the sql query
      * @param   string   the name of the handler (function) to use at the end
      *                   of every row. This handler must accept one parameter
      *                   ($sql_insert)
+     * @param   string   the 'limit' clause to use with the sql query
      *
      * @return  boolean  always true
      *
@@ -1413,14 +1387,16 @@ var errorMsg2 = '<?php echo(str_replace('\'', '\\\'', $GLOBALS['strNotValidNumbe
      *
      * @author  staybyte
      */
-    function get_table_content_fast($db, $table, $add_query = '', $handler)
+    function get_table_content_fast($db, $table, $handler, $add_query = '')
     {
         global $use_backquotes;
 
         $local_query = 'SELECT * FROM ' . backquote($db) . '.' . backquote($table) . $add_query;
         $result      = mysql_query($local_query) or mysql_die('', $local_query);
-        if ($result != FALSE) {
+        if ($result != false) {
             $fields_cnt = mysql_num_fields($result);
+            $field_set  = array();
+            $field_num  = array();
 
             // Checks whether the field is an integer or not
             for ($j = 0; $j < $fields_cnt; $j++) {
@@ -1428,9 +1404,9 @@ var errorMsg2 = '<?php echo(str_replace('\'', '\\\'', $GLOBALS['strNotValidNumbe
                 $type          = mysql_field_type($result, $j);
                 if ($type == 'tinyint' || $type == 'smallint' || $type == 'mediumint' || $type == 'int' ||
                     $type == 'bigint'  ||$type == 'timestamp') {
-                    $field_num[$j] = TRUE;
+                    $field_num[$j] = true;
                 } else {
-                    $field_num[$j] = FALSE;
+                    $field_num[$j] = false;
                 }
             } // end for
 
@@ -1443,18 +1419,19 @@ var errorMsg2 = '<?php echo(str_replace('\'', '\\\'', $GLOBALS['strNotValidNumbe
                 $schema_insert = 'INSERT INTO ' . backquote(html_format($table), $use_backquotes)
                                . ' VALUES (';
             }
-        
+
             $search     = array("\x0a","\x0d","\x1a"); //\x08\\x09, not required
             $replace    = array("\\n","\\r","\Z");
-            $isFirstRow = TRUE;
+            $isFirstRow = true;
 
             @set_time_limit(1200); // 20 Minutes
 
             while ($row = mysql_fetch_row($result)) {
+                $values = array();
                 for ($j = 0; $j < $fields_cnt; $j++) {
                     if (!isset($row[$j])) {
                         $values[]     = 'NULL';
-                    } else if (!empty($row[$j])) {
+                    } elseif (!empty($row[$j])) {
                         // a number
                         if ($field_num[$j]) {
                             $values[] = $row[$j];
@@ -1472,28 +1449,27 @@ var errorMsg2 = '<?php echo(str_replace('\'', '\\\'', $GLOBALS['strNotValidNumbe
                 if (isset($GLOBALS['extended_ins'])) {
                     if ($isFirstRow) {
                         $insert_line = $schema_insert . implode(',', $values) . ')';
-                        $isFirstRow  = FALSE;
+                        $isFirstRow  = false;
                     } else {
                         $insert_line = '(' . implode(',', $values) . ')';
                     }
                 }
                 // Other inserts case
-                else { 
+                else {
                    $insert_line = $schema_insert . implode(',', $values) . ')';
                 }
-                unset($values);
 
                 // Call the handler
                 $handler($insert_line);
             } // end while
-            
+
             // Replace last comma by a semi-column in extended inserts case
             if (isset($GLOBALS['extended_ins'])) {
               $GLOBALS['tmp_buffer'] = ereg_replace(',([^,]*)$', ';\\1', $GLOBALS['tmp_buffer']);
             }
         } // end if ($result != FALSE)
-    
-        return TRUE;
+
+        return true;
     } // end of the 'get_table_content_fast()' function
 
 
@@ -1507,10 +1483,10 @@ var errorMsg2 = '<?php echo(str_replace('\'', '\\\'', $GLOBALS['strNotValidNumbe
      *
      * @param   string   the current database name
      * @param   string   the current table name
-     * @param   string   the 'limit' clause to use with the sql query
      * @param   string   the name of the handler (function) to use at the end
      *                   of every row. This handler must accept one parameter
      *                   ($sql_insert)
+     * @param   string   the 'limit' clause to use with the sql query
      *
      * @return  boolean  always true
      *
@@ -1519,14 +1495,14 @@ var errorMsg2 = '<?php echo(str_replace('\'', '\\\'', $GLOBALS['strNotValidNumbe
      *
      * @see     get_table_content()
      */
-    function get_table_content_old($db, $table, $add_query = '', $handler)
+    function get_table_content_old($db, $table, $handler, $add_query = '')
     {
         global $use_backquotes;
 
         $local_query = 'SELECT * FROM ' . backquote($db) . '.' . backquote($table) . $add_query;
         $result      = mysql_query($local_query) or mysql_die('', $local_query);
         $i           = 0;
-        $isFirstRow  = TRUE;
+        $isFirstRow  = true;
 
         while ($row = mysql_fetch_row($result)) {
             @set_time_limit(60); // HaRa
@@ -1549,27 +1525,47 @@ var errorMsg2 = '<?php echo(str_replace('\'', '\\\'', $GLOBALS['strNotValidNumbe
                     $schema_insert = 'INSERT INTO ' . backquote(html_format($table), $use_backquotes)
                                    . ' VALUES (';
                 }
-                $isFirstRow        = FALSE;
+                $isFirstRow        = false;
             }
 
             for ($j = 0; $j < mysql_num_fields($result); $j++) {
                 if (!isset($row[$j])) {
                     $schema_insert .= ' NULL,';
-                } else if ($row[$j] != '') {
+                } elseif ($row[$j] != '') {
                     $dummy  = '';
                     $srcstr = $row[$j];
                     for ($xx = 0; $xx < strlen($srcstr); $xx++) {
                         $yy = strlen($dummy);
-                        if ($srcstr[$xx] == "\\")   $dummy .= "\\\\";
-                        if ($srcstr[$xx] == "'")    $dummy .= "\\'";
-                        if ($srcstr[$xx] == "\"")   $dummy .= "\\\"";
-                        if ($srcstr[$xx] == "\x00") $dummy .= "\\0";
-                        if ($srcstr[$xx] == "\x0a") $dummy .= "\\n";
-                        if ($srcstr[$xx] == "\x0d") $dummy .= "\\r";
-                        if ($srcstr[$xx] == "\x08") $dummy .= "\\b";
-                        if ($srcstr[$xx] == "\t")   $dummy .= "\\t";
-                        if ($srcstr[$xx] == "\x1a") $dummy .= "\\Z";
-                        if (strlen($dummy) == $yy)  $dummy .= $srcstr[$xx];
+                        if ($srcstr[$xx] == "\\") {
+                            $dummy .= "\\\\";
+                        }
+                        if ($srcstr[$xx] == "'") {
+                            $dummy .= "\\'";
+                        }
+                        if ($srcstr[$xx] == "\"") {
+                            $dummy .= "\\\"";
+                        }
+                        if ($srcstr[$xx] == "\x00") {
+                            $dummy .= "\\0";
+                        }
+                        if ($srcstr[$xx] == "\x0a") {
+                            $dummy .= "\\n";
+                        }
+                        if ($srcstr[$xx] == "\x0d") {
+                            $dummy .= "\\r";
+                        }
+                        if ($srcstr[$xx] == "\x08") {
+                            $dummy .= "\\b";
+                        }
+                        if ($srcstr[$xx] == "\t") {
+                            $dummy .= "\\t";
+                        }
+                        if ($srcstr[$xx] == "\x1a") {
+                            $dummy .= "\\Z";
+                        }
+                        if (strlen($dummy) == $yy) {
+                            $dummy .= $srcstr[$xx];
+                        }
                     }
                     $schema_insert .= " '" . $dummy . "',";
                 } else {
@@ -1587,7 +1583,7 @@ var errorMsg2 = '<?php echo(str_replace('\'', '\\\'', $GLOBALS['strNotValidNumbe
             $GLOBALS['tmp_buffer'] = ereg_replace(',([^,]*)$', ';\\1', $GLOBALS['tmp_buffer']);
         }
 
-        return TRUE;
+        return true;
     } // end of the 'get_table_content_old()' function
 
 
@@ -1600,16 +1596,16 @@ var errorMsg2 = '<?php echo(str_replace('\'', '\\\'', $GLOBALS['strNotValidNumbe
      *
      * @param   string   the current database name
      * @param   string   the current table name
-     * @param   integer  the offset on this table
-     * @param   integer  the last row to get
      * @param   string   the name of the handler (function) to use at the end
      *                   of every row. This handler must accept one parameter
      *                   ($sql_insert)
+     * @param   integer  the offset on this table
+     * @param   integer  the last row to get
      *
      * @see     get_table_content_fast(), get_table_content_old()
      * @author  staybyte
      */
-    function get_table_content($db, $table, $limit_from = 0, $limit_to = 0, $handler)
+    function get_table_content($db, $table, $handler, $limit_from = 0, $limit_to = 0)
     {
         // Defines the offsets to use
         if ($limit_from > 0) {
@@ -1625,9 +1621,9 @@ var errorMsg2 = '<?php echo(str_replace('\'', '\\\'', $GLOBALS['strNotValidNumbe
 
         // Call the working function depending on the php version
         if (PHP_INT_VERSION >= 40005) {
-            get_table_content_fast($db, $table, $add_query, $handler);
+            get_table_content_fast($db, $table, $handler, $add_query);
         } else {
-            get_table_content_old($db, $table, $add_query, $handler);
+            get_table_content_old($db, $table, $handler, $add_query);
         }
     } // end of the 'get_table_content()' function
 
@@ -1640,19 +1636,20 @@ var errorMsg2 = '<?php echo(str_replace('\'', '\\\'', $GLOBALS['strNotValidNumbe
      *
      * @param   string   the database name
      * @param   string   the table name
-     * @param   integer  the offset on this table
-     * @param   integer  the last row to get
      * @param   string   the field separator character
      * @param   string   the optionnal "enclosed by" character
+     * @param   string   the optionnal "escaped by" character
      * @param   string   the handler (function) to call. It must accept one
      *                   parameter ($sql_insert)
+     * @param   integer  the offset on this table
+     * @param   integer  the last row to get
      *
      * @global  string   whether to obtain an excel compatible csv format or a
      *                   simple csv one
      *
      * @return  boolean always true
      */
-    function get_table_csv($db, $table, $limit_from = 0, $limit_to = 0, $sep, $enc_by, $esc_by, $handler)
+    function get_table_csv($db, $table, $sep, $enc_by, $esc_by, $handler, $limit_from = 0, $limit_to = 0)
     {
         global $what;
 
@@ -1711,7 +1708,7 @@ var errorMsg2 = '<?php echo(str_replace('\'', '\\\'', $GLOBALS['strNotValidNumbe
                 if (!isset($row[$j])) {
                     $schema_insert .= 'NULL';
                 }
-                else if ($row[$j] != '') {
+                elseif ($row[$j] != '') {
                     // loic1 : always enclose fields
                     if ($what == 'excel') {
                         $row[$j]   = ereg_replace("\015(\012)?", "\012", $row[$j]);
@@ -1731,7 +1728,7 @@ var errorMsg2 = '<?php echo(str_replace('\'', '\\\'', $GLOBALS['strNotValidNumbe
             ++$i;
         } // end while
 
-        return TRUE;
+        return true;
     } // end of the 'get_table_csv()' function
 
 
@@ -1744,7 +1741,7 @@ var errorMsg2 = '<?php echo(str_replace('\'', '\\\'', $GLOBALS['strNotValidNumbe
      * Last revision: 22 August 2001 - loic1
      *
      * @param   string   the sql commands
-     * @param   string   the end of command line delimiter 
+     * @param   string   the end of command line delimiter
      *
      * @return  array    the splitted sql commands
      */
@@ -1755,8 +1752,8 @@ var errorMsg2 = '<?php echo(str_replace('\'', '\\\'', $GLOBALS['strNotValidNumbe
         $last_char         = '';
         $ret               = array();
         $string_start      = '';
-        $in_string         = FALSE;
-        $escaped_backslash = FALSE;
+        $in_string         = false;
+        $escaped_backslash = false;
 
         for ($i = 0; $i < strlen($sql); ++$i) {
             $char = $sql[$i];
@@ -1773,7 +1770,7 @@ var errorMsg2 = '<?php echo(str_replace('\'', '\\\'', $GLOBALS['strNotValidNumbe
                 // We are in a string, first check for escaped backslashes
                 if ($char == '\\') {
                     if ($last_char != '\\') {
-                        $escaped_backslash = FALSE;
+                        $escaped_backslash = false;
                     } else {
                         $escaped_backslash = !$escaped_backslash;
                     }
@@ -1782,13 +1779,13 @@ var errorMsg2 = '<?php echo(str_replace('\'', '\\\'', $GLOBALS['strNotValidNumbe
                 // backquotes than cannot be escaped
                 if (($char == $string_start)
                     && ($char == '`' || !(($last_char == '\\') && !$escaped_backslash))) {
-                    $in_string    = FALSE;
+                    $in_string    = false;
                     $string_start = '';
                 }
             } else {
                 // we are not in a string, check for start of strings
                 if (($char == '"') || ($char == '\'') || ($char == '`')) {
-                    $in_string    = TRUE;
+                    $in_string    = true;
                     $string_start = $char;
                 }
             }
@@ -1853,8 +1850,7 @@ var errorMsg2 = '<?php echo(str_replace('\'', '\\\'', $GLOBALS['strNotValidNumbe
         global $cfgServer;
         global $server;
 
-        $cfgBookmark = FALSE;
-        $cfgBookmark = '';
+        $cfgBookmark = array();
 
         // No server selected -> no bookmark table
         if ($server == 0) {
@@ -1890,7 +1886,8 @@ var errorMsg2 = '<?php echo(str_replace('\'', '\\\'', $GLOBALS['strNotValidNumbe
 
         // There is some bookmarks -> store them
         if ($result > 0 && mysql_num_rows($result) > 0) {
-            $flag = 1;
+            $flag          = 1;
+            $bookmark_list = array();
             while ($row = mysql_fetch_row($result)) {
                 $bookmark_list[$flag . ' - ' . $row[0]] = $row[1];
                 $flag++;
@@ -1899,7 +1896,7 @@ var errorMsg2 = '<?php echo(str_replace('\'', '\\\'', $GLOBALS['strNotValidNumbe
         }
         // No bookmarks for the current database
         else {
-            return FALSE;
+            return false;
         }
     } // end of the 'list_bookmarks()' function
 
@@ -1918,7 +1915,7 @@ var errorMsg2 = '<?php echo(str_replace('\'', '\\\'', $GLOBALS['strNotValidNumbe
         $query          = 'SELECT query FROM ' . backquote($cfgBookmark['db']) . '.' . backquote($cfgBookmark['table'])
                         . ' WHERE dbase = \'' . sql_addslashes($db) . '\''
                         . ' AND user = \'' . sql_addslashes($cfgBookmark['user']) . '\''
-                        . ' AND id = ' . $id;
+                        . ' AND id = ' . intval($id);
         if (isset($GLOBALS['dbh'])) {
             $result = mysql_query($query, $GLOBALS['dbh']);
         } else {
@@ -1959,7 +1956,7 @@ var errorMsg2 = '<?php echo(str_replace('\'', '\\\'', $GLOBALS['strNotValidNumbe
     {
         $query  = 'DELETE FROM ' . backquote($cfgBookmark['db']) . '.' . backquote($cfgBookmark['table'])
                 . ' WHERE user = \'' . sql_addslashes($cfgBookmark['user']) . '\''
-                . ' AND id = ' . $id;
+                . ' AND id = ' . intval($id);
         if (isset($GLOBALS['dbh'])) {
             $result = mysql_query($query, $GLOBALS['dbh']);
         } else {

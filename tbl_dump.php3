@@ -107,10 +107,10 @@ else {
     if (isset($bzip) && $bzip == 'bzip') {
         $ext       = 'bz2';
         $mime_type = 'application/x-bzip';
-    } else if (isset($gzip) && $gzip == 'gzip') {
+    } elseif (isset($gzip) && $gzip == 'gzip') {
         $ext       = 'gz';
         $mime_type = 'application/x-gzip';
-    } else if ($what == 'csv' || $what == 'excel') {
+    } elseif ($what == 'csv' || $what == 'excel') {
         $ext       = 'csv';
         $mime_type = 'text/x-csv';
     } else {
@@ -135,7 +135,7 @@ if (!isset($table)) {
     $num_tables = @mysql_numrows($tables);
 } else {
     $num_tables = 1;
-    $single     = TRUE;
+    $single     = true;
 }
 
 // No table -> error message
@@ -173,7 +173,7 @@ else {
             if (!isset($single)) {
                 $table = mysql_tablename($tables, $i);
             }
-            if (isset($tmp_select) && is_int(strpos($tmp_select, '|' . $table . '|')) == FALSE) {
+            if (isset($tmp_select) && is_int(strpos($tmp_select, '|' . $table . '|')) == false) {
                 $i++;
             } else {
                 $formatted_table_name = (isset($use_backquotes))
@@ -196,7 +196,7 @@ else {
                     if (!isset($limit_from) || !isset($limit_to)) {
                         $limit_from = $limit_to = 0;
                     }
-                    get_table_content($db, $table, $limit_from, $limit_to, 'my_handler');
+                    get_table_content($db, $table, 'my_handler', $limit_from, $limit_to);
                     $dump_buffer .= $tmp_buffer;
                 } // end if
                 $i++;
@@ -212,7 +212,7 @@ else {
         // Handles the EOL character
         if ($GLOBALS['what'] == 'excel') {
             $add_character = "\015\012";
-        } else if (empty($add_character)) {
+        } elseif (empty($add_character)) {
             $add_character = $GLOBALS['crlf'];
         } else {
             if (get_magic_quotes_gpc()) {
@@ -224,7 +224,7 @@ else {
         } // end if
 
         $tmp_buffer = '';
-        get_table_csv($db, $table, $limit_from, $limit_to, $separator, $enclosed, $escaped, 'my_csvhandler');
+        get_table_csv($db, $table, $separator, $enclosed, $escaped, 'my_csvhandler', $limit_from, $limit_to);
         $dump_buffer .= $tmp_buffer;
     } // end 'csv case
 } // end building the dump
@@ -237,10 +237,10 @@ else {
 if (isset($bzip) && $bzip == 'bzip') {
     if (@function_exists('bzcompress')) {
         echo bzcompress($dump_buffer);
-    } 
+    }
 }
 // 2. as a gzipped file
-else if (isset($gzip) && $gzip == 'gzip') {
+elseif (isset($gzip) && $gzip == 'gzip') {
     if ($gzip == 'gzip' && @function_exists('gzencode')) {
         // without the optional parameter level because it bug
         echo gzencode($dump_buffer);

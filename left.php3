@@ -2,7 +2,7 @@
 /* $Id$ */
 
 
-/** 
+/**
  * Gets the variables sent to this script, retains the db name that may have
  * been defined as startup option and include a core library
  */
@@ -36,7 +36,7 @@ if ($server > 0) {
     } // end if
     // 2. no $cfgServers[n]['only_db']
     else {
-        $dbs          = mysql_list_dbs() or mysql_die('', 'mysql_list_dbs()', FALSE, FALSE);
+        $dbs          = mysql_list_dbs() or mysql_die('', 'mysql_list_dbs()', false, false);
         $num_dbs      = @mysql_num_rows($dbs);
         $real_num_dbs = 0;
         for ($i = 0; $i < $num_dbs; $i++) {
@@ -47,7 +47,7 @@ if ($server > 0) {
                 $real_num_dbs++;
             }
         } // end for
-        $num_dbs = $real_num_dbs; 
+        $num_dbs = $real_num_dbs;
     } // end else
 } else {
     $num_dbs = 0;
@@ -73,7 +73,7 @@ header('Content-Type: text/html; charset=' . $charset);
  */
 ?>
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "DTD/xhtml1-transitional.dtd">
-<html>
+<html lang="<?php echo substr($lang, 0, 2); ?>">
 
 <head>
     <title>phpMyAdmin</title>
@@ -124,7 +124,7 @@ if ($num_dbs > 1) {
     <?php
 } // end if ($num_dbs > 1)
 
-else if ($num_dbs == 1) {
+elseif ($num_dbs == 1) {
     echo "\n";
     ?>
     <style type="text/css">
@@ -164,7 +164,7 @@ echo "\n";
     <!-- Link to the welcome page -->
     <div id="el1Parent" class="parent" style="margin-bottom: 5px">
         <a class="item" href="main.php3?lang=<?php echo $lang; ?>&server=<?php echo $server; ?>">
-            <font color="black" class="heada"><b><?php echo $strHome; ?></b></font></a>
+            <span class="heada" style="color: black"><b><?php echo $strHome; ?></b></span></a>
     </div>
 
    
@@ -218,7 +218,7 @@ if ($num_dbs > 1) {
         echo "\n";
         ?>
         <a class="item" href="db_details.php3?<?php echo $common_url_query; ?>" onclick="if (capable) {expandBase('el<?php echo $j; ?>', false)}">
-            <font color="black" class="heada"><?php echo $db; ?>&nbsp;&nbsp;<span class="heada_cnt">(<?php echo $num_tables_disp; ?>)</span></font></a>
+            <span class="heada" style="color: black"><?php echo htmlspecialchars($db); ?>&nbsp;&nbsp;<span class="heada_cnt">(<?php echo $num_tables_disp; ?>)</span></span></a>
     </div>
 
     <div id="el<?php echo $j;?>Child" class="child" style="margin-bottom: 5px">
@@ -229,11 +229,11 @@ if ($num_dbs > 1) {
             $table = mysql_tablename($tables, $j);
             echo "\n";
             ?>
-        <nobr><img src="images/spacer.gif" border="0" width="9" height="9" alt="" />
+        <span style="white-space: nowrap"><img src="images/spacer.gif" border="0" width="9" height="9" alt="" />
         <a target="phpmain" href="sql.php3?<?php echo $common_url_query; ?>&table=<?php echo urlencode($table); ?>&sql_query=<?php echo urlencode('SELECT * FROM ' . backquote($table)); ?>&pos=0&goto=tbl_properties.php3">
-            <img src="images/browse.gif" border="0" alt="<?php echo "$strBrowse: $table"; ?>" /></a>&nbsp;
+            <img src="images/browse.gif" border="0" alt="<?php echo htmlspecialchars("$strBrowse: $table"); ?>" /></a>&nbsp;
         <a class="tblItem" target="phpmain" href="tbl_properties.php3?<?php echo $common_url_query; ?>&table=<?php echo urlencode($table); ?>">
-            <?php echo $table; ?></a></nobr><br />
+            <?php echo htmlspecialchars($table); ?></a></span><br />
             <?php
         } // end for $j (tables list)
         echo "\n";
@@ -261,7 +261,7 @@ if ($num_dbs > 1) {
 } // end if ($server > 1)
 
 // Case where only one database has to be displayed
-else if ($num_dbs == 1) {
+elseif ($num_dbs == 1) {
     $db                  = $dblist[0];
     $tables              = @mysql_list_tables($db);
     $num_tables          = @mysql_numrows($tables);
@@ -273,13 +273,13 @@ else if ($num_dbs == 1) {
     } else {
         $num_tables_disp = '-';
     }
-    
+
     // Displays the database name
     echo "\n";
     ?>
     <div id="el2Parent" class="parent">
         <a class="item" href="db_details.php3?<?php echo $common_url_query; ?>">
-            <font color="black" class="heada"><?php echo $db; ?>&nbsp;&nbsp;<span class="heada_cnt">(<?php echo $num_tables_disp; ?>)</span></font></a>
+            <span class="heada" style="color: black"><?php echo htmlspecialchars($db); ?>&nbsp;&nbsp;<span class="heada_cnt">(<?php echo $num_tables_disp; ?>)</span></span></a>
     </div>
     <div id="el2Child" class="child" style="margin-bottom: 5px">
     <?php
@@ -288,10 +288,10 @@ else if ($num_dbs == 1) {
         $table = mysql_tablename($tables, $j);
         echo "\n";
         ?>
-        <nobr><a target="phpmain" href="sql.php3?<?php echo $common_url_query; ?>&table=<?php echo urlencode($table); ?>&sql_query=<?php echo urlencode('SELECT * FROM ' . backquote($table)); ?>&pos=0&goto=tbl_properties.php3">
-                  <img src="images/browse.gif" border="0" alt="<?php echo "$strBrowse: $table"; ?>" /></a>&nbsp;
+        <span style="white-space: nowrap"><a target="phpmain" href="sql.php3?<?php echo $common_url_query; ?>&table=<?php echo urlencode($table); ?>&sql_query=<?php echo urlencode('SELECT * FROM ' . backquote($table)); ?>&pos=0&goto=tbl_properties.php3">
+                  <img src="images/browse.gif" border="0" alt="<?php echo htmlspecialchars("$strBrowse: $table"); ?>" /></a>&nbsp;
               <a class="tblItem" target="phpmain" href="tbl_properties.php3?<?php echo $common_url_query; ?>&table=<?php echo urlencode($table); ?>">
-                  <?php echo $table; ?></a></nobr><br />
+                  <?php echo htmlspecialchars($table); ?></a></span><br />
         <?php
     } // end for $j (tables list)
     echo "\n";

@@ -19,7 +19,7 @@ function my_handler($sql_insert = '')
 
     $sql_insert = eregi_replace('INSERT INTO (`?)' . $table . '(`?)', 'INSERT INTO ' . $target, $sql_insert);
     $result     = mysql_query($sql_insert) or mysql_die('', $sql_insert);
-    
+
     $sql_insert_data .= $sql_insert . ';' . "\n";
 } // end of the 'my_handler' function
 
@@ -65,7 +65,7 @@ if (isset($new_name) && trim($new_name) != '') {
     }
 
     // Copy the data
-    if ($result != FALSE && $what == 'data') {
+    if ($result != false && $what == 'data') {
         // speedup copy table - staybyte - 22. Juni 2001
         if (MYSQL_INT_VERSION >= 32300) {
             $sql_insert_data = 'INSERT INTO ' . $target . ' SELECT * FROM ' . backquote($table);
@@ -73,7 +73,7 @@ if (isset($new_name) && trim($new_name) != '') {
         } // end MySQL >= 3.23
         else {
             $sql_insert_data = '';
-            get_table_content($db, $table, 0, 0, 'my_handler');
+            get_table_content($db, $table, 'my_handler');
         } // end MySQL < 3.23
         $sql_query .= "\n\n" . $sql_insert_data;
     }
@@ -88,7 +88,7 @@ if (isset($new_name) && trim($new_name) != '') {
  */
 else {
     mysql_die($strTableEmpty);
-} 
+}
 
 
 /**

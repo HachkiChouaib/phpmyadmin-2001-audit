@@ -23,7 +23,7 @@ if (isset($show_query) && $show_query == 'y') {
         $query_to_display = $sql_query_cpy;
     }
     // Other cases
-    else if (get_magic_quotes_gpc()) {
+    elseif (get_magic_quotes_gpc()) {
         $query_to_display = stripslashes($sql_query);
     }
     else {
@@ -48,7 +48,7 @@ if (empty($db) || !$is_db) {
 }
 // Not a valid table name -> back to the db_details.php3
 if (!empty($table)) {
-    $is_table = @mysql_query('SHOW TABLES LIKE \'' . sql_addslashes($table, TRUE) . '\'');
+    $is_table = @mysql_query('SHOW TABLES LIKE \'' . sql_addslashes($table, true) . '\'');
 }
 if (empty($table) || !@mysql_numrows($is_table)) {
     header('Location: ' . $cfgPmaAbsoluteUri . 'db_details.php3?lang=' . $lang . '&server=' . $server . '&db=' . urlencode($db) . '&reload=true');
@@ -92,7 +92,7 @@ if (MYSQL_INT_VERSION >= 32303) {
     }
 
     // Get table type and comments and displays first browse links
-    $local_query = 'SHOW TABLE STATUS LIKE \'' . sql_addslashes($table, TRUE) . '\'';
+    $local_query = 'SHOW TABLE STATUS LIKE \'' . sql_addslashes($table, true) . '\'';
     $result      = mysql_query($local_query) or mysql_die('', $local_query);
     $showtable   = mysql_fetch_array($result);
     $tbl_type    = strtoupper($showtable['Type']);
@@ -282,7 +282,7 @@ echo "\n";
  */
 ?>
 <!-- Indexes, space usage and row statistics -->
-<table border="0" cellspacing="0" cellpadding="0">
+<table role="presentation" border="0" cellspacing="0" cellpadding="0">
 <tr>
 <?php
 $index_count = (isset($ret_keys))
@@ -338,18 +338,18 @@ if ($index_count > 0) {
 ?>
 <?php
 // BEGIN - Calc Table Space - staybyte - 9 June 2001
-$nonisam     = FALSE;
+$nonisam     = false;
 if (!eregi('ISAM|HEAP', $showtable['Type'])) {
-    $nonisam = TRUE;
+    $nonisam = true;
 }
-if (MYSQL_INT_VERSION >= 32303 && $nonisam == FALSE && isset($showtable)) {
+if (MYSQL_INT_VERSION >= 32303 && $nonisam == false && isset($showtable)) {
     // Gets some sizes
-    $mergetable     = FALSE;
+    $mergetable     = false;
     if (isset($showtable['Type']) && $showtable['Type'] == 'MRG_MyISAM') {
-        $mergetable = TRUE;
+        $mergetable = true;
     }
     list($data_size, $data_unit)       = format_byte_down($showtable['Data_length']);
-    if ($mergetable == FALSE) {
+    if ($mergetable == false) {
         list($index_size, $index_unit) = format_byte_down($showtable['Index_length']);
     }
     if (isset($showtable['Data_free']) && $showtable['Data_free'] > 0) {
@@ -407,7 +407,7 @@ if (MYSQL_INT_VERSION >= 32303 && $nonisam == FALSE && isset($showtable)) {
         </tr>
         <?php
     }
-    if (isset($tot_size) && $mergetable == FALSE) {
+    if (isset($tot_size) && $mergetable == false) {
         echo "\n";
         ?>
         <tr bgcolor="<?php echo $cfgBgcolorOne; ?>">
@@ -446,7 +446,7 @@ if (MYSQL_INT_VERSION >= 32303 && $nonisam == FALSE && isset($showtable)) {
     $i = 0;
     if (isset($showtable['Row_format'])) {
         echo (++$i%2)
-             ? '    <tr bgcolor="' . $cfgBgcolorTwo . '">'
+             ? '    <tr bgcolor="' . $cfgBgcolorOne . '">'
              : '    <tr bgcolor="' . $cfgBgcolorTwo . '">';
         echo "\n";
         ?>
@@ -457,7 +457,7 @@ if (MYSQL_INT_VERSION >= 32303 && $nonisam == FALSE && isset($showtable)) {
         if ($showtable['Row_format'] == 'Fixed') {
             echo $strFixed;
         }
-        else if ($showtable['Row_format'] == 'Dynamic') {
+        elseif ($showtable['Row_format'] == 'Dynamic') {
             echo $strDynamic;
         }
         else {
@@ -494,7 +494,7 @@ if (MYSQL_INT_VERSION >= 32303 && $nonisam == FALSE && isset($showtable)) {
         </tr>
         <?php
     }
-    if (isset($showtable['Data_length']) && $showtable['Rows'] > 0 && $mergetable == FALSE) {
+    if (isset($showtable['Data_length']) && $showtable['Rows'] > 0 && $mergetable == false) {
         echo (++$i%2)
              ? '    <tr bgcolor="' . $cfgBgcolorTwo . '">'
              : '    <tr bgcolor="' . $cfgBgcolorOne . '">';
@@ -561,20 +561,18 @@ var errorMsg2 = '<?php echo(str_replace('\'', '\\\'', $strNotValidNumber)); ?>';
     <li>
         <form method="post" action="db_readdump.php3"
             onsubmit="return emptySqlQuery(this)">
-            <input type="hidden" name="server" value="<?php echo $server; ?>" />
-            <input type="hidden" name="lang" value="<?php echo $lang; ?>" />
+            <?php echo pma_hidden_inputs(array('server' => $server, 'lang' => $lang)); ?>
             <input type="hidden" name="pos" value="0" />
-            <input type="hidden" name="db" value="<?php echo $db; ?>" />
-            <input type="hidden" name="table" value="<?php echo $table; ?>" />
+            <?php echo pma_hidden_inputs(array('db' => $db, 'table' => $table)); ?>
             <input type="hidden" name="goto" value="tbl_properties.php3" />
             <input type="hidden" name="zero_rows" value="<?php echo $strSuccess; ?>" />
             <input type="hidden" name="prev_sql_query" value="<?php echo ((!empty($query_to_display)) ? urlencode($query_to_display) : ''); ?>" />
             <?php echo $strRunSQLQuery . htmlspecialchars($db) . ' ' . show_docu('manual_Reference.html#SELECT'); ?>&nbsp;:<br />
             <div style="margin-bottom: 5px">
-<textarea name="sql_query" rows="<?php echo $cfgTextareaRows; ?>" cols="<?php echo $cfgTextareaCols; ?>" wrap="virtual">
+<textarea aria-label="<?php echo pma_text('strSQLQuery'); ?>" name="sql_query" rows="<?php echo $cfgTextareaRows; ?>" cols="<?php echo $cfgTextareaCols; ?>" wrap="virtual">
 <?php echo ((!empty($query_to_display)) ? htmlspecialchars($query_to_display) : 'SELECT * FROM ' . backquote($table) . ' WHERE 1'); ?>
 </textarea><br />
-            <input type="checkbox" name="show_query" value="y" checked="checked" />&nbsp;
+            <input aria-label="<?php echo pma_text('strShowThisQuery'); ?>" type="checkbox" name="show_query" value="y" checked="checked" />&nbsp;
                 <?php echo $strShowThisQuery; ?><br />
             </div>
 <?php
@@ -620,13 +618,10 @@ if ($cfgBookmark['db'] && $cfgBookmark['table'])  {
     <li>
         <form method="post" action="tbl_addfield.php3"
             onsubmit="return checkFormElementInRange(this, 'num_fields', 1, 99)">
-            <input type="hidden" name="server" value="<?php echo $server; ?>" />
-            <input type="hidden" name="lang" value="<?php echo $lang; ?>" />
-            <input type="hidden" name="db" value="<?php echo $db; ?>" />
-            <input type="hidden" name="table" value="<?php echo $table; ?>" />
+            <?php echo pma_hidden_inputs(array('server' => $server, 'lang' => $lang, 'db' => $db, 'table' => $table)); ?>
             <?php echo $strAddNewField; ?>&nbsp;:
-            <input name="num_fields" size="2" maxlength="2" value="1" style="vertical-align: middle" />
-            <select name="after_field" style="vertical-align: middle">
+            <input aria-label="<?php echo pma_text('strAddNewField'); ?>" name="num_fields" size="2" maxlength="2" value="1" style="vertical-align: middle" />
+            <select aria-label="<?php echo pma_text('strAfter'); ?>" name="after_field" style="vertical-align: middle">
                 <option value="--end--"><?php echo $strAtEndOfTable; ?></option>
                 <option value="--first--"><?php echo $strAtBeginningOfTable; ?></option>
 <?php
@@ -646,12 +641,9 @@ if (MYSQL_INT_VERSION >= 32334) {
     <!-- Order the table -->
     <li>
         <form method="post" action="tbl_properties.php3">
-            <input type="hidden" name="server" value="<?php echo $server; ?>" />
-            <input type="hidden" name="lang" value="<?php echo $lang; ?>" />
-            <input type="hidden" name="db" value="<?php echo $db; ?>" />
-            <input type="hidden" name="table" value="<?php echo $table; ?>" />
+            <?php echo pma_hidden_inputs(array('server' => $server, 'lang' => $lang, 'db' => $db, 'table' => $table)); ?>
             <?php echo $strAlterOrderBy; ?>&nbsp;:
-            <select name="order_field" style="vertical-align: middle">
+            <select aria-label="<?php echo pma_text('strAlterOrderBy'); ?>" name="order_field" style="vertical-align: middle">
     <?php
     echo "\n";
     reset($aryFields);
@@ -677,52 +669,49 @@ echo "\n";
     <!-- Dump of a database -->
     <li>
         <form method="post" action="tbl_dump.php3" name="tbl_dump">
-            <input type="hidden" name="server" value="<?php echo $server; ?>" />
-            <input type="hidden" name="lang" value="<?php echo $lang; ?>" />
-            <input type="hidden" name="db" value="<?php echo $db; ?>" />
-            <input type="hidden" name="table" value="<?php echo $table; ?>" />
+            <?php echo pma_hidden_inputs(array('server' => $server, 'lang' => $lang, 'db' => $db, 'table' => $table)); ?>
             <?php echo $strViewDump; ?><br />
-            <table cellpadding="5" border="2">
+            <table role="presentation" cellpadding="5" border="2">
             <tr>
                 <td nowrap="nowrap">
-                    <input type="radio" name="what" value="structure" checked="checked" />
+                    <input aria-label="<?php echo pma_text('strStrucOnly'); ?>" type="radio" name="what" value="structure" checked="checked" />
                     <?php echo $strStrucOnly; ?>&nbsp;&nbsp;<br />
-                    <input type="radio" name="what" value="data" />
+                    <input aria-label="<?php echo pma_text('strStrucData'); ?>" type="radio" name="what" value="data" />
                     <?php echo $strStrucData; ?>&nbsp;&nbsp;<br />
-                    <input type="radio" name="what" value="dataonly" />
+                    <input aria-label="<?php echo pma_text('strDataOnly'); ?>" type="radio" name="what" value="dataonly" />
                     <?php echo $strDataOnly; ?>&nbsp;&nbsp;<br />
-                    <input type="radio" name="what" value="excel" />
+                    <input aria-label="<?php echo pma_text('strStrucExcelCSV'); ?>" type="radio" name="what" value="excel" />
                     <?php echo $strStrucExcelCSV; ?>&nbsp;&nbsp;<br />
-                    <input type="radio" name="what" value="csv" />
+                    <input aria-label="<?php echo pma_text('strStrucCSV'); ?>" type="radio" name="what" value="csv" />
                     <?php echo $strStrucCSV;?>&nbsp;:<br />
                     &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<?php echo $strFields . ' '. $strTerminatedBy; ?>&nbsp;
-                    <input type="text" name="separator" size="2" value=";" />&nbsp;&nbsp;<br />
+                    <input aria-label="<?php echo pma_text('strTerminatedBy'); ?>" type="text" name="separator" size="2" value=";" />&nbsp;&nbsp;<br />
                     &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<?php echo $strFields . ' '. $strEnclosedBy; ?>&nbsp;
-                    <input type="text" name="enclosed" size="1" value="&quot;" />&nbsp;&nbsp;<br />
+                    <input aria-label="<?php echo pma_text('strEnclosedBy'); ?>" type="text" name="enclosed" size="1" value="&quot;" />&nbsp;&nbsp;<br />
                     &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<?php echo $strFields . ' '. $strEscapedBy; ?>&nbsp;
-                    <input type="text" name="escaped" size="2" value="\" />&nbsp;&nbsp;<br />
+                    <input aria-label="<?php echo pma_text('strEscapedBy'); ?>" type="text" name="escaped" size="2" value="\" />&nbsp;&nbsp;<br />
                     &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<?php echo $strLines . ' '. $strTerminatedBy; ?>&nbsp;
-                    <input type="text" name="add_character" size="2" value="<?php echo ((which_crlf() == "\n") ? '\n' : '\r\n'); ?>" />&nbsp;&nbsp;
+                    <input aria-label="<?php echo pma_text('strLines'); ?>" type="text" name="add_character" size="2" value="<?php echo ((which_crlf() == "\n") ? '\n' : '\r\n'); ?>" />&nbsp;&nbsp;
                 </td>
                 <td valign="middle">
-                    <input type="checkbox" name="drop" value="1" />
+                    <input aria-label="<?php echo pma_text('strStrucDrop'); ?>" type="checkbox" name="drop" value="1" />
                     <?php echo $strStrucDrop; ?><br />
-                    <input type="checkbox" name="showcolumns" value="yes" />
+                    <input aria-label="<?php echo pma_text('strCompleteInserts'); ?>" type="checkbox" name="showcolumns" value="yes" />
                     <?php echo $strCompleteInserts; ?><br />
-                    <input type="checkbox" name="extended_ins" value="yes" />
+                    <input aria-label="<?php echo pma_text('strExtendedInserts'); ?>" type="checkbox" name="extended_ins" value="yes" />
                     <?php echo $strExtendedInserts; ?><br />
 <?php
 // Add backquotes checkbox
 if (MYSQL_INT_VERSION >= 32306) {
     ?>
-                    <input type="checkbox" name="use_backquotes" value="1" />
+                    <input aria-label="<?php echo pma_text('strUseBackquotes'); ?>" type="checkbox" name="use_backquotes" value="1" />
                     <?php echo $strUseBackquotes; ?><br />
     <?php
 } // end backquotes feature
 echo "\n";
 ?>
                     <br />
-                    <input type="checkbox" name="asfile" value="sendit" onclick="return checkTransmitDump(this.form, 'transmit')" />
+                    <input aria-label="<?php echo pma_text('strSend'); ?>" type="checkbox" name="asfile" value="sendit" onclick="return checkTransmitDump(this.form, 'transmit')" />
                     <?php echo $strSend . "\n"; ?>
 <?php
 // gzip and bzip2 encode features
@@ -733,13 +722,13 @@ if (PHP_INT_VERSION >= 40004) {
         echo "\n" . '                    (' . "\n";
         if ($is_gzip) {
             ?>
-                    <input type="checkbox" name="gzip" value="gzip" onclick="return checkTransmitDump(this.form, 'gzip')" /><?php echo $strGzip . (($is_bzip) ? '&nbsp;' : '') . "\n"; ?>
+                    <input aria-label="<?php echo pma_text('strGzip'); ?>" type="checkbox" name="gzip" value="gzip" onclick="return checkTransmitDump(this.form, 'gzip')" /><?php echo $strGzip . (($is_bzip) ? '&nbsp;' : '') . "\n"; ?>
             <?php
         }
         if ($is_bzip) {
             echo "\n"
             ?>
-                    <input type="checkbox" name="bzip" value="bzip" onclick="return checkTransmitDump(this.form, 'bzip')" /><?php echo $strBzip . "\n"; ?>
+                    <input aria-label="<?php echo pma_text('strBzip'); ?>" type="checkbox" name="bzip" value="bzip" onclick="return checkTransmitDump(this.form, 'bzip')" /><?php echo $strBzip . "\n"; ?>
             <?php
         }
         echo "\n" . '                    )';
@@ -752,9 +741,9 @@ echo "\n";
             <tr>
                 <td colspan="2">
                     &nbsp;<?php echo $strData . '&nbsp;:&nbsp;' . $strOffSet; ?>&nbsp;
-                    <input type="text" name="limit_from" value="0" size="5" style="vertical-align: middle" />
+                    <input aria-label="<?php echo pma_text('strRowsFrom'); ?>" type="text" name="limit_from" value="0" size="5" style="vertical-align: middle" />
                     &nbsp;--&nbsp;<?php echo $strNbRecords; ?>&nbsp;
-                    <input type="text" name="limit_to" size="5" value="<?php echo count_records($db, $table, TRUE); ?>" style="vertical-align: middle" />
+                    <input aria-label="<?php echo pma_text('strRows'); ?>" type="text" name="limit_to" size="5" value="<?php echo count_records($db, $table, true); ?>" style="vertical-align: middle" />
                 </td>
             </tr>
             <tr>
@@ -769,17 +758,14 @@ echo "\n";
     <!-- Change table name and copy table -->
     <li style="vertical-align: top">
         <div style="margin-bottom: 10px">
-        <table border="0" cellspacing="0" cellpadding="0" style="vertical-align: top">
+        <table role="presentation" border="0" cellspacing="0" cellpadding="0" style="vertical-align: top">
         <tr>
             <td valign="top">
             <form method="post" action="tbl_rename.php3"
                 onsubmit="return emptyFormElements(this, 'new_name')">
-                <input type="hidden" name="server" value="<?php echo $server; ?>" />
-                <input type="hidden" name="lang" value="<?php echo $lang; ?>" />
-                <input type="hidden" name="db" value="<?php echo $db; ?>" />
-                <input type="hidden" name="table" value="<?php echo $table; ?>" />
+                <?php echo pma_hidden_inputs(array('server' => $server, 'lang' => $lang, 'db' => $db, 'table' => $table)); ?>
                 <input type="hidden" name="reload" value="true" />
-                <table border="0" cellspacing="0" cellpadding="0">
+                <table role="presentation" border="0" cellspacing="0" cellpadding="0">
                 <tr>
                     <td>
                         <?php echo $strRenameTable; ?>&nbsp;:
@@ -787,7 +773,7 @@ echo "\n";
                 </tr>
                 <tr>
                     <td>
-                        <input type="text" style="width: 100%" name="new_name" />
+                        <input aria-label="<?php echo pma_text('strRenameTable'); ?>" type="text" style="width: 100%" name="new_name" />
                     </td>
                 </tr>
                 <tr>
@@ -802,12 +788,9 @@ echo "\n";
             <td valign="top">
             <form method="post" action="tbl_copy.php3"
                 onsubmit="return emptyFormElements(this, 'new_name')">
-                <input type="hidden" name="server" value="<?php echo $server; ?>" />
-                <input type="hidden" name="lang" value="<?php echo $lang; ?>" />
-                <input type="hidden" name="db" value="<?php echo $db; ?>" />
-                <input type="hidden" name="table" value="<?php echo $table; ?>" />
+                <?php echo pma_hidden_inputs(array('server' => $server, 'lang' => $lang, 'db' => $db, 'table' => $table)); ?>
                 <input type="hidden" name="reload" value="true" />
-                <table border="0" cellspacing="0" cellpadding="0">
+                <table role="presentation" border="0" cellspacing="0" cellpadding="0">
                 <tr>
                     <td colspan="2">
                         <?php echo $strCopyTable . ' (' . trim($strDatabase) . '<b>.</b>' . trim($strTable) . ')'; ?>&nbsp;:
@@ -815,16 +798,16 @@ echo "\n";
                 </tr>
                 <tr>
                     <td colspan="2">
-                        <input type="text" size="10" name="target_db" value="<?php echo $db; ?>" />
+                        <input aria-label="<?php echo pma_text('strDatabase'); ?>" type="text" size="10" name="target_db" value="<?php echo htmlspecialchars($db); ?>" />
                         &nbsp;<b>.</b>&nbsp;
-                        <input type="text" size="25" name="new_name" />
+                        <input aria-label="<?php echo pma_text('strCopyTable'); ?>" type="text" size="25" name="new_name" />
                     </td>
                 </tr>
                 <tr>
                     <td nowrap="nowrap">
-                        <input type="radio" name="what" value="structure" checked="checked" />
+                        <input aria-label="<?php echo pma_text('strStrucOnly'); ?>" type="radio" name="what" value="structure" checked="checked" />
                         <?php echo $strStrucOnly; ?>&nbsp;&nbsp;<br />
-                        <input type="radio" name="what" value="data" />
+                        <input aria-label="<?php echo pma_text('strStrucData'); ?>" type="radio" name="what" value="data" />
                         <?php echo $strStrucData; ?>&nbsp;&nbsp;
                     </td>
                     <td align="right" valign="top">
@@ -846,7 +829,7 @@ if (MYSQL_INT_VERSION >= 32322) {
     <!-- Table maintenance -->
     <li style="vertical-align: top">
         <div style="margin-bottom: 10px">
-        <table border="0" cellspacing="0" cellpadding="0" style="vertical-align: top">
+        <table role="presentation" border="0" cellspacing="0" cellpadding="0" style="vertical-align: top">
         <tr>
             <td><?php echo $strTableMaintenance; ?>&nbsp;:&nbsp;</td>
         <?php
@@ -912,13 +895,10 @@ if (MYSQL_INT_VERSION >= 32322) {
     <!-- Table comments -->
     <li>
         <form method="post" action="tbl_properties.php3">
-            <input type="hidden" name="server" value="<?php echo $server; ?>" />
-            <input type="hidden" name="lang" value="<?php echo $lang; ?>" />
-            <input type="hidden" name="db" value="<?php echo $db; ?>" />
-            <input type="hidden" name="table" value="<?php echo $table; ?>" />
+            <?php echo pma_hidden_inputs(array('server' => $server, 'lang' => $lang, 'db' => $db, 'table' => $table)); ?>
             <?php echo $strTableComments; ?>&nbsp;:&nbsp;
             <input type="hidden" name="prev_comment" value="<?php echo urlencode($show_comment); ?>" />&nbsp;
-            <input type="text" name="comment" maxlength="60" size="30" value="<?php echo str_replace('"', '&quot;', $show_comment); ?>" style="vertical-align: middle" />&nbsp;
+            <input aria-label="<?php echo pma_text('strTableComments'); ?>" type="text" name="comment" maxlength="60" size="30" value="<?php echo str_replace('"', '&quot;', $show_comment); ?>" style="vertical-align: middle" />&nbsp;
             <input type="submit" name="submitcomment" value="<?php echo $strGo; ?>" style="vertical-align: middle" />
         </form>
     </li>
@@ -928,28 +908,28 @@ if (MYSQL_INT_VERSION >= 32322) {
     // modify robbat2 code - staybyte - 11. June 2001
     $query  = "SHOW VARIABLES LIKE 'have_%'";
     $result = mysql_query($query);
-    if ($result != FALSE && mysql_num_rows($result) > 0) {
+    if ($result != false && mysql_num_rows($result) > 0) {
         while ($tmp = mysql_fetch_array($result)) {
             if (isset($tmp['Variable_name'])) {
                 switch ($tmp['Variable_name']) {
                     case 'have_bdb':
                         if ($tmp['Value'] == 'YES') {
-                            $tbl_bdb    = TRUE;
+                            $tbl_bdb    = true;
                         }
                         break;
                     case 'have_gemini':
                         if ($tmp['Value'] == 'YES') {
-                            $tbl_gemini = TRUE;
+                            $tbl_gemini = true;
                         }
                         break;
                     case 'have_innodb':
                         if ($tmp['Value'] == 'YES') {
-                            $tbl_innodb = TRUE;
+                            $tbl_innodb = true;
                         }
                         break;
                     case 'have_isam':
                         if ($tmp['Value'] == 'YES') {
-                            $tbl_isam   = TRUE;
+                            $tbl_isam   = true;
                         }
                         break;
                 } // end switch
@@ -960,12 +940,9 @@ if (MYSQL_INT_VERSION >= 32322) {
     ?>
     <li>
         <form method="post" action="tbl_properties.php3">
-            <input type="hidden" name="server" value="<?php echo $server; ?>" />
-            <input type="hidden" name="lang" value="<?php echo $lang; ?>" />
-            <input type="hidden" name="db" value="<?php echo $db; ?>" />
-            <input type="hidden" name="table" value="<?php echo $table; ?>" />
+            <?php echo pma_hidden_inputs(array('server' => $server, 'lang' => $lang, 'db' => $db, 'table' => $table)); ?>
             <?php echo $strTableType; ?>&nbsp;:&nbsp;
-            <select name="tbl_type" style="vertical-align: middle">
+            <select aria-label="<?php echo pma_text('strTableType'); ?>" name="tbl_type" style="vertical-align: middle">
                 <option value="MYISAM"<?php if ($tbl_type == 'MYISAM') echo ' selected="selected"'; ?>>MyISAM</option>
                 <option value="HEAP"<?php if ($tbl_type == 'HEAP') echo ' selected="selected"'; ?>>Heap</option>
                 <?php if (isset($tbl_bdb)) { ?><option value="BDB"<?php if ($tbl_type == 'BERKELEYDB') echo ' selected="selected"'; ?>>Berkeley DB</option><?php } ?> 

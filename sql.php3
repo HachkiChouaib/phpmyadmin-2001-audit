@@ -9,9 +9,26 @@ require('./grab_globals.inc.php3');
 require('./lib.inc.php3');
 
 
-/** 
- * Check rights in case of DROP DATABASE 
- */ 
+/**
+ * Only accepts phpMyAdmin's own pages as pages to go back to
+ */
+if (!empty($goto)) {
+    $goto = pma_safe_goto($goto, 'db_details.php3');
+}
+if (!empty($back)) {
+    $back = pma_safe_goto($back, 'db_details.php3');
+}
+if (isset($pos)) {
+    $pos            = intval($pos);
+}
+if (isset($sessionMaxRows)) {
+    $sessionMaxRows = max(1, intval($sessionMaxRows));
+}
+
+
+/**
+ * Check rights in case of DROP DATABASE
+ */
 if (!defined('PMA_CHK_DROP')
     && !$cfgAllowUserDropDatabase
     && eregi('DROP[[:space:]]+(IF EXISTS[[:space:]]+)?DATABASE ', $sql_query)) {
@@ -53,7 +70,7 @@ if (isset($btnDrop) || isset($navig)) {
  */
 if (empty($goto)) {
     $goto = (empty($table)) ? 'db_details.php3' : 'tbl_properties.php3';
-} else if ($goto == 'sql.php3') {
+} elseif ($goto == 'sql.php3') {
     $goto = 'sql.php3'
           . '?lang=' . $lang
           . '&server=' . $server
@@ -75,7 +92,7 @@ if (isset($btnDrop) && $btnDrop == $strNo) {
         if ($goto == 'db_details.php3' && !empty($table)) {
             unset($table);
         }
-        include('./' . ereg_replace('\.\.*', '.', $goto));
+        include('./' . $goto);
     } else {
         header('Location: ' . $cfgPmaAbsoluteUri . $goto);
     }
@@ -100,16 +117,20 @@ if ($do_confirm) {
     echo '<tt>' . htmlspecialchars($stripped_sql_query) . '</tt>&nbsp;?<br/>';
     ?>
 <form action="sql.php3" method="post" enctype="application/x-www-form-urlencoded">
-    <input type="hidden" name="sql_query" value="<?php echo urlencode($sql_query); ?>" />
-    <input type="hidden" name="server" value="<?php echo $server; ?>" />
-    <input type="hidden" name="lang" value="<?php echo $lang; ?>" />
-    <input type="hidden" name="db" value="<?php echo $db; ?>" />
-    <input type="hidden" name="zero_rows" value="<?php echo isset($zero_rows) ? $zero_rows : ''; ?>" />
-    <input type="hidden" name="table" value="<?php echo isset($table) ? $table : ''; ?>" />
-    <input type="hidden" name="goto" value="<?php echo isset($goto) ? $goto : ''; ?>" />
-    <input type="hidden" name="back" value="<?php echo isset($back) ? $back : ''; ?>" />
-    <input type="hidden" name="reload" value="<?php echo isset($reload) ? $reload : ''; ?>" />
-    <input type="hidden" name="show_query" value="<?php echo isset($show_query) ? $show_query : ''; ?>" />
+    <?php
+    echo pma_hidden_inputs(array(
+        'sql_query'  => urlencode($sql_query),
+        'server'     => $server,
+        'lang'       => $lang,
+        'db'         => $db,
+        'zero_rows'  => isset($zero_rows) ? $zero_rows : '',
+        'table'      => isset($table) ? $table : '',
+        'goto'       => isset($goto) ? $goto : '',
+        'back'       => isset($back) ? $back : '',
+        'reload'     => isset($reload) ? $reload : '',
+        'show_query' => isset($show_query) ? $show_query : ''
+    ));
+    ?>
     <input type="submit" name="btnDrop" value="<?php echo $strYes; ?>" />
     <input type="submit" name="btnDrop" value="<?php echo $strNo; ?>" />
 </form>
@@ -124,7 +145,7 @@ if ($do_confirm) {
 else {
     if (!isset($sql_query)) {
         $sql_query = '';
-    } else if (get_magic_quotes_gpc()) {
+    } elseif (get_magic_quotes_gpc()) {
         $sql_query = stripslashes($sql_query);
     }
 
@@ -137,18 +158,18 @@ else {
         $cfgMaxRows       = $sessionMaxRows;
     }
 
-    $is_select = $is_count = $is_delete = $is_insert = $is_affected = FALSE;
+    $is_select = $is_count = $is_delete = $is_insert = $is_affected = false;
     if (eregi('^SELECT ', $sql_query)) {
-        $is_select   = TRUE;
+        $is_select   = true;
         $is_count    = (eregi('^SELECT COUNT\((.*\.+)?\*\) FROM ', $sql_query));
-    } else if (eregi('^DELETE ', $sql_query)) {
-        $is_delete   = TRUE;
-        $is_affected = TRUE;
-    } else if (eregi('^(INSERT|LOAD DATA) ', $sql_query)) {
-        $is_insert   = TRUE;
-        $is_affected = TRUE;
-    } else if (eregi('^UPDATE ', $sql_query)) {
-        $is_affected = TRUE;
+    } elseif (eregi('^DELETE ', $sql_query)) {
+        $is_delete   = true;
+        $is_affected = true;
+    } elseif (eregi('^(INSERT|LOAD DATA) ', $sql_query)) {
+        $is_insert   = true;
+        $is_affected = true;
+    } elseif (eregi('^UPDATE ', $sql_query)) {
+        $is_affected = true;
     }
 
     $sql_limit_to_append  = (isset($pos)
@@ -191,7 +212,7 @@ else {
     // Gets the number of rows affected/returned
     if (!$is_affected) {
         $num_rows = @mysql_num_rows($result);
-    } else if (!isset($num_rows)) {
+    } elseif (!isset($num_rows)) {
         $num_rows = @mysql_affected_rows();
     }
 
@@ -200,7 +221,7 @@ else {
     if (empty($sql_limit_to_append)) {
         $SelectNumRows = $num_rows;
     }
-    else if ($is_select) {
+    elseif ($is_select) {
         // reads only the from-part of the query...
         $array = split(' from | FROM | order | ORDER | having | HAVING | limit | LIMIT | group by | GROUP BY', $sql_query);
         if (!empty($array[1])) {
@@ -230,16 +251,15 @@ else {
         if (file_exists('./' . $goto)) {
             if ($is_delete) {
                 $message = $strDeletedRows . '&nbsp;' . $num_rows;
-            } else if ($is_insert) {
+            } elseif ($is_insert) {
                 $message = $strInsertedRows . '&nbsp;' . $num_rows;
-            } else if ($is_affected) {
+            } elseif ($is_affected) {
                 $message = $strAffectedRows . '&nbsp;' . $num_rows;
-            } else if (!empty($zero_rows)) {
-                $message = $zero_rows;
+            } elseif (!empty($zero_rows)) {
+                $message = strip_tags($zero_rows);
             } else {
                 $message = $strEmptyResultSet;
             }
-            $goto = ereg_replace('\.\.*', '.', $goto);
             if ($goto != 'main.php3') {
                 include('./header.inc.php3');
             }
@@ -249,7 +269,7 @@ else {
             include('./' . $goto);
         } // end if file_exist
         else {
-            $message = $zero_rows;
+            $message = strip_tags($zero_rows);
             header('Location: ' . $cfgPmaAbsoluteUri . $goto);
         } // end else
         exit();
@@ -270,14 +290,14 @@ else {
             $display = eregi('^((SHOW (VARIABLES|PROCESSLIST|STATUS|TABLE|GRANTS|CREATE|LOGS))|((CHECK|ANALYZE|REPAIR|OPTIMIZE) TABLE ))', $sql_query, $which);
             if (!empty($which[2]) && !empty($which[3])) {
                 $display = 'simple';
-            } else if (!empty($which[4]) && !empty($which[5])) {
+            } elseif (!empty($which[4]) && !empty($which[5])) {
                 $display = 'bkmOnly';
             }
         }
 
         // Displays the results in a table
         display_table($result, ($display == 'simple' || $display == 'bkmOnly'));
-        
+
         if ($display != 'simple') {
             // Insert a new row
             if ($display != 'bkmOnly') {
@@ -323,11 +343,15 @@ var errorMsg0 = '<?php echo(str_replace('\'', '\\\'', $strFormEmpty)); ?>';
                       . '&sql_query=' . urlencode($sql_query)
                       . '&id_bookmark=1';
                 ?>
-    <input type="hidden" name="goto" value="<?php echo $goto; ?>" />
-    <input type="hidden" name="fields[dbase]" value="<?php echo $db; ?>" />
-    <input type="hidden" name="fields[user]" value="<?php echo $cfgBookmark['user']; ?>" />
-    <input type="hidden" name="fields[query]" value="<?php echo urlencode($sql_query); ?>" />
-    <input type="text" name="fields[label]" value="" />
+    <?php
+    echo pma_hidden_inputs(array(
+        'goto'          => $goto,
+        'fields[dbase]' => $db,
+        'fields[user]'  => $cfgBookmark['user'],
+        'fields[query]' => urlencode($sql_query)
+    ));
+    ?>
+    <input aria-label="<?php echo pma_text('strBookmarkLabel'); ?>" type="text" name="fields[label]" value="" />
     <input type="submit" name="store_bkm" value="<?php echo $strBookmarkThis; ?>" />
 </form>
                 <?php

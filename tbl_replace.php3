@@ -10,12 +10,61 @@ require('./lib.inc.php3');
 
 
 /**
+ * Formats a submitted value so it can be used in a sql query
+ *
+ * @param   string   the name of the field
+ * @param   string   the submitted value; '$enum$' and '$set$' mean that the
+ *                   choices are in a 'field_xxx' variable (see tbl_change.php3)
+ *
+ * @return  string   the quoted value, or null
+ */
+function pma_format_value($key, $val)
+{
+    $kind = strtolower($val);
+    if ($kind == '$enum$' || $kind == '$set$') {
+        // The field name is encoded to get a valid html name
+        $choices = 'field_' . bin2hex($key);
+        $val     = empty($GLOBALS[$choices]) ? '' : implode(',', $GLOBALS[$choices]);
+        if ($kind == '$set$' || $val != 'null') {
+            $val = "'" . sql_addslashes(urldecode($val)) . "'";
+        }
+    } elseif ($kind != 'null') {
+        $val = get_magic_quotes_gpc() ? str_replace('\\"', '"', $val) : sql_addslashes($val);
+        $val = "'" . $val . "'";
+    }
+
+    return $val;
+} // end of the 'pma_format_value()' function
+
+
+/**
+ * Applies the MySQL function chosen by the user to a value
+ *
+ * @param   string   the name of the function, if any
+ * @param   string   the formatted value
+ *
+ * @return  string   the sql expression
+ */
+function pma_apply_function($function, $val)
+{
+    if (!empty($function)) {
+        $has_no_argument = ($val == "''"
+            && ereg('^(NOW|CURDATE|CURTIME|UNIX_TIMESTAMP|RAND|USER|LAST_INSERT_ID)$', $function));
+        $val = $has_no_argument ? $function . '()' : $function . '(' . $val . ')';
+    }
+
+    return $val;
+} // end of the 'pma_apply_function()' function
+
+
+/**
  * Initializes some variables
  */
 // Defines the url to return in case of success of the query
 if (isset($sql_query)) {
     $sql_query = urldecode($sql_query);
 }
+$goto = pma_safe_goto((isset($goto) ? $goto : ''), 'tbl_properties.php3');
 if ($goto == 'sql.php3') {
     $goto  = 'sql.php3?'
            . 'lang=' . $lang
@@ -47,41 +96,7 @@ if (isset($primary_key) && ($submit_type != $strInsertAsNewRow)) {
         $encoded_key = $key;
         $key         = urldecode($key);
 
-        switch (strtolower($val)) {
-            case 'null':
-                break;
-            case '$enum$':
-                // if we have an enum, then construct the value
-                $f = 'field_' . md5($key);
-                if (!empty($$f)) {
-                    $val     = implode(',', $$f);
-                    if ($val == 'null') {
-                        // void
-                    } else {
-                        $val = "'" . sql_addslashes(urldecode($val)) . "'";
-                    }
-                } else {
-                    $val     = "''";
-                }
-                break;
-            case '$set$':
-                // if we have a set, then construct the value
-                $f = 'field_' . md5($key);
-                if (!empty($$f)) {
-                    $val = implode(',', $$f);
-                    $val = "'" . sql_addslashes(urldecode($val)) . "'";
-                } else {
-                    $val = "''";
-                }
-                break;
-            default:
-                if (get_magic_quotes_gpc()) {
-                    $val = "'" . str_replace('\\"', '"', $val) . "'";
-                } else {
-                    $val = "'" . sql_addslashes($val) . "'";
-                }
-                break;
-        } // end switch
+        $val         = pma_format_value($key, $val);
 
         // No change for this column and no MySQL function is used -> next column
         if (empty($funcs[$encoded_key])
@@ -89,15 +104,9 @@ if (isset($primary_key) && ($submit_type != $strInsertAsNewRow)) {
             && ("'" . sql_addslashes(urldecode($fields_prev[$encoded_key])) . "'" == $val)) {
             continue;
         }
-        else if (!empty($val)) {
-            if (empty($funcs[$encoded_key])) {
-                $valuelist .= backquote($key) . ' = ' . $val . ', ';
-            } else if ($val == '\'\''
-                       && (ereg('^(NOW|CURDATE|CURTIME|UNIX_TIMESTAMP|RAND|USER|LAST_INSERT_ID)$', $funcs[$encoded_key]))) {
-                $valuelist .= backquote($key) . ' = ' . $funcs[$encoded_key] . '(), ';
-            } else {
-                $valuelist .= backquote($key) . ' = ' . $funcs[$encoded_key] . "($val), ";
-            }
+        elseif (!empty($val)) {
+            $function   = isset($funcs[$encoded_key]) ? $funcs[$encoded_key] : '';
+            $valuelist .= backquote($key) . ' = ' . pma_apply_function($function, $val) . ', ';
         }
     } // end while
 
@@ -112,7 +121,7 @@ if (isset($primary_key) && ($submit_type != $strInsertAsNewRow)) {
         if (file_exists('./' . $goto)) {
             include('./header.inc.php3');
             $message = $strNoModification;
-            include('./' . ereg_replace('\.\.*', '.', $goto));
+            include('./' . $goto);
         } else {
             header('Location: ' . $cfgPmaAbsoluteUri . $goto);
         }
@@ -132,50 +141,8 @@ else {
         $key         = urldecode($key);
         $fieldlist .= backquote($key) . ', ';
 
-        switch (strtolower($val)) {
-            case 'null':
-                break;
-            case '$enum$':
-                // if we have a set, then construct the value
-                $f = 'field_' . md5($key);
-                if (!empty($$f)) {
-                    $val     = implode(',', $$f);
-                    if ($val == 'null') {
-                        // void
-                    } else {
-                        $val = "'" . sql_addslashes(urldecode($val)) . "'";
-                    }
-                } else {
-                    $val     = "''";
-                }
-                break;
-            case '$set$':
-                // if we have a set, then construct the value
-                $f = 'field_' . md5($key);
-                if (!empty($$f)) {
-                    $val = implode(',', $$f);
-                    $val = "'" . sql_addslashes(urldecode($val)) . "'";
-                } else {
-                    $val = "''";
-                }
-                break;
-            default:
-                if (get_magic_quotes_gpc()) {
-                    $val = "'" . str_replace('\\"', '"', $val) . "'";
-                } else {
-                    $val = "'" . sql_addslashes($val) . "'";
-                }
-                break;
-        } // end switch
-
-        if (empty($funcs[$encoded_key])) {
-            $valuelist .= $val . ', ';
-        } else if ($val == '\'\''
-                   && (ereg('^(NOW|CURDATE|CURTIME|UNIX_TIMESTAMP|RAND|USER|LAST_INSERT_ID)$', $funcs[$encoded_key]))) {
-            $valuelist .= $funcs[$encoded_key] . '(), ';
-        } else {
-            $valuelist .= $funcs[$encoded_key] . "($val), ";
-        }
+        $function    = isset($funcs[$encoded_key]) ? $funcs[$encoded_key] : '';
+        $valuelist  .= pma_apply_function($function, pma_format_value($key, $val)) . ', ';
     } // end while
 
     // Builds the sql insert query
@@ -209,7 +176,7 @@ if (!$result) {
         } else {
             $message = $strModifications;
         }
-        include('./' . ereg_replace('\.\.*', '.', $goto));
+        include('./' . $goto);
     } else {
         header('Location: ' . $cfgPmaAbsoluteUri . $goto);
     }
