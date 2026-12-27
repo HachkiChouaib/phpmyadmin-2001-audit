@@ -368,26 +368,7 @@ if ($num_tables > 0) {
             <div style="margin-bottom: 5px">
             <input aria-label="<?php echo pma_text('strLocationTextfile'); ?>" type="file" name="sql_file" /><br />
             </div>
-<?php
-// Bookmark Support
-if ($cfgBookmark['db'] && $cfgBookmark['table']) {
-    if (($bookmark_list = list_bookmarks($db, $cfgBookmark)) && count($bookmark_list) > 0) {
-        echo "            <i>$strOr</i> $strBookmarkQuery&nbsp;:<br />\n";
-        echo '            <div style="margin-bottom: 5px">' . "\n";
-        echo '            <select name="id_bookmark">' . "\n";
-        echo '                <option value=""></option>' . "\n";
-        while (list($key, $value) = each($bookmark_list)) {
-            echo '                <option value="' . $value . '">' . htmlentities($key) . '</option>' . "\n";
-        }
-        echo '            </select>' . "\n";
-        echo '            <input type="radio" name="action_bookmark" value="0" checked="checked" style="vertical-align: middle" />' . $strSubmit . "\n";
-        echo '            &nbsp;<input type="radio" name="action_bookmark" value="1" style="vertical-align: middle" />' . $strBookmarkView . "\n";
-        echo '            &nbsp;<input type="radio" name="action_bookmark" value="2" style="vertical-align: middle" />' . $strDelete . "\n";
-        echo '            <br />' . "\n";
-        echo '            </div>' . "\n";
-    }
-}
-?>
+<?php echo pma_bookmark_choices($db, $cfgBookmark); ?>
             <input type="submit" name="SQL" value="<?php echo $strGo; ?>" />
         </form>
     </li>

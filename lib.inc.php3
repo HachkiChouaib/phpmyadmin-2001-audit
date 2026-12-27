@@ -1950,6 +1950,39 @@ var errorMsg2 = '<?php echo(str_replace('\'', '\\\'', $GLOBALS['strNotValidNumbe
     } // end of the 'delete_bookmarks()' function
 
 
+    /**
+     * Builds the part of the query form used to choose a bookmark
+     *
+     * @param   string   the current database name
+     * @param   array    the bookmark parameters
+     *
+     * @return  string   the html code, empty if there is no bookmark
+     */
+    function pma_bookmark_choices($db, $cfgBookmark)
+    {
+        $bookmark_list = ($cfgBookmark['db'] && $cfgBookmark['table']) ? list_bookmarks($db, $cfgBookmark) : array();
+        if (empty($bookmark_list)) {
+            return '';
+        }
+
+        $html = '<i>' . $GLOBALS['strOr'] . '</i> ' . $GLOBALS['strBookmarkQuery'] . '&nbsp;:<br />' . "\n"
+              . '<div style="margin-bottom: 5px">' . "\n"
+              . '<select name="id_bookmark" style="vertical-align: middle">' . "\n"
+              . '<option value=""></option>' . "\n";
+        while (list($label, $id) = each($bookmark_list)) {
+            $html .= '<option value="' . $id . '">' . htmlspecialchars($label) . '</option>' . "\n";
+        }
+        $html .= '</select>' . "\n";
+        $actions = array($GLOBALS['strSubmit'], $GLOBALS['strBookmarkView'], $GLOBALS['strDelete']);
+        for ($i = 0; $i < 3; $i++) {
+            $html .= '<input type="radio" name="action_bookmark" value="' . $i . '"' . ($i == 0 ? ' checked="checked"' : '')
+                  . ' style="vertical-align: middle" />' . $actions[$i] . "\n";
+        }
+
+        return $html . '<br />' . "\n" . '</div>' . "\n";
+    } // end of the 'pma_bookmark_choices()' function
+
+
     /* -------------------- End of functions definitions ------------------- */
 
 

@@ -575,26 +575,7 @@ var errorMsg2 = '<?php echo(str_replace('\'', '\\\'', $strNotValidNumber)); ?>';
             <input aria-label="<?php echo pma_text('strShowThisQuery'); ?>" type="checkbox" name="show_query" value="y" checked="checked" />&nbsp;
                 <?php echo $strShowThisQuery; ?><br />
             </div>
-<?php
-// Bookmark Support
-if ($cfgBookmark['db'] && $cfgBookmark['table'])  {
-    if (($bookmark_list = list_bookmarks($db, $cfgBookmark)) && count($bookmark_list) > 0) {
-        echo "            <i>$strOr</i> $strBookmarkQuery&nbsp;:<br />\n";
-        echo '            <div style="margin-bottom: 5px">' . "\n";
-        echo '            <select name="id_bookmark" style="vertical-align: middle">' . "\n";
-        echo '                <option value=""></option>' . "\n";
-        while (list($key, $value) = each($bookmark_list)) {
-            echo '                <option value="' . $value . '">' . htmlentities($key) . '</option>' . "\n";
-        }
-        echo '            </select>' . "\n";
-        echo '            <input type="radio" name="action_bookmark" value="0" checked="checked" style="vertical-align: middle" />' . $strSubmit . "\n";
-        echo '            &nbsp;<input type="radio" name="action_bookmark" value="1" style="vertical-align: middle" />' . $strBookmarkView . "\n";
-        echo '            &nbsp;<input type="radio" name="action_bookmark" value="2" style="vertical-align: middle" />' . $strDelete . "\n";
-        echo '            <br />' . "\n";
-        echo '            </div>' . "\n";
-    }
-}
-?>
+<?php echo pma_bookmark_choices($db, $cfgBookmark); ?>
             <input type="submit" name="SQL" value="<?php echo $strGo; ?>" />
         </form>
     </li>
