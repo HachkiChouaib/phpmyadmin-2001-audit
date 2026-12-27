@@ -22,8 +22,8 @@ function pma_format_value($key, $val)
 {
     $kind = strtolower($val);
     if ($kind == '$enum$' || $kind == '$set$') {
-        // md5 is only used to get a valid html name from the field name
-        $choices = 'field_' . md5($key);
+        // The field name is encoded to get a valid html name
+        $choices = 'field_' . bin2hex($key);
         $val     = empty($GLOBALS[$choices]) ? '' : implode(',', $GLOBALS[$choices]);
         if ($kind == '$set$' || $val != 'null') {
             $val = "'" . sql_addslashes(urldecode($val)) . "'";

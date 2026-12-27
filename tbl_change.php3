@@ -191,7 +191,7 @@ for ($i = 0; $i < $fields_cnt; $i++) {
         if (strlen($row_table_def['Type']) > 20) {
             echo "\n";
             ?>
-            <select name="field_<?php echo md5($field); ?>[]">
+            <select name="field_<?php echo bin2hex($field); ?>[]">
                 <option value=""></option>
             <?php
             echo "\n";
@@ -231,7 +231,7 @@ for ($i = 0; $i < $fields_cnt; $i++) {
                 // Removes automatic MySQL escape format
                 $enum_atom = str_replace('\'\'', '\'', str_replace('\\\\', '\\', $enum[$j]));
                 echo '            ';
-                echo '<input type="radio" name="field_' . md5($field) . '[]" value="' . urlencode($enum_atom) . '"';
+                echo '<input type="radio" name="field_' . bin2hex($field) . '[]" value="' . urlencode($enum_atom) . '"';
                 if ($data == $enum_atom
                     || ($data == '' && (!isset($primary_key) || $row_table_def['Null'] != 'YES')
                         && isset($row_table_def['Default']) && $enum_atom == $row_table_def['Default'])) {
@@ -247,7 +247,7 @@ for ($i = 0; $i < $fields_cnt; $i++) {
 
             if ($row_table_def['Null'] == 'YES') {
                 echo '            ';
-                echo '<input type="radio" name="field_' . md5($field) . '[]" value="null"';
+                echo '<input type="radio" name="field_' . bin2hex($field) . '[]" value="null"';
                 if ($seenchecked == 0) {
                     echo ' checked="checked"';
                 }
@@ -277,7 +277,7 @@ for ($i = 0; $i < $fields_cnt; $i++) {
         <td>
             <?php echo $backup_field . "\n"; ?>
             <input type="hidden" name="fields[<?php echo urlencode($field); ?>]" value="$set$" />
-            <select name="field_<?php echo md5($field); ?>[]" size="<?php echo $size; ?>" multiple="multiple">
+            <select name="field_<?php echo bin2hex($field); ?>[]" size="<?php echo $size; ?>" multiple="multiple">
         <?php
         echo "\n";
         $countset = count($set);
