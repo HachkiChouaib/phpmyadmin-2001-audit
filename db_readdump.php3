@@ -37,7 +37,8 @@ if (!empty($id_bookmark)) {
             $view_bookmark = 1;
             break;
         case 2: // bookmarked query that have to be deleted
-            $sql_query = delete_bookmarks($db, $cfgBookmark, $id_bookmark);
+            delete_bookmarks($db, $cfgBookmark, $id_bookmark);
+            $sql_query = '';
             break;
     }
 } // end if
