@@ -1284,7 +1284,7 @@ var errorMsg2 = '<?php echo(str_replace('\'', '\\\'', $GLOBALS['strNotValidNumbe
         } // end if MySQL >= 3.23.20
 
         // For MySQL < 3.23.20
-        $schema_create .= 'CREATE TABLE ' . html_format(backquote($table), $use_backquotes) . ' (' . $crlf;
+        $schema_create .= 'CREATE TABLE ' . html_format(backquote($table, $use_backquotes)) . ' (' . $crlf;
 
         $local_query   = 'SHOW FIELDS FROM ' . backquote($db) . '.' . backquote($table);
         $result        = mysql_query($local_query) or mysql_die('', $local_query);
