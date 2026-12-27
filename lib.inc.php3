@@ -120,6 +120,41 @@ if (!defined('__LIB_INC__')){
 
 
     /**
+     * Connects to the current MySQL server and stops if it fails
+     *
+     * @param   string   the MySQL user
+     * @param   string   the password
+     *
+     * @return  integer  the MySQL link
+     */
+    function pma_connect($user, $password)
+    {
+        global $cfgServer, $server_port, $server_socket, $connect_func;
+
+        $host          = $cfgServer['host'] . $server_port . $server_socket;
+        $bkp_track_err = (PHP_INT_VERSION >= 40000) ? @ini_set('track_errors', 1) : '';
+        $connection    = @$connect_func($host, $user, $password);
+        if ($connection == false) {
+            if (mysql_error()) {
+                $conn_error = mysql_error();
+            } elseif (isset($php_errormsg)) {
+                $conn_error = $php_errormsg;
+            } else {
+                $conn_error = 'Cannot connect: invalid settings.';
+            }
+        }
+        if (PHP_INT_VERSION >= 40000) {
+            @ini_set('track_errors', $bkp_track_err);
+        }
+        if ($connection == false) {
+            mysql_die($conn_error, $connect_func . '(' . $host . ', ' . $user . ')', false, false);
+        }
+
+        return $connection;
+    } // end of the 'pma_connect()' function
+
+
+    /**
      * Parses the configuration file and gets some constants used to define
      * versions of phpMyAdmin/php/mysql...
      */
@@ -342,31 +377,7 @@ if (!defined('__LIB_INC__')){
             if ($do_auth) {
                 auth();
             } else {
-                $bkp_track_err   = (PHP_INT_VERSION >= 40000) ? @ini_set('track_errors', 1) : '';
-                $dbh             = @$connect_func(
-                                     $cfgServer['host'] . $server_port . $server_socket,
-                                     $cfgServer['stduser'],
-                                     $cfgServer['stdpass']
-                                 );
-                if ($dbh == false) {
-                    if (mysql_error()) {
-                        $conn_error = mysql_error();
-                    } elseif (isset($php_errormsg)) {
-                        $conn_error = $php_errormsg;
-                    } else {
-                        $conn_error = 'Cannot connect: invalid settings.';
-                    }
-                    if (PHP_INT_VERSION >= 40000) {
-                        @ini_set('track_errors', $bkp_track_err);
-                    }
-                    $local_query    = $connect_func . '('
-                                    . $cfgServer['host'] . $server_port . $server_socket . ', '
-                                    . $cfgServer['stduser'] . ', '
-                                    . $cfgServer['stdpass'] . ')';
-                    mysql_die($conn_error, $local_query, false, false);
-                } elseif (PHP_INT_VERSION >= 40000) {
-                    @ini_set('track_errors', $bkp_track_err);
-                }
+                $dbh        = pma_connect($cfgServer['stduser'], $cfgServer['stdpass']);
 
                 // Escapes both quotes and backslashes; the raw values are kept
                 // for the connection itself
@@ -456,31 +467,7 @@ if (!defined('__LIB_INC__')){
         } // end Advanced authentication
 
         // Do connect to the user's database
-        $bkp_track_err   = (PHP_INT_VERSION >= 40000) ? @ini_set('track_errors', 1) : '';
-        $link            = @$connect_func(
-                             $cfgServer['host'] . $server_port . $server_socket,
-                             $cfgServer['user'],
-                             $cfgServer['password']
-                         );
-        if ($link == false) {
-            if (mysql_error()) {
-                $conn_error = mysql_error();
-            } elseif (isset($php_errormsg)) {
-                $conn_error = $php_errormsg;
-            } else {
-                $conn_error = 'Cannot connect: invalid settings.';
-            }
-            if (PHP_INT_VERSION >= 40000) {
-                @ini_set('track_errors', $bkp_track_err);
-            }
-            $local_query    = $connect_func . '('
-                            . $cfgServer['host'] . $server_port . $server_socket . ', '
-                            . $cfgServer['user'] . ', '
-                            . $cfgServer['password'] . ')';
-            mysql_die($conn_error, $local_query, false, false);
-        } elseif (PHP_INT_VERSION >= 40000) {
-            @ini_set('track_errors', $bkp_track_err);
-        }
+        $link = pma_connect($cfgServer['user'], $cfgServer['password']);
     } // end server connecting
 
     /**
