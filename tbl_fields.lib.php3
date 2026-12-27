@@ -8,6 +8,51 @@
 
 
 /**
+ * Prepares the properties of a field to display them
+ *
+ * @param   array    the row returned by SHOW FIELDS
+ *
+ * @return  array    the type, its nowrap attribute, the MySQL attribute and
+ *                   the default value (empty if there is none)
+ */
+function pma_describe_field($row)
+{
+    $type   = $row['Type'];
+    $nowrap = ' nowrap="nowrap"';
+    // reformat mysql query output - staybyte - 9. June 2001
+    if (eregi('^(set|enum)', $type)) {
+        // Removes automatic MySQL escape format
+        $type   = str_replace('\'\'', '\\\'', str_replace(',', ', ', $type));
+        $nowrap = '';
+    }
+    $type = eregi_replace('BINARY|ZEROFILL|UNSIGNED', '', $type);
+
+    if (eregi('ZEROFILL', $row['Type'])) {
+        $attribute = 'UNSIGNED ZEROFILL';
+    } elseif (eregi('UNSIGNED', $row['Type'])) {
+        $attribute = 'UNSIGNED';
+    } elseif (eregi('BINARY', $row['Type'])) {
+        $attribute = 'BINARY';
+    } else {
+        $attribute = '&nbsp;';
+    }
+
+    if (isset($row['Default'])) {
+        $default = htmlspecialchars($row['Default']);
+    } else {
+        $default = ($row['Null'] == '') ? '' : '<i>NULL</i>';
+    }
+
+    return array(
+        'type'      => ($type == '') ? '&nbsp;' : $type,
+        'nowrap'    => $nowrap,
+        'attribute' => $attribute,
+        'default'   => $default
+    );
+} // end of the 'pma_describe_field()' function
+
+
+/**
  * Builds the definition of a field, without its name
  *
  * @param   string   the type of the field

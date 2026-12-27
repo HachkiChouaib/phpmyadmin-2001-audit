@@ -6,6 +6,7 @@
  * Gets some core libraries and diplays headers
  */
 require('./grab_globals.inc.php3');
+require('./tbl_fields.lib.php3');
 require('./lib.inc.php3');
 if (!isset($message)) {
     include('./header.inc.php3');
@@ -192,43 +193,12 @@ while ($row = mysql_fetch_array($result)) {
     $bgcolor          = ($i % 2) ? $cfgBgcolorOne : $cfgBgcolorTwo;
     $aryFields[]      = $row['Field'];
 
-    $type             = $row['Type'];
-    // reformat mysql query output - staybyte - 9. June 2001
-    $shorttype        = substr($type, 0, 3);
-    if ($shorttype == 'set' || $shorttype == 'enu') {
-        $type         = eregi_replace(',', ', ', $type);
-        // Removes automatic MySQL escape format
-        $type         = str_replace('\'\'', '\\\'', $type);
-        $type_nowrap  = '';
-    } else {
-        $type_nowrap  = ' nowrap="nowrap"';
-    }
-    $type             = eregi_replace('BINARY', '', $type);
-    $type             = eregi_replace('ZEROFILL', '', $type);
-    $type             = eregi_replace('UNSIGNED', '', $type);
-    if (empty($type)) {
-        $type         = '&nbsp;';
-    }
-
-    $binary           = eregi('BINARY', $row['Type'], $test);
-    $unsigned         = eregi('UNSIGNED', $row['Type'], $test);
-    $zerofill         = eregi('ZEROFILL', $row['Type'], $test);
-    $strAttribute     = '&nbsp;';
-    if ($binary) {
-        $strAttribute = 'BINARY';
-    }
-    if ($unsigned) {
-        $strAttribute = 'UNSIGNED';
-    }
-    if ($zerofill) {
-        $strAttribute = 'UNSIGNED ZEROFILL';
-    }
-    if (!isset($row['Default'])) {
-        if ($row['Null'] != '') {
-            $row['Default'] = '<i>NULL</i>';
-        }
-    } else {
-        $row['Default'] = htmlspecialchars($row['Default']);
+    $field            = pma_describe_field($row);
+    $type             = $field['type'];
+    $type_nowrap      = $field['nowrap'];
+    $strAttribute     = $field['attribute'];
+    if ($field['default'] != '') {
+        $row['Default'] = $field['default'];
     }
     echo "\n";
     ?>
