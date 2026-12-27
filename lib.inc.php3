@@ -104,6 +104,21 @@ if (!defined('__LIB_INC__')){
     } // end of the 'sql_addslashes()' function
 
 
+    if (!function_exists('mysql_escape_string')) {
+        /**
+         * Replaces the MySQL function on PHP versions older than 4.0.3
+         *
+         * @param   string   the string to escape
+         *
+         * @return  string   the escaped string
+         */
+        function mysql_escape_string($a_string)
+        {
+            return sql_addslashes($a_string);
+        } // end of the 'mysql_escape_string()' function
+    }
+
+
     /**
      * Parses the configuration file and gets some constants used to define
      * versions of phpMyAdmin/php/mysql...
@@ -355,8 +370,8 @@ if (!defined('__LIB_INC__')){
 
                 // Escapes both quotes and backslashes; the raw values are kept
                 // for the connection itself
-                $auth_user  = addslashes($PHP_AUTH_USER);
-                $auth_pw    = addslashes($PHP_AUTH_PW);
+                $auth_user  = mysql_escape_string($PHP_AUTH_USER);
+                $auth_pw    = mysql_escape_string($PHP_AUTH_PW);
                 $auth_query = 'SELECT User, Password, Select_priv '
                             . 'FROM mysql.user '
                             . 'WHERE '
