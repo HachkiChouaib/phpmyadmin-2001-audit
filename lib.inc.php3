@@ -104,6 +104,56 @@ if (!defined('__LIB_INC__')){
     } // end of the 'sql_addslashes()' function
 
 
+    if (!function_exists('mysql_escape_string')) {
+        /**
+         * Replaces the MySQL function on PHP versions older than 4.0.3
+         *
+         * @param   string   the string to escape
+         *
+         * @return  string   the escaped string
+         */
+        function mysql_escape_string($a_string)
+        {
+            return sql_addslashes($a_string);
+        } // end of the 'mysql_escape_string()' function
+    }
+
+
+    /**
+     * Connects to the current MySQL server and stops if it fails
+     *
+     * @param   string   the MySQL user
+     * @param   string   the password
+     *
+     * @return  integer  the MySQL link
+     */
+    function pma_connect($user, $password)
+    {
+        global $cfgServer, $server_port, $server_socket, $connect_func;
+
+        $host          = $cfgServer['host'] . $server_port . $server_socket;
+        $bkp_track_err = (PHP_INT_VERSION >= 40000) ? @ini_set('track_errors', 1) : '';
+        $connection    = @$connect_func($host, $user, $password);
+        if ($connection == false) {
+            if (mysql_error()) {
+                $conn_error = mysql_error();
+            } elseif (isset($php_errormsg)) {
+                $conn_error = $php_errormsg;
+            } else {
+                $conn_error = 'Cannot connect: invalid settings.';
+            }
+        }
+        if (PHP_INT_VERSION >= 40000) {
+            @ini_set('track_errors', $bkp_track_err);
+        }
+        if ($connection == false) {
+            mysql_die($conn_error, $connect_func . '(' . $host . ', ' . $user . ')', false, false);
+        }
+
+        return $connection;
+    } // end of the 'pma_connect()' function
+
+
     /**
      * Parses the configuration file and gets some constants used to define
      * versions of phpMyAdmin/php/mysql...
@@ -327,36 +377,12 @@ if (!defined('__LIB_INC__')){
             if ($do_auth) {
                 auth();
             } else {
-                $bkp_track_err   = (PHP_INT_VERSION >= 40000) ? @ini_set('track_errors', 1) : '';
-                $dbh             = @$connect_func(
-                                     $cfgServer['host'] . $server_port . $server_socket,
-                                     $cfgServer['stduser'],
-                                     $cfgServer['stdpass']
-                                 );
-                if ($dbh == false) {
-                    if (mysql_error()) {
-                        $conn_error = mysql_error();
-                    } elseif (isset($php_errormsg)) {
-                        $conn_error = $php_errormsg;
-                    } else {
-                        $conn_error = 'Cannot connect: invalid settings.';
-                    }
-                    if (PHP_INT_VERSION >= 40000) {
-                        @ini_set('track_errors', $bkp_track_err);
-                    }
-                    $local_query    = $connect_func . '('
-                                    . $cfgServer['host'] . $server_port . $server_socket . ', '
-                                    . $cfgServer['stduser'] . ', '
-                                    . $cfgServer['stdpass'] . ')';
-                    mysql_die($conn_error, $local_query, false, false);
-                } elseif (PHP_INT_VERSION >= 40000) {
-                    @ini_set('track_errors', $bkp_track_err);
-                }
+                $dbh        = pma_connect($cfgServer['stduser'], $cfgServer['stdpass']);
 
                 // Escapes both quotes and backslashes; the raw values are kept
                 // for the connection itself
-                $auth_user  = addslashes($PHP_AUTH_USER);
-                $auth_pw    = addslashes($PHP_AUTH_PW);
+                $auth_user  = mysql_escape_string($PHP_AUTH_USER);
+                $auth_pw    = mysql_escape_string($PHP_AUTH_PW);
                 $auth_query = 'SELECT User, Password, Select_priv '
                             . 'FROM mysql.user '
                             . 'WHERE '
@@ -441,31 +467,7 @@ if (!defined('__LIB_INC__')){
         } // end Advanced authentication
 
         // Do connect to the user's database
-        $bkp_track_err   = (PHP_INT_VERSION >= 40000) ? @ini_set('track_errors', 1) : '';
-        $link            = @$connect_func(
-                             $cfgServer['host'] . $server_port . $server_socket,
-                             $cfgServer['user'],
-                             $cfgServer['password']
-                         );
-        if ($link == false) {
-            if (mysql_error()) {
-                $conn_error = mysql_error();
-            } elseif (isset($php_errormsg)) {
-                $conn_error = $php_errormsg;
-            } else {
-                $conn_error = 'Cannot connect: invalid settings.';
-            }
-            if (PHP_INT_VERSION >= 40000) {
-                @ini_set('track_errors', $bkp_track_err);
-            }
-            $local_query    = $connect_func . '('
-                            . $cfgServer['host'] . $server_port . $server_socket . ', '
-                            . $cfgServer['user'] . ', '
-                            . $cfgServer['password'] . ')';
-            mysql_die($conn_error, $local_query, false, false);
-        } elseif (PHP_INT_VERSION >= 40000) {
-            @ini_set('track_errors', $bkp_track_err);
-        }
+        $link = pma_connect($cfgServer['user'], $cfgServer['password']);
     } // end server connecting
 
     /**
@@ -1497,6 +1499,18 @@ var errorMsg2 = '<?php echo(str_replace('\'', '\\\'', $GLOBALS['strNotValidNumbe
      */
     function get_table_content_old($db, $table, $handler, $add_query = '')
     {
+        $escapes = array(
+            "\\"   => "\\\\",
+            "'"    => "\\'",
+            "\""   => "\\\"",
+            "\x00" => "\\0",
+            "\x0a" => "\\n",
+            "\x0d" => "\\r",
+            "\x08" => "\\b",
+            "\t"   => "\\t",
+            "\x1a" => "\\Z"
+        );
+
         global $use_backquotes;
 
         $local_query = 'SELECT * FROM ' . backquote($db) . '.' . backquote($table) . $add_query;
@@ -1535,37 +1549,8 @@ var errorMsg2 = '<?php echo(str_replace('\'', '\\\'', $GLOBALS['strNotValidNumbe
                     $dummy  = '';
                     $srcstr = $row[$j];
                     for ($xx = 0; $xx < strlen($srcstr); $xx++) {
-                        $yy = strlen($dummy);
-                        if ($srcstr[$xx] == "\\") {
-                            $dummy .= "\\\\";
-                        }
-                        if ($srcstr[$xx] == "'") {
-                            $dummy .= "\\'";
-                        }
-                        if ($srcstr[$xx] == "\"") {
-                            $dummy .= "\\\"";
-                        }
-                        if ($srcstr[$xx] == "\x00") {
-                            $dummy .= "\\0";
-                        }
-                        if ($srcstr[$xx] == "\x0a") {
-                            $dummy .= "\\n";
-                        }
-                        if ($srcstr[$xx] == "\x0d") {
-                            $dummy .= "\\r";
-                        }
-                        if ($srcstr[$xx] == "\x08") {
-                            $dummy .= "\\b";
-                        }
-                        if ($srcstr[$xx] == "\t") {
-                            $dummy .= "\\t";
-                        }
-                        if ($srcstr[$xx] == "\x1a") {
-                            $dummy .= "\\Z";
-                        }
-                        if (strlen($dummy) == $yy) {
-                            $dummy .= $srcstr[$xx];
-                        }
+                        $char   = $srcstr[$xx];
+                        $dummy .= isset($escapes[$char]) ? $escapes[$char] : $char;
                     }
                     $schema_insert .= " '" . $dummy . "',";
                 } else {
@@ -1963,6 +1948,39 @@ var errorMsg2 = '<?php echo(str_replace('\'', '\\\'', $GLOBALS['strNotValidNumbe
             $result = mysql_query($query);
         }
     } // end of the 'delete_bookmarks()' function
+
+
+    /**
+     * Builds the part of the query form used to choose a bookmark
+     *
+     * @param   string   the current database name
+     * @param   array    the bookmark parameters
+     *
+     * @return  string   the html code, empty if there is no bookmark
+     */
+    function pma_bookmark_choices($db, $cfgBookmark)
+    {
+        $bookmark_list = ($cfgBookmark['db'] && $cfgBookmark['table']) ? list_bookmarks($db, $cfgBookmark) : array();
+        if (empty($bookmark_list)) {
+            return '';
+        }
+
+        $html = '<i>' . $GLOBALS['strOr'] . '</i> ' . $GLOBALS['strBookmarkQuery'] . '&nbsp;:<br />' . "\n"
+              . '<div style="margin-bottom: 5px">' . "\n"
+              . '<select name="id_bookmark" style="vertical-align: middle">' . "\n"
+              . '<option value=""></option>' . "\n";
+        while (list($label, $id) = each($bookmark_list)) {
+            $html .= '<option value="' . $id . '">' . htmlspecialchars($label) . '</option>' . "\n";
+        }
+        $html .= '</select>' . "\n";
+        $actions = array($GLOBALS['strSubmit'], $GLOBALS['strBookmarkView'], $GLOBALS['strDelete']);
+        for ($i = 0; $i < 3; $i++) {
+            $html .= '<input type="radio" name="action_bookmark" value="' . $i . '"' . ($i == 0 ? ' checked="checked"' : '')
+                  . ' style="vertical-align: middle" />' . $actions[$i] . "\n";
+        }
+
+        return $html . '<br />' . "\n" . '</div>' . "\n";
+    } // end of the 'pma_bookmark_choices()' function
 
 
     /* -------------------- End of functions definitions ------------------- */

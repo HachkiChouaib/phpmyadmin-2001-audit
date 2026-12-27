@@ -6,6 +6,7 @@
  * Gets some core libraries and diplays headers
  */
 require('./grab_globals.inc.php3');
+require('./tbl_fields.lib.php3');
 require('./lib.inc.php3');
 if (!isset($message)) {
     include('./header.inc.php3');
@@ -192,43 +193,12 @@ while ($row = mysql_fetch_array($result)) {
     $bgcolor          = ($i % 2) ? $cfgBgcolorOne : $cfgBgcolorTwo;
     $aryFields[]      = $row['Field'];
 
-    $type             = $row['Type'];
-    // reformat mysql query output - staybyte - 9. June 2001
-    $shorttype        = substr($type, 0, 3);
-    if ($shorttype == 'set' || $shorttype == 'enu') {
-        $type         = eregi_replace(',', ', ', $type);
-        // Removes automatic MySQL escape format
-        $type         = str_replace('\'\'', '\\\'', $type);
-        $type_nowrap  = '';
-    } else {
-        $type_nowrap  = ' nowrap="nowrap"';
-    }
-    $type             = eregi_replace('BINARY', '', $type);
-    $type             = eregi_replace('ZEROFILL', '', $type);
-    $type             = eregi_replace('UNSIGNED', '', $type);
-    if (empty($type)) {
-        $type         = '&nbsp;';
-    }
-
-    $binary           = eregi('BINARY', $row['Type'], $test);
-    $unsigned         = eregi('UNSIGNED', $row['Type'], $test);
-    $zerofill         = eregi('ZEROFILL', $row['Type'], $test);
-    $strAttribute     = '&nbsp;';
-    if ($binary) {
-        $strAttribute = 'BINARY';
-    }
-    if ($unsigned) {
-        $strAttribute = 'UNSIGNED';
-    }
-    if ($zerofill) {
-        $strAttribute = 'UNSIGNED ZEROFILL';
-    }
-    if (!isset($row['Default'])) {
-        if ($row['Null'] != '') {
-            $row['Default'] = '<i>NULL</i>';
-        }
-    } else {
-        $row['Default'] = htmlspecialchars($row['Default']);
+    $field            = pma_describe_field($row);
+    $type             = $field['type'];
+    $type_nowrap      = $field['nowrap'];
+    $strAttribute     = $field['attribute'];
+    if ($field['default'] != '') {
+        $row['Default'] = $field['default'];
     }
     echo "\n";
     ?>
@@ -575,26 +545,7 @@ var errorMsg2 = '<?php echo(str_replace('\'', '\\\'', $strNotValidNumber)); ?>';
             <input aria-label="<?php echo pma_text('strShowThisQuery'); ?>" type="checkbox" name="show_query" value="y" checked="checked" />&nbsp;
                 <?php echo $strShowThisQuery; ?><br />
             </div>
-<?php
-// Bookmark Support
-if ($cfgBookmark['db'] && $cfgBookmark['table'])  {
-    if (($bookmark_list = list_bookmarks($db, $cfgBookmark)) && count($bookmark_list) > 0) {
-        echo "            <i>$strOr</i> $strBookmarkQuery&nbsp;:<br />\n";
-        echo '            <div style="margin-bottom: 5px">' . "\n";
-        echo '            <select name="id_bookmark" style="vertical-align: middle">' . "\n";
-        echo '                <option value=""></option>' . "\n";
-        while (list($key, $value) = each($bookmark_list)) {
-            echo '                <option value="' . $value . '">' . htmlentities($key) . '</option>' . "\n";
-        }
-        echo '            </select>' . "\n";
-        echo '            <input type="radio" name="action_bookmark" value="0" checked="checked" style="vertical-align: middle" />' . $strSubmit . "\n";
-        echo '            &nbsp;<input type="radio" name="action_bookmark" value="1" style="vertical-align: middle" />' . $strBookmarkView . "\n";
-        echo '            &nbsp;<input type="radio" name="action_bookmark" value="2" style="vertical-align: middle" />' . $strDelete . "\n";
-        echo '            <br />' . "\n";
-        echo '            </div>' . "\n";
-    }
-}
-?>
+<?php echo pma_bookmark_choices($db, $cfgBookmark); ?>
             <input type="submit" name="SQL" value="<?php echo $strGo; ?>" />
         </form>
     </li>

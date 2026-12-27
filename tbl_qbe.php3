@@ -11,6 +11,32 @@ require('./lib.inc.php3');
 
 
 /**
+ * Displays the options of a column: link with the next one, insertion and
+ * deletion
+ *
+ * @param   integer  the position of the column
+ * @param   boolean  whether the 'or' link is selected
+ */
+function show_column_options($z, $is_or)
+{
+    $checked = ' checked="checked"';
+    ?>
+        <td align="center" bgcolor="<?php echo $GLOBALS['cfgBgcolorTwo']; ?>">
+            <b><?php echo $GLOBALS['strOr']; ?>&nbsp;:</b>
+            <input aria-label="<?php echo pma_text('strOr'); ?>" type="radio" name="AndOrCol[<?php echo $z; ?>]" value="or"<?php echo $is_or ? $checked : ''; ?> />
+            &nbsp;&nbsp;<b><?php echo $GLOBALS['strAnd']; ?>&nbsp;:</b>
+            <input aria-label="<?php echo pma_text('strAnd'); ?>" type="radio" name="AndOrCol[<?php echo $z; ?>]" value="and"<?php echo $is_or ? '' : $checked; ?> />
+            <br />
+            <?php echo $GLOBALS['strQBEIns'] . "\n"; ?>
+            <input aria-label="<?php echo pma_text('strQBEIns'); ?>" type="checkbox" name="InsCol[<?php echo $z; ?>]" />
+            &nbsp;&nbsp;<?php echo $GLOBALS['strQBEDel'] . "\n"; ?>
+            <input aria-label="<?php echo pma_text('strQBEDel'); ?>" type="checkbox" name="DelCol[<?php echo $z; ?>]" />
+        </td>
+    <?php
+} // end of the 'show_column_options()' function
+
+
+/**
  * A query has been submitted -> executes it, else displays the headers
  */
 if (isset($submit_sql)) {
@@ -533,26 +559,7 @@ $z = 0;
 for ($x = 0; $x < $col; $x++) {
     if (isset($InsCol[$x]) && $InsCol[$x] == 'on') {
         $curAndOrCol[$z] = $AndOrCol[$y];
-        if ($AndOrCol[$z] == 'or') {
-            $chk['or']  = ' checked="checked"';
-            $chk['and'] = '';
-        } else {
-            $chk['and'] = ' checked="checked"';
-            $chk['or']  = '';
-        }
-        ?>
-        <td align="center" bgcolor="<?php echo $cfgBgcolorTwo; ?>">
-            <b><?php echo $strOr; ?>&nbsp;:</b>
-            <input aria-label="<?php echo pma_text('strOr'); ?>" type="radio" name="AndOrCol[<?php echo $z; ?>]" value="or"<?php echo $chk['or']; ?> />
-            &nbsp;&nbsp;<b><?php echo $strAnd; ?>&nbsp;:</b>
-            <input aria-label="<?php echo pma_text('strAnd'); ?>" type="radio" name="AndOrCol[<?php echo $z; ?>]" value="and"<?php echo $chk['and']; ?> />
-            <br />
-            <?php echo $strQBEIns . "\n"; ?>
-            <input aria-label="<?php echo pma_text('strQBEIns'); ?>" type="checkbox" name="InsCol[<?php echo $z; ?>]" />
-            &nbsp;&nbsp;<?php echo $strQBEDel . "\n"; ?>
-            <input aria-label="<?php echo pma_text('strQBEDel'); ?>" type="checkbox" name="DelCol[<?php echo $z; ?>]" />
-        </td>
-        <?php
+        show_column_options($z, $AndOrCol[$z] == 'or');
         $z++;
     } // end if
     echo "\n";
@@ -564,26 +571,7 @@ for ($x = 0; $x < $col; $x++) {
     if (isset($AndOrCol[$y])) {
         $curAndOrCol[$z] = $AndOrCol[$y];
     }
-    if (isset($AndOrCol[$z]) && $AndOrCol[$z] == 'or') {
-        $chk['or']  = ' checked="checked"';
-        $chk['and'] = '';
-    } else {
-        $chk['and'] = ' checked="checked"';
-        $chk['or']  = '';
-    }
-    ?>
-        <td align="center" bgcolor="<?php echo $cfgBgcolorTwo; ?>">
-            <b><?php echo $strOr; ?>&nbsp;:</b>
-            <input aria-label="<?php echo pma_text('strOr'); ?>" type="radio" name="AndOrCol[<?php echo $z; ?>]" value="or"<?php echo $chk['or']; ?> />
-            &nbsp;&nbsp;<b><?php echo $strAnd; ?>&nbsp;:</b>
-            <input aria-label="<?php echo pma_text('strAnd'); ?>" type="radio" name="AndOrCol[<?php echo $z; ?>]" value="and"<?php echo $chk['and']; ?> />
-            <br />
-            <?php echo $strQBEIns . "\n"; ?>
-            <input aria-label="<?php echo pma_text('strQBEIns'); ?>" type="checkbox" name="InsCol[<?php echo $z; ?>]" />
-            &nbsp;&nbsp;<?php echo $strQBEDel . "\n"; ?>
-            <input aria-label="<?php echo pma_text('strQBEDel'); ?>" type="checkbox" name="DelCol[<?php echo $z; ?>]" />
-        </td>
-    <?php
+    show_column_options($z, isset($AndOrCol[$z]) && $AndOrCol[$z] == 'or');
     $z++;
     echo "\n";
 } // end for
