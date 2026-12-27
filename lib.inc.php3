@@ -355,8 +355,8 @@ if (!defined('__LIB_INC__')){
 
                 // Escapes both quotes and backslashes; the raw values are kept
                 // for the connection itself
-                $auth_user  = sql_addslashes($PHP_AUTH_USER);
-                $auth_pw    = sql_addslashes($PHP_AUTH_PW);
+                $auth_user  = addslashes($PHP_AUTH_USER);
+                $auth_pw    = addslashes($PHP_AUTH_PW);
                 $auth_query = 'SELECT User, Password, Select_priv '
                             . 'FROM mysql.user '
                             . 'WHERE '
