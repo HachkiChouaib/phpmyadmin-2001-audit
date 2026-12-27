@@ -61,7 +61,7 @@ if (!defined('__LIB_INC__')){
         header('WWW-authenticate: basic realm="phpMyAdmin on ' . $GLOBALS['cfgServer']['host'] . '"');
         ?>
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "DTD/xhtml1-transitional.dtd">
-<html>
+<html lang="<?php echo substr($GLOBALS['lang'], 0, 2); ?>">
 
 <head>
 <title><?php echo $GLOBALS['strAccessDenied']; ?></title>

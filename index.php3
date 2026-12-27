@@ -31,7 +31,7 @@ $url_query = 'lang=' . $lang
            . (empty($db) ? '' : '&db=' . urlencode($db));
 ?>
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Frameset//EN" "DTD/xhtml1-frameset.dtd">
-<html>
+<html lang="<?php echo substr($lang, 0, 2); ?>">
 <head>
 <title>phpMyAdmin <?php echo PHPMYADMIN_VERSION; ?> - <?php echo htmlspecialchars($HTTP_HOST); ?></title>
 </head>

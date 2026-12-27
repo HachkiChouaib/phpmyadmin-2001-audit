@@ -34,7 +34,7 @@ header('Content-Type: text/html; charset=' . $charset);
  */
 ?>
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "DTD/xhtml1-transitional.dtd">
-<html>
+<html lang="<?php echo substr($lang, 0, 2); ?>">
 
 <head>
 <title>phpMyAdmin</title>
